@@ -17,7 +17,7 @@ These tools need the `analytics:read` MCP Scope. A Connected App can be without 
   - **Daily:** yesterday vs the day before
   - **Weekly:** last 7 days vs prior 7 days
   - **Monthly:** last 30 days vs prior 30 days
-- Always end date ranges on yesterday to avoid incomplete data (GA4/GSC have a 1–2 day lag)
+- GA4 periods end on yesterday. Search Console periods (C, D, F, G, I) end two days ago, on the latest day with final data, and the prior period shifts back the same way. With a daily check, say that the GA4 and Search Console days differ. If the Search Console day still looks incomplete, call it provisional and draw no conclusion from it
 
 ## Step 1 — Pull data in parallel
 
