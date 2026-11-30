@@ -41,20 +41,22 @@ For more information, go to [keytomic.com/mcp](https://keytomic.com/mcp).
 This README is the main documentation for the Keytomic MCP server and the
 plugins. The Claude plugin and the Cursor plugin use the same `skills/` folder.
 
-The Claude and Cursor plugins add the same server and these ten skills:
+The Claude and Cursor plugins add the same server and these twelve skills:
 
 | Skill | Use it for |
 | --- | --- |
 | `website-audit` | Run or read a Website Audit and get a report of the findings |
 | `search-console-review` | Answer questions about Google Search performance with the insight tools |
-| `analytics` | Report the Google Analytics 4 traffic and events of a site |
+| `analytics` | Run a daily, weekly or monthly SEO performance check: GA4 traffic, Search Console data, top pages, conversions and keyword rankings against the prior period |
 | `workspace-setup` | Read and edit the brand profile, the settings and the author profiles, and read the integrations |
 | `content-calendar` | Research keywords, plan and edit the calendar topics, start a calendar run, write and edit articles, and generate hero images |
 | `publishing` | Publish an article to a connected CMS as a draft or live, and check where it was published |
 | `indexing` | Read the indexing status of pages on Google and Bing, inspect URLs, and submit URLs and sitemaps |
-| `backlinks` | Read the backlinks and the backlink gaps of a site, and set the competitors of the gap list |
+| `backlinks` | Find the backlink gaps against competitors, qualify them, find contacts, and draft and send outreach pitches |
 | `reddit-opportunities` | Find Reddit threads to answer, write reply drafts, and change the scan settings |
-| `ai-visibility` | Set up AI Visibility, edit the prompts and the settings, run a check, and read the report |
+| `ai-visibility` | Run an AI Visibility check, find the prompts where AI answers cite competitors but not the brand, and pitch the cited sources |
+| `internal-linking` | Audit money pages, hub-to-child, child-to-hub and sibling links, then fix the gaps in the articles |
+| `blog-content-review` | Review drafts before publishing: SERP intent, information gain, brand section, competitor links, SEO score |
 
 The plugins have no code of their own. Each plugin declares one remote MCP
 server, `https://app.keytomic.com/mcp`, and its skills are text files. Your
@@ -105,11 +107,11 @@ You can also add Keytomic as a custom connector:
 5. Click **Connect**, sign in to Keytomic, and approve.
 
 The [AI SEO with Keytomic](https://github.com/epicx-labs/keytomic-mcp)
-plugin for Claude adds the same server and ten skills. The skills are SEO
+plugin for Claude adds the same server and twelve skills. The skills are SEO
 audits, Search Console review, Google Analytics, workspace setup, the content
 calendar with keyword research, articles, and hero images, and publishing.
 The other skills are indexing, backlinks, Reddit Opportunities, and AI
-Visibility. To add the plugin, open **Customize > Plugins** on claude.ai. Each
+Visibility, internal linking, and a blog content review. To add the plugin, open **Customize > Plugins** on claude.ai. Each
 new version needs a directory review, so the directory version can be older
 than the repository.
 
@@ -152,7 +154,7 @@ this computer.
 Start Claude Code and sign in to Keytomic when it prompts you. You can also run
 `/mcp`, select **keytomic**, and complete the sign-in.
 
-To install the AI SEO with Keytomic plugin with its ten skills, run this
+To install the AI SEO with Keytomic plugin with its twelve skills, run this
 command:
 
 ```bash
@@ -197,7 +199,7 @@ You can also add the server yourself:
 3. Sign in to Keytomic when Cursor asks.
 
 The [AI SEO with Keytomic for Cursor](https://github.com/epicx-labs/keytomic-mcp)
-plugin adds the same server and the ten skills to Cursor. It needs Cursor 2.5 or
+plugin adds the same server and the twelve skills to Cursor. It needs Cursor 2.5 or
 later. Copy the repository to your local Cursor plugins folder, then run
 **Developer: Reload Window**:
 

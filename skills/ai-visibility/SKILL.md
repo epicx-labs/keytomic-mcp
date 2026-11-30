@@ -1,41 +1,112 @@
 ---
 name: ai-visibility
-description: Track how AI platforms such as ChatGPT mention a brand, with Keytomic AI Visibility. Use when the user asks whether AI search or AI assistants mention their brand, about their AI visibility or share of voice against competitors, which sources AI answers cite, the prompts that Keytomic tracks, or wants to set up AI Visibility, change its prompts or settings, or run a check.
+description: Run an AI visibility check using Keytomic to find pages ranking across LLMs for target queries, then identify and reach out to sources that mention competitors but not your brand. Use when a user wants to track LLM visibility, find brand gaps in AI answers, or do AI-era SEO outreach.
 ---
 
-# AI Visibility
+# AI Visibility Check and Outreach
 
-Keytomic asks AI platforms the questions that buyers ask (the prompts). It reports how the answers mention the brand and its competitors, the same as the AI Visibility page. The setup researches the site and saves Suggested prompts. Active prompts go into each check.
+Two-phase workflow: audit brand presence across LLMs, then reach out to sources citing competitors but not your brand.
 
 The read tools need the `visibility:read` MCP Scope. The tools that change data or start work need both `visibility:read` and `visibility:write`. A Connected App can be without them: the user cleared them on the consent page, or connected Keytomic before these scopes existed. Then the call fails with an authorization, insufficient scope or HTTP 403 error, sometimes with the text "Keytomic needs approval". This is not the `permission_denied` tool error. Tell the user to sign in to Keytomic again and approve all the scopes. In Claude Code, the user runs `/mcp`, selects **keytomic**, and signs in again. In Cursor, the user opens **Customize**, finds **keytomic** under the MCP servers, logs out, and signs in again. In other clients, the user signs in to the **keytomic** MCP server again. If the call still fails, tell the user to open the Keytomic MCP page in Keytomic and click **Disconnect** on the app's row under Connected apps, then connect Keytomic again. Stop until the user connects again.
 
-## Steps
+## Phase 1 — AI visibility audit
 
-1. Find the site with `list_sites`. Never show a projectId, a promptId or a checkId.
-2. Read the state with `get_visibility`. Without `sections`, it returns `overview`: the settings, the limits of the plan, the setup status and the next scheduled check. Add `check`, `prompts` or `suggestions` in `sections` when the request needs them.
-3. Pick the tool for the request:
+### 1.1 Setup
 
-   | The user asks for | Tool |
-   | --- | --- |
-   | The results: metrics, trend, AI platform scores, competitor share, sources, answers | `get_visibility_report` for a date range |
-   | The answers to one prompt | `get_visibility_report` with `promptId` |
-   | The setup | `start_visibility_setup` |
-   | Prompts to track | `add_visibility_prompts` |
-   | A change to the text or the state of a prompt | `update_visibility_prompt` |
-   | The AI platforms to check, or the run days | `update_visibility_settings` |
-   | A check now | `start_visibility_check` |
+- Call `list_sites` to identify the site
+- Call `get_project` to read the brand profile
+- Call `get_visibility` to check if a tracker exists
+  - If no tracker exists: run `start_visibility_setup`, which researches the site and saves Suggested prompts. Pick 5–10 buyer-intent prompts from them (or write new ones), ask the user to confirm or adjust, then add them with `add_visibility_prompts`.
+  - If a tracker exists: use the existing prompts. Ask if the user wants to add or change any.
 
-4. `start_visibility_setup` researches the site and saves Suggested prompts. Keytomic pays for it. It makes no prompt Active and starts no check. Follow it with the `overview` and `suggestions` sections of `get_visibility`.
-5. For `add_visibility_prompts`, `update_visibility_prompt` and `update_visibility_settings`, show the user the change, then get a yes. `update_visibility_settings` replaces the settings: send every value. A text edit of an Active prompt can make a new prompt with a new `promptId`: use the `promptId` of the result after it.
-6. `start_visibility_check` uses one observation for each Active prompt on each AI platform. Call it without `confirm` first. It returns a plan and starts nothing. Show the plan to the user: the observations the check needs and the observations left this month. Call again with `confirm` set to `true` only after the user agrees. When the schedule runs the checks, a user can start only the first check of a site.
-7. A check runs in the background. Read its results later with `get_visibility` and `get_visibility_report`.
+### 1.2 Run the check
 
-## The report
+- Read the `overview` and `check` sections of `get_visibility`: the schedule, the next scheduled check and the latest check.
+- When a completed check exists and is recent enough for the user, or the schedule runs the checks of this site and has already completed one, skip to `get_visibility_report` and use those results. On `manual_check_not_allowed`, do the same and give the user `nextRunAt`.
+- When no check has completed yet, the user can start the first one, also on a scheduled site: offer it through the plan-and-confirm steps below.
+- Otherwise call `start_visibility_check` without `confirm` first. It returns a plan and starts nothing. Show the user the observations the check needs and the observations left this month, and call again with `confirm` set to `true` only after they agree
+- Wait for results
+- Call `get_visibility_report` to fetch the results
 
-- Name the date range and the AI platforms. The report counts only the answers of the AI platforms that the plan gives the site. It leaves out older answers of an AI platform that the plan no longer has.
-- Give the brand's visibility and its trend, the score on each AI platform, the competitor share, and the sources that the answers cite.
-- For a prompt: its text, how many answers mention the brand, and samples of the answers.
-- Give the `visibilityUrl` link to the AI Visibility page.
+### 1.3 Build the visibility report
+
+**Brand mention overview:**
+
+| LLM | Prompts checked | Brand mentioned | Share of voice |
+|---|---|---|---|
+| ChatGPT | | | |
+| Claude | | | |
+| Gemini | | | |
+| Perplexity | | | |
+| **Total** | | | |
+
+**Gap table — prompts where brand is absent but competitors appear:**
+
+| Prompt | Competitors mentioned | Brand present? | Sources cited |
+|---|---|---|---|
+
+**Key observations:**
+- Strongest prompts (brand mentioned consistently)
+- Biggest gaps (brand absent, competitors dominate)
+- LLMs where brand is least visible
+- Priority outreach sources (pages cited in gaps)
+
+**Stop.** Present the report and ask the user to confirm before moving to outreach.
+
+---
+
+## Phase 2 — Outreach to gap sources
+
+### 2.1 Qualify gap sources
+
+For each source cited in the gap table:
+- `WebFetch` the page to understand its type and content
+- Score by type: listicle/roundup > directory > editorial > forum
+- Note what competitor is mentioned and how (listed, quoted, recommended)
+- Drop: paywalled pages, forums, government/academic pages unlikely to update, low-quality pages
+
+Qualify list: source URL, page type, how competitor is mentioned, why the brand belongs, priority (High/Medium/Low).
+
+### 2.2 Find contact details
+
+For each qualified source:
+- Check the byline for author name
+- `WebSearch` for "[author name] [publication] email"
+- Try common email patterns: firstname@domain.com, firstname.lastname@domain.com
+- Check the publication's editorial contact or "write for us" page
+- Check the author's LinkedIn
+- Max 2 search attempts per contact. If not found, mark "contact not found" and move on.
+
+### 2.3 Draft pitches
+
+One email per source:
+- Subject line: reference the article by name
+- Opening: reference a specific point from the article
+- 2–3 sentences making the case for inclusion — one specific differentiator
+- CTA: offer something useful — a trial link, a data point, a quote
+- Max 6–8 sentences total
+- Tone: peer-to-peer, not "please add me"
+- No "I hope this email finds you well"
+
+**Stop.** Show the user each draft before sending. Send only what they approve.
+
+### 2.4 Send and log
+
+- Before sending, check that an email tool is available (for example a Gmail connector with `send_message`). This plugin does not include one. If there is none, tell the user that sending needs an email connector, and give them the approved drafts to send themselves
+- Send approved emails with the email tool
+- Log each outreach:
+
+| Source | Author | Email | Date sent | Status |
+|---|---|---|---|---|
+
+One follow-up after 7 days max. 2–3 sentences only. Never follow up more than once.
+
+## Re-run cadence
+
+- **Weekly:** track visibility score over time
+- **After publishing new content:** check if LLMs pick it up
+- **After a competitor launch:** check if they appear in prompts where the brand was alone
+- **After outreach converts:** confirm brand now appears in that source
 
 ## Errors
 
