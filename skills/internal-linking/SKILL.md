@@ -80,9 +80,9 @@ For each gap, in order (money pages first, then hubs, then children, then siblin
 2. Find the best paragraph to insert the link naturally (near a relevant mention, or add a contextual sentence)
 3. Add one sentence with the keyword as anchor text — minimum change, no rewrites
 4. `update_draft` — save the change
-5. `publish_draft` — publish
+5. Publish the change the way the publishing skill does: read the `destinations` section of `get_project`, tell the user the article, the destination and mode `publish` (live), and get a yes. Call `publish_draft` with mode `publish` and no `confirm`: it returns a plan and sends nothing. Show the plan, and call again with `confirm` set to `true` only after the user agrees.
 
-After fixing, re-fetch each page and confirm the link is live. If a page cannot be edited via Keytomic, flag it as a manual item for the user.
+Count a fix only when `publish_draft` returns status `published`, or `get_publication_status` shows the publication `succeeded`. Then re-fetch each page and confirm the link is live. If a page cannot be edited via Keytomic, flag it as a manual item for the user.
 
 ## Phase 4 — Final report
 

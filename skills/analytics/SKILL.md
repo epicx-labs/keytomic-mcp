@@ -44,6 +44,12 @@ Run all queries simultaneously:
 **G — Keyword rankings, prior period (weekly/monthly only):**
 `search_analytics_query` — prior period, same filter
 
+**H — GA4 events, prior period:**
+`list_analytics_events` — prior period, same filters as E
+
+**I — Branded clicks, this period and prior period:**
+`search_analytics_query` — each period, no dimensions, with a query filter `includingRegex` that matches the brand name and its common misspellings (from the brand profile)
+
 ## Step 2 — Build the report
 
 ### Section 1: Sessions & Users
@@ -71,11 +77,11 @@ Top 8 sources by session count. Flag bot/spam sources with ⚠️. Call out AI a
 | CTR | | | |
 | Avg. position | | | |
 
-For non-branded clicks: subtract clicks from queries containing the brand name from total clicks. List top 5 queries by click this period.
+For non-branded clicks: subtract the branded clicks of query I from total clicks, for each period. Do not use the top 50 queries of C and D for this: they leave out branded queries outside the top 50. Google hides some rare queries, so say that the non-branded count is an estimate. List top 5 queries by click this period.
 
 ### Section 4: Events & Conversions
 
-Table of key events this period with count and period comparison. Focus on conversion-relevant events: sign_up, onboarding steps, checkout started/canceled, purchase, trial conversions, churn events. Note checkout-to-purchase rate if available.
+Table of key events this period with count and period comparison (prior-period counts from query H). Focus on conversion-relevant events: sign_up, onboarding steps, checkout started/canceled, purchase, trial conversions, churn events. Note checkout-to-purchase rate if available.
 
 ### Section 5: Top Pages
 

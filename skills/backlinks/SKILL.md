@@ -83,7 +83,8 @@ One email per domain:
 
 ### 2.4 Send and log
 
-- Send approved emails via `mcp__Gmail__send_message`
+- Before sending, check that an email tool is available (for example a Gmail connector with `send_message`). This plugin does not include one. If there is none, tell the user that sending needs an email connector, and give them the approved drafts to send themselves
+- Send approved emails with the email tool
 - Log each outreach:
 
 | Domain | Page | Author | Email | Date sent | Status |
