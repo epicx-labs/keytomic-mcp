@@ -5,7 +5,7 @@ description: Find Reddit threads where a site can answer, with Keytomic Reddit O
 
 # Reddit Opportunities
 
-Keytomic scans Reddit each day for threads about a site's topics and keeps the threads that fit, the same as the Reddit Opportunities page. Nothing posts to Reddit: the user copies a reply draft and posts it.
+Keytomic scans Reddit each day for threads about a site's topics and keeps the threads that fit, the same as the Reddit page in Keytomic. Nothing posts to Reddit: the user copies a reply draft and posts it.
 
 The read tools need the `visibility:read` MCP Scope. The tools that change data or start work need both `visibility:read` and `visibility:write`. A Connected App can be without them: the user cleared them on the consent page, or connected Keytomic before these scopes existed. Then the call fails with an authorization, insufficient scope or HTTP 403 error, sometimes with the text "Keytomic needs approval". This is not the `permission_denied` tool error. Tell the user to sign in to Keytomic again and approve all the scopes. In Claude Code, the user runs `/mcp`, selects **keytomic**, and signs in again. In Cursor, the user opens **Customize**, finds **keytomic** under the MCP servers, logs out, and signs in again. In other clients, the user signs in to the **keytomic** MCP server again. If the call still fails, tell the user to open the Keytomic MCP page in Keytomic and click **Disconnect** on the app's row under Connected apps, then connect Keytomic again. Stop until the user connects again.
 
@@ -31,7 +31,7 @@ The read tools need the `visibility:read` MCP Scope. The tools that change data 
 ## The report
 
 - For each open thread: the title, the subreddit, the relevance score (0 to 100), why it fits, the Brand Mention Safety, and the newest reply draft.
-- For a reply draft: the text, and a reminder that the user copies it from the Reddit Opportunities page and posts it.
+- For a reply draft: the text, and a reminder that the user copies it from the Reddit page in Keytomic and posts it.
 
 ## Errors
 

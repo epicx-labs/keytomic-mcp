@@ -32,7 +32,7 @@ The read tools need the `visibility:read` MCP Scope. The tools that change data 
 
 ## The report
 
-- Name the date range and the AI platforms.
+- Name the date range and the AI platforms. The report counts only the answers of the AI platforms that the plan gives the site. It leaves out older answers of an AI platform that the plan no longer has.
 - Give the brand's visibility and its trend, the score on each AI platform, the competitor share, and the sources that the answers cite.
 - For a prompt: its text, how many answers mention the brand, and samples of the answers.
 - Give the `visibilityUrl` link to the AI Visibility page.

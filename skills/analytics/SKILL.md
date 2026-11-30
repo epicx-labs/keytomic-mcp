@@ -5,7 +5,7 @@ description: Report a site's Google Analytics 4 traffic and events from Keytomic
 
 # Analytics
 
-Keytomic reads the Google Analytics 4 property that the owner connected to the site, the same data as the Analytics page in Keytomic.
+Keytomic reads the Google Analytics 4 property that the owner connected to the site.
 
 These tools need the `analytics:read` MCP Scope. A Connected App can be without it: the user cleared it on the consent page, or connected Keytomic before this scope existed. Then the call fails with an authorization, insufficient scope or HTTP 403 error, sometimes with the text "Keytomic needs approval". This is not the `permission_denied` tool error. Tell the user to sign in to Keytomic again and approve all the scopes. In Claude Code, the user runs `/mcp`, selects **keytomic**, and signs in again. In Cursor, the user opens **Customize**, finds **keytomic** under the MCP servers, logs out, and signs in again. In other clients, the user signs in to the **keytomic** MCP server again. If the call still fails, tell the user to open the Keytomic MCP page in Keytomic and click **Disconnect** on the app's row under Connected apps, then connect Keytomic again. Stop until the user connects again.
 
