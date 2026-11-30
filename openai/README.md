@@ -1,0 +1,40 @@
+# OpenAI plugin package
+
+This folder holds the parts of the Keytomic plugin for ChatGPT and Codex that
+only the OpenAI plugin directory reads:
+
+- `plugin.json`: the manifest, with the listing text and the release notes
+  under `extensions["com.openai"]`.
+- `mcp.json`: the remote MCP server.
+- `assets/keytomic.png`: the listing logo.
+
+The skills come from the shared `skills/` folder at the repo root.
+
+The review block (the review test cases, the starter prompts for review and
+the demo video link) is private, so it is not in this repo. Keep it in
+`~/.config/keytomic-openai/review.json`, or pass another path with `--review`.
+To get it again, open the listing in the OpenAI dashboard, click
+**Download release ZIP**, and copy `extensions["com.openai"].review` from its
+`plugin.json`.
+
+The OpenAI plugin directory does not read this repo. Each new version is a ZIP
+that you upload in the OpenAI dashboard, and each upload gets a review.
+A change to the MCP server needs no new ZIP. A change to a skill or to the
+listing text does.
+
+## Release a new version
+
+1. Change `version` in `plugin.json` and write new `release_notes`.
+2. Build the ZIP from the repo root:
+
+   ```bash
+   python3 scripts/build_openai_zip.py
+   ```
+
+   The script writes `dist/keytomic-<version>.zip` with the review block in
+   its `plugin.json`. It replaces the Claude
+   Code and Cursor sign-in sentence in the skills with the ChatGPT and Codex
+   sentence, and fails when a skill still names another client.
+3. Upload the ZIP in the OpenAI dashboard and submit it for review.
+
+Keep `name` set to `keytomic`, the same as the live listing.
