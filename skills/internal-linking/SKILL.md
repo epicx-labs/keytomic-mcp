@@ -30,7 +30,7 @@ Fix a site's entire internal link structure in one workflow. Any Keytomic user c
 2. For each money page, count in-body inbound links from other published pages, using the latest finished Website Audit:
    - Call `list_audits` and take the newest completed audit. If there is none, or it is older than the latest content changes, ask the user before starting one with `start_audit`, then follow it with `watch_audit`.
    - Page through `list_audit_links` (internal links only) and count the distinct source pages that link to each money page.
-   - Do not count nav or footer links: a link with the same target and anchor that appears on most of the pages is site chrome, not a body link.
+   - Do not count nav or footer links. A link with the same target and anchor on most of the pages is likely site chrome: open two or three of those source pages and check where it sits. Exclude it only when it is in the nav, header, sidebar or footer, and keep it when it is in the body text.
 3. Classify each money page:
    - **Orphan (critical):** 0–2 inbound body links → must fix
    - **Underlinked:** 3–9 inbound body links → improve
@@ -79,10 +79,11 @@ Present the full gap table:
 For each gap, in order (money pages first, then hubs, then children, then siblings):
 
 1. `get_draft` — fetch the current draft. A published article can have saved edits that are not live yet, and a publish sends all of them. Before you edit, compare the draft text with the live page at its published URL. If they differ in anything other than the link to add, list those differences and ask the user whether to publish them with the fix or to leave this page as a manual item
-2. Find the best paragraph to insert the link naturally (near a relevant mention, or add a contextual sentence)
-3. Add one sentence with the keyword as anchor text — minimum change, no rewrites
-4. `update_draft` — save the change
-5. Publish the change the way the publishing skill does: read the `destinations` section of `get_project`, tell the user the article, the destination and mode `publish` (live), and get a yes. Call `publish_draft` with mode `publish` and no `confirm`: it returns a plan and sends nothing. Show the plan, and call again with `confirm` set to `true` only after the user agrees.
+2. If the draft already has the link the gap needs, skip steps 3 to 5 and go to step 6 to publish it.
+3. Find the best paragraph to insert the link naturally (near a relevant mention, or add a contextual sentence)
+4. Add one sentence with the keyword as anchor text — minimum change, no rewrites
+5. `update_draft` — save the change
+6. Publish the change the way the publishing skill does: read the `destinations` section of `get_project`, tell the user the article, the destination and mode `publish` (live), and get a yes. Call `publish_draft` with mode `publish` and no `confirm`: it returns a plan and sends nothing. Show the plan, and call again with `confirm` set to `true` only after the user agrees.
 
 Count a fix only when `publish_draft` returns status `published`, or `get_publication_status` shows the publication `succeeded`. Then re-fetch each page and confirm the link is live. If a page cannot be edited via Keytomic, flag it as a manual item for the user.
 
