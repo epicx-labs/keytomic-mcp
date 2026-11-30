@@ -21,7 +21,9 @@ The read tools need the `visibility:read` MCP Scope. The tools that change data 
 
 ### 1.2 Run the check
 
-- Call `start_visibility_check` without `confirm` first. It returns a plan and starts nothing. Show the user the observations the check needs and the observations left this month, and call again with `confirm` set to `true` only after they agree
+- Read the `overview` and `check` sections of `get_visibility`: the schedule, the next scheduled check and the latest check.
+- When the latest check is recent enough for the user, or the schedule runs the checks of this site (a user can start only the first check), skip to `get_visibility_report` and use the results that exist. On `manual_check_not_allowed`, do the same and give the user `nextRunAt`.
+- Otherwise call `start_visibility_check` without `confirm` first. It returns a plan and starts nothing. Show the user the observations the check needs and the observations left this month, and call again with `confirm` set to `true` only after they agree
 - Wait for results
 - Call `get_visibility_report` to fetch the results
 

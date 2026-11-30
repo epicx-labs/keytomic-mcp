@@ -95,7 +95,7 @@ Score each area 0–10:
 
 **Stop.** Ask whether to make the suggested changes. Apply only what the user approves. Never publish without explicit go-ahead.
 
-Publishing: `update_draft` → `publish_draft`
+Publishing: save the approved edits with `update_draft`, then publish the way the publishing skill does. Read the `destinations` section of `get_project`, tell the user the article, the destination and mode `publish` (live), and get a yes. Call `publish_draft` with mode `publish` and no `confirm`: it returns a plan and sends nothing. Show the plan, and call again with `confirm` set to `true` only after the user agrees. The article is live only when the result has status `published`, or `get_publication_status` shows the publication `succeeded`.
 
 ## Errors
 
