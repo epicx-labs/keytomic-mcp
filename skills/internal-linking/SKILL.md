@@ -78,7 +78,7 @@ Present the full gap table:
 
 For each gap, in order (money pages first, then hubs, then children, then siblings):
 
-1. `get_draft` — fetch the current draft. If the draft already has the link but the live page does not, the draft has unpublished edits: ask the user before publishing them with the fix
+1. `get_draft` — fetch the current draft. A published article can have saved edits that are not live yet, and a publish sends all of them. Before you edit, compare the draft text with the live page at its published URL. If they differ in anything other than the link to add, list those differences and ask the user whether to publish them with the fix or to leave this page as a manual item
 2. Find the best paragraph to insert the link naturally (near a relevant mention, or add a contextual sentence)
 3. Add one sentence with the keyword as anchor text — minimum change, no rewrites
 4. `update_draft` — save the change
