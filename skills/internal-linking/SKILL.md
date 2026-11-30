@@ -47,15 +47,17 @@ Present a money page health table:
 
 **Goal:** Map every cluster and find every gap in the hub↔child link network.
 
+Audit the live pages, not the drafts: a draft can have edits that are not published yet. Use the internal links of the Website Audit from Phase 1 (`list_audit_links`, source page → target URL with anchor text). Use `get_draft` only in Phase 3, to prepare an approved edit. If a page is newer than the audit, ask the user before starting a new one with `start_audit`.
+
 For each cluster:
 
 ### 2a — Downward links (hub → child)
-- Fetch the hub page draft with `get_draft`
+- Read the hub's outgoing links from the audit
 - Confirm the hub body-links to every live child page
 - Flag any child the hub does not link to
 
 ### 2b — Upward links (child → hub)
-- Fetch each child page draft with `get_draft`
+- Read each child's outgoing links from the audit
 - Confirm each child links back to its hub in the body
 - Confirm the anchor text is the target keyword or a close variation (not "click here", not bare URLs, not "read more")
 - Flag weak or missing anchors
@@ -76,7 +78,7 @@ Present the full gap table:
 
 For each gap, in order (money pages first, then hubs, then children, then siblings):
 
-1. `get_draft` — fetch the current draft
+1. `get_draft` — fetch the current draft. If the draft already has the link but the live page does not, the draft has unpublished edits: ask the user before publishing them with the fix
 2. Find the best paragraph to insert the link naturally (near a relevant mention, or add a contextual sentence)
 3. Add one sentence with the keyword as anchor text — minimum change, no rewrites
 4. `update_draft` — save the change
