@@ -1,42 +1,95 @@
 ---
 name: analytics
-description: Report a site's Google Analytics 4 traffic and events from Keytomic. Use when the user asks about users, sessions, new users, bounce rate, traffic sources, top pages, countries, traffic from AI assistants or from organic search, or GA4 events and key events.
+description: >-
+  Report a site's Google Analytics 4 traffic, sessions, bounce rate, traffic
+  sources, top pages, countries, and events including AI-assistant traffic.
+  Use when the user asks about users, sessions, new users, bounce rate,
+  traffic sources, top pages, countries, traffic from AI assistants or ChatGPT,
+  organic search traffic, GA4 events, conversions, or key events.
+metadata:
+  version: 1.0.0
+  author: keytomic
+  source: https://github.com/epicx-labs/keytomic-mcp/blob/main/skills/analytics/SKILL.md
 ---
 
 # Analytics
 
-Keytomic reads the Google Analytics 4 property that the owner connected to the site, the same data as the Analytics page in Keytomic.
+Pull the site's Google Analytics 4 data: performance metrics, traffic sources, top pages, countries, and events. All data comes from the GA4 property the site owner connected in Keytomic.
 
-These tools need the `analytics:read` MCP Scope. A Connected App can be without it: the user cleared it on the consent page, or connected Keytomic before this scope existed. Then the call fails with an authorization, insufficient scope or HTTP 403 error, sometimes with the text "Keytomic needs approval". This is not the `permission_denied` tool error. Tell the user to sign in to Keytomic again and approve all the scopes. In Claude Code, the user runs `/mcp`, selects **keytomic**, and signs in again. In Cursor, the user opens **Customize**, finds **keytomic** under the MCP servers, logs out, and signs in again. In other clients, the user signs in to the **keytomic** MCP server again. If the call still fails, tell the user to open the Keytomic MCP page in Keytomic and click **Disconnect** on the app's row under Connected apps, then connect Keytomic again. Stop until the user connects again.
+## Setup
 
-## Steps
+Call `list_sites` and pick the site. Call `get_project` with `sections: ["integrations"]` to confirm Google Analytics is connected. If not, give the user the `connectUrl` and stop. Never show a projectId.
 
-1. Find the site with `list_sites`. Never show a projectId or a GA4 property id. The `integrations` section of `get_project` tells whether Google Analytics is connected.
-2. Pick the tool for the question:
+## Workflow 1: Traffic overview
 
-   | The user asks about | Tool |
-   | --- | --- |
-   | Users, sessions, new users, bounce rate, traffic sources, top pages, top countries | `get_analytics_performance` |
-   | Events, conversions, key events | `list_analytics_events`. Use `eventName` for one event, and `limit` for more than 100 |
+The default for "how is the site doing":
 
-3. Set the period with `startDate` and `endDate` (YYYY-MM-DD). Without them, the period is the 28 days that end yesterday.
-4. Use the filters when the question asks for them: `trafficSegment` set to `organic` (Organic Search) or `llm` (sessions from AI assistants such as ChatGPT, Perplexity and Gemini), `country` (an ISO code such as `US`), and `device` (`desktop`, `mobile` or `tablet`).
+Call `get_analytics_performance` for the period the user names, or the last 28 days. It returns users, sessions, new users, and bounce rate with their change against the previous period of the same length, plus the top traffic sources, pages, and countries.
+
+Report each number with its change. `bounceRate` and `share` are fractions 0–1; show them as percentages. Note when results are up to 6 hours old (`generatedAt`).
+
+## Workflow 2: Specific segment
+
+Apply filters when the question asks for them:
+
+```
+User asks about
+├── Organic search only           → trafficSegment: "organic"
+├── AI assistant traffic (ChatGPT, Perplexity, Gemini) → trafficSegment: "llm"
+├── A specific country            → country: ISO code (e.g. "US", "GB")
+└── A device type                 → device: "desktop" | "mobile" | "tablet"
+```
+
+For AI-assistant traffic specifically: set `trafficSegment: "llm"` and compare against organic to show what share of total sessions comes from AI platforms.
+
+## Workflow 3: Events and key events
+
+When the user asks about conversions, signups, purchases, goal completions, or specific GA4 events:
+
+Call `list_analytics_events`. Use `eventName` to filter to one event, and `limit` for more than 100 events. Report `eventCount`, `totalUsers`, and `keyEvents`.
+
+Note: GA4 counts key events only from the day the owner marked them as key events, so `keyEvents` can be lower than `eventCount`. Say so when the numbers diverge.
+
+## Setting the period
+
+Set `startDate` and `endDate` as `YYYY-MM-DD`. Without them, the period is the 28 days ending yesterday. For common periods:
+
+```
+Period shorthand → startDate / endDate
+├── "last week"    → Monday to Sunday last week
+├── "this month"   → 1st of this month to yesterday
+├── "last 90 days" → 90 days ago to yesterday
+└── "last year"    → first to last day of last year
+```
 
 ## The report
 
-- Name the period and the filters.
-- For `get_analytics_performance`, give each number with its change against the previous period of the same length. `bounceRate` and `share` are fractions from 0 to 1: show them as percentages.
-- `get_analytics_performance` results can be up to 6 hours old. Give `generatedAt` when the user needs current data.
-- For events: give `eventCount`, `totalUsers` and `keyEvents`. GA4 counts key events only from the day that the owner marked the event as a key event, so `keyEvents` can be lower than `eventCount`.
+- Name the period and the comparison period.
+- For performance: each metric with its value and change (up/down, % or absolute).
+- For sources: the top 5 sources by sessions with their share.
+- For pages: the top 5 pages by sessions with their share.
+- For events: event name, count, users, and key events flag.
+- Surface the one or two findings that need action: a source growing fast, a page dropping, AI traffic emerging.
+
+Save to `seo/analytics-report.md` when the user asks for a written report.
 
 ## Errors
 
-- `retryable` true: wait `retryAfterSeconds`, then call the tool again.
-- `ga4_not_connected`, `ga4_reconnect_required` or `ga4_permission_denied`: the site has no working Google Analytics connection. Give the user the `connectUrl`, then stop.
-- `ga4_quota_exceeded`: Google limits the requests for now. Wait `retryAfterSeconds`, then call again.
-- `invalid_date_range`: `startDate` is after `endDate`. Correct the dates.
-- `ga4_invalid_request`: Google refused the request. Give the user the message, then stop.
-- `subscription_required`: tell the user that the workspace needs an active Keytomic plan, then stop.
-- `onboarding_required`: give the user the message and the `onboardingUrl` link, then stop.
-- `permission_denied`: give the user the message, then stop.
-- For each result and each error: never offer a plan change, an upgrade or a purchase, and never give a billing link. This rule applies also when the result or the error has an upgrade text or an `upgradeUrl`. When the user asks for a plan change or a purchase, say that it happens in Keytomic.
+- `ga4_not_connected` or `ga4_reconnect_required` → give the user the `connectUrl`, then stop.
+- `ga4_quota_exceeded` → wait `retryAfterSeconds`, then retry.
+- `retryable: true` → wait `retryAfterSeconds`, then retry.
+- `subscription_required` → tell the user the workspace needs an active plan, then stop.
+- Never offer a plan upgrade or billing link.
+
+## Do not
+
+- Compare periods with different lengths (28 days vs. 30 days) without noting the difference
+- Report `bounceRate` as a raw decimal — always convert to a percentage
+- Fabricate or extrapolate traffic numbers from one day
+- Treat "AI traffic" as organic traffic — `llm` and `organic` are separate segments
+
+## Related
+
+- `search-performance` — Google Search Console data for ranking and query analysis
+- `content-gap` — use traffic data to find posts worth refreshing or expanding
+- `blog-refresher` — recover declining traffic with a content update

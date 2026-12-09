@@ -1,45 +1,93 @@
 ---
 name: reddit-opportunities
-description: Find Reddit threads where a site can answer, with Keytomic Reddit Opportunities, and write reply drafts. Use when the user asks for Reddit threads to answer, Reddit marketing, a reply to a Reddit thread, the topics or subreddits that Keytomic scans, or wants to mark a thread done or hide it.
+description: >-
+  Find Reddit threads where the site can answer and write reply drafts with Keytomic
+  Reddit Opportunities. Use when the user asks for Reddit threads to answer, Reddit
+  marketing, community engagement, a reply to a Reddit thread, the topics or
+  subreddits that Keytomic scans, wants to scan Reddit now, wants to mark a thread
+  done or hide it, or wants to change Reddit scan settings.
+metadata:
+  version: 1.0.0
+  author: keytomic
+  source: https://github.com/epicx-labs/keytomic-mcp/blob/main/skills/reddit-opportunities/SKILL.md
 ---
 
 # Reddit Opportunities
 
-Keytomic scans Reddit each day for threads about a site's topics and keeps the threads that fit, the same as the Reddit Opportunities page. Nothing posts to Reddit: the user copies a reply draft and posts it.
+Keytomic scans Reddit daily for threads about the site's topics and surfaces the ones worth answering. Nothing posts to Reddit: the user copies a reply draft and posts it themselves.
 
-The read tools need the `visibility:read` MCP Scope. The tools that change data or start work need both `visibility:read` and `visibility:write`. A Connected App can be without them: the user cleared them on the consent page, or connected Keytomic before these scopes existed. Then the call fails with an authorization, insufficient scope or HTTP 403 error, sometimes with the text "Keytomic needs approval". This is not the `permission_denied` tool error. Tell the user to sign in to Keytomic again and approve all the scopes. In Claude Code, the user runs `/mcp`, selects **keytomic**, and signs in again. In Cursor, the user opens **Customize**, finds **keytomic** under the MCP servers, logs out, and signs in again. In other clients, the user signs in to the **keytomic** MCP server again. If the call still fails, tell the user to open the Keytomic MCP page in Keytomic and click **Disconnect** on the app's row under Connected apps, then connect Keytomic again. Stop until the user connects again.
+The read tools need `visibility:read`. Tools that change data or start work need `visibility:read` and `visibility:write`. If a call fails with a scope error, tell the user to sign in to keytomic MCP again and approve all scopes.
 
-## Steps
+## Setup
 
-1. Find the site with `list_sites`. Never show a projectId or an opportunityId. Name a thread by its title and its subreddit.
-2. Pick the tool for the request:
+Call `list_sites`. Never show a projectId or an opportunityId. Name a thread by its title and subreddit.
 
-   | The user asks for | Tool |
-   | --- | --- |
-   | The topics, the subreddits, the Agent Mode and the scan times | `get_reddit_settings` |
-   | The threads to answer | `list_reddit_threads` with `view` set to `open` |
-   | The threads that left the open list | `list_reddit_threads` with `view` set to `history` |
-   | New topics, subreddits or Agent Mode | `update_reddit_settings` |
-   | A scan now | `scan_reddit` |
-   | A reply draft for a thread | `generate_reddit_reply` |
-   | Mark a thread done, hide it, or restore it | `set_reddit_opportunity_status` |
+## Workflow 1: Read open threads
 
-3. For `update_reddit_settings`, read `get_reddit_settings` first. The save replaces the settings: send every value. Show the user the new settings, then get a yes. New topics make one AI call. The next daily scan uses the new settings.
-4. `scan_reddit` starts a scan in the background. A site can start one scan each UTC day, and Keytomic pays for it. Get a yes first. Read the new threads later with `list_reddit_threads`.
-5. `generate_reddit_reply` makes one AI call and adds a new reply draft to an open thread. Get a yes first. The draft follows the Agent Mode of the site and the Brand Mention Safety of the thread.
+Call `list_reddit_threads` with `view: "open"`. Report each thread:
+- Title and subreddit
+- Relevance score (0–100) and why it fits
+- Brand Mention Safety (can the reply mention the brand?)
+- The newest reply draft
 
-## The report
+Sort by relevance score descending. Surface the top 5–10 first.
 
-- For each open thread: the title, the subreddit, the relevance score (0 to 100), why it fits, the Brand Mention Safety, and the newest reply draft.
-- For a reply draft: the text, and a reminder that the user copies it from the Reddit Opportunities page and posts it.
+## Workflow 2: Check settings
+
+Call `get_reddit_settings` to read:
+- Topics Keytomic scans for
+- Subreddits it monitors
+- Agent Mode (how the AI frames the replies)
+- Next scheduled scan time
+
+## Workflow 3: Update settings
+
+Read `get_reddit_settings` first. The save replaces all settings — send every field.
+
+Show the user the new settings and get a yes before calling `update_reddit_settings`. New topics make one AI call; tell the user. The next daily scan uses the new settings.
+
+## Workflow 4: Scan now
+
+A site can start one manual scan per UTC day; Keytomic pays for it. Get a yes before calling `scan_reddit`. The scan runs in the background — read new threads later with `list_reddit_threads`.
+
+## Workflow 5: Write a reply
+
+Call `generate_reddit_reply` for an open thread. It makes one AI call and adds a reply draft to the thread. Get a yes first.
+
+The draft follows the site's Agent Mode and respects the thread's Brand Mention Safety. Tell the user to copy the draft from Keytomic and post it on Reddit directly.
+
+## Workflow 6: Manage thread status
+
+```
+Action                   → Tool
+├── Mark a thread done   → set_reddit_opportunity_status to done
+├── Hide a thread        → set_reddit_opportunity_status to hidden
+└── Restore a thread     → set_reddit_opportunity_status to open
+```
+
+## Workflow 7: Review history
+
+Call `list_reddit_threads` with `view: "history"` to see threads that left the open list.
+
+## Do not
+
+- Post anything to Reddit directly — only the user does that
+- Call `generate_reddit_reply` without getting a yes first
+- Call `scan_reddit` without telling the user it starts a scan that Keytomic pays for
+- Fabricate relevance scores, subreddit names, or thread titles
+- Fabricate reply text — only use drafts Keytomic generated
 
 ## Errors
 
-- `retryable` true: wait `retryAfterSeconds`, then call the tool again.
-- A `manual_check_used` result: the site used its scan of today. Give `checkNowAvailableAt`, then stop.
-- `opportunity_not_found`: the thread is not on the open list. Read `list_reddit_threads` again.
-- A `reply_failed` result: the reply broke the brand rules of the thread, and Keytomic saved no draft. Tell the user so.
-- `subscription_required`: tell the user that the workspace needs an active Keytomic plan, then stop.
-- `onboarding_required`: give the user the message and the `onboardingUrl` link, then stop.
-- `permission_denied`: give the user the message, then stop.
-- For each result and each error: never offer a plan change, an upgrade or a purchase, and never give a billing link. This rule applies also when the result or the error has an upgrade text or an `upgradeUrl`. When the user asks for a plan change or a purchase, say that it happens in Keytomic.
+- `manual_check_used` → the site used today's scan. Give `checkNowAvailableAt`, then stop.
+- `opportunity_not_found` → the thread is not on the open list. Read `list_reddit_threads` again.
+- `reply_failed` → the reply broke brand rules; Keytomic saved no draft. Tell the user so.
+- `retryable: true` → wait `retryAfterSeconds`, then retry.
+- `subscription_required` → tell the user the workspace needs an active plan, then stop.
+- Never offer a plan upgrade or billing link.
+
+## Related
+
+- `content-gap` — build content that answers the questions Reddit users ask
+- `ai-visibility` — track whether AI platforms surface those same Reddit questions
+- `workspace-setup` — edit the brand profile to refine how reply drafts are written
