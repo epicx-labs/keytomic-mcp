@@ -1,0 +1,45 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "keytomic",
+  "version": "1.2.0",
+  "description": "Use Keytomic to review website and search data, manage content and brand settings, publish articles, and track AI search visibility.",
+  "author": {
+    "name": "Keytomic",
+    "url": "https://keytomic.com"
+  },
+  "homepage": "https://keytomic.com/mcp",
+  "keywords": [
+    "seo",
+    "geo",
+    "aeo",
+    "website-audit",
+    "search-console",
+    "content"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Keytomic",
+        "shortDescription": "SEO, content and AI visibility",
+        "longDescription": "Connect your existing Keytomic account to work on your website from chat. Review website audits, Google Search Console performance, Google Analytics traffic and events, indexing status, and sitemaps. Get practical fixes with supporting evidence.\n\nResearch keywords, manage calendar topics, generate and edit articles, create hero images, and publish to a connected destination. Read and update supported brand, author, and article settings. Check saved backlink reports, review Reddit opportunities, and prepare reply drafts for manual use.\n\nReview AI search visibility reports for tracked prompts and available platforms. Manage visibility prompts and settings, prepare setup, and request eligible checks. Results cover the saved observations and selected dates. They do not guarantee rankings, traffic, citations, or indexing.\n\nFeatures depend on your permissions, plan limits, setup, and connected services. Some actions use allowance or credits. The assistant shows available plans and asks for agreement before confirmation. Publishing can replace an existing post or make it live. A draft send can also change a destination.\n\nGoogle data needs the relevant connected property. Audits can work without Search Console. Reddit replies stay as drafts for you to post manually. Integration setup, billing, team access, project creation and deletion, and file uploads stay in Keytomic. This plugin does not take payments.",
+        "developerName": "Keytomic",
+        "category": "Data & Analytics",
+        "defaultPrompt": [
+          "Review my latest website audit and explain the three most useful fixes.",
+          "Compare my Google search traffic for the last two full 28-day periods.",
+          "Use my website audit to improve a content draft for search and AI answers."
+        ],
+        "websiteURL": "https://keytomic.com/mcp",
+        "supportURL": "https://keytomic.com/contact",
+        "privacyPolicyURL": "https://keytomic.com/privacy-policy",
+        "termsOfServiceURL": "https://keytomic.com/term-and-conditions",
+        "logo": "./assets/keytomic.png",
+        "composerIcon": "./assets/keytomic.png"
+      },
+      "publication": {
+        "countries": [],
+        "release_notes": "Version 1.2.0 builds the workflow skills from epicx-labs/keytomic-mcp, the one source for the Keytomic plugins. Updates the skills to match the current server: partial article text edits, article structured data, imported post publish checks, newer audit reports, stored audit comparison, and clearer backlink and AI visibility report limits. Preserves the server endpoint, listing, icon, starter prompts, and review cases from 1.1.1."
+      }
+    }
+  }
+}
