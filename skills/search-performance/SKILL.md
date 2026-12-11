@@ -43,7 +43,7 @@ Save findings to `seo/search-performance-report.md`.
 
 Pages that ranked and are slipping need to be diagnosed before they fall off page 1.
 
-**Keytomic:** Call `get_search_insight` with `kind: declining`. Each result includes a `cause` field: `position_loss` (competitors pushed higher), `demand_drop` (search volume fell), or `ctr_loss` (ranked but not clicked).
+**Keytomic:** Call `get_search_insight` with `kind: declining`. Each result includes a `cause` field: `position_loss` (competitors pushed higher), `demand_loss` (search volume fell), `ctr_loss` (ranked but not clicked), or `unclear`.
 
 **Manual / export:** Pull two consecutive 28-day windows. Isolate pages where average position dropped > 2 or clicks dropped > 20% with stable impressions.
 
@@ -52,8 +52,9 @@ For each declining page, pick the fix by cause:
 ```
 Cause
 ├── position_loss → check competitor content gaps, add missing sections, refresh date
-├── demand_drop   → check if the keyword is truly seasonal or dead; redirect to a surviving cluster
-└── ctr_loss      → rewrite <title> and meta description; check for SERP feature distortion above the result
+├── demand_loss   → check if the keyword is truly seasonal or dead; redirect to a surviving cluster
+├── ctr_loss      → rewrite <title> and meta description; check for SERP feature distortion above the result
+└── unclear       → compare the page with the pages that now rank above it before you pick a fix
 ```
 
 ## Workflow 3: CTR leak audit (positions 1–8)

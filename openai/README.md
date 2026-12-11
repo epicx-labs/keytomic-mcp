@@ -34,7 +34,8 @@ listing text does.
    The script writes `dist/keytomic-<version>.zip` with the review block in
    its `plugin.json`. It replaces the Claude
    Code and Cursor sign-in sentence in the skills with the ChatGPT and Codex
-   sentence, and fails when a skill still names another client.
+   sentence when a skill has it, asks for the scopes of the task instead of
+   all the scopes, and fails when a skill still names another client.
 3. Upload the ZIP in the OpenAI dashboard and submit it for review.
 
 Keep `name` set to `keytomic`, the same as the live listing.

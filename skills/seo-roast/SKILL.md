@@ -53,7 +53,7 @@ Call `start_audit` after getting a yes, or read the latest with `get_audit`. Use
 Call `get_search_performance` for the last 28 days. Call `get_search_insight` for `declining`, `low_hanging_fruits`, `cannibalization`, and `zombie_pages`.
 
 **AI visibility (Keytomic):**
-Call `get_visibility` to see if AI Visibility is set up and what the current score is.
+Call `get_visibility` to see if AI Visibility is set up. Read the mention rates from `get_visibility_report` in Step 3, point 6.
 
 **Backlinks (Keytomic):**
 Call `get_backlinks` to check domain authority, broken links, and gap data.

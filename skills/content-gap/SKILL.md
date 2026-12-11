@@ -55,9 +55,9 @@ Pick the highest-priority gaps: difficulty ≤ 50, search volume ≥ 100, rising
 ## Step 3: Find AI visibility gaps
 
 **Keytomic is connected and AI Visibility is set up:**
-Call `get_visibility` with `sections: ["overview", "prompts"]`. Identify prompts where the brand has no mention or low visibility. These are the buyer questions the brand needs content for.
+Call `get_visibility` with `sections: ["overview", "prompts"]` to list the tracked prompts. It has no mention data. Call `get_visibility_report` for the last 30 days, and identify the prompts where the brand has no mention or low visibility. These are the buyer questions the brand needs content for.
 
-Call `get_visibility_report` for the last 30 days to see which competitor is cited most on each prompt. The content to write should answer those prompts better than the competitor.
+In the same report, see which competitor is cited most on each prompt. The content to write should answer those prompts better than the competitor.
 
 **AI Visibility not set up:**
 Suggest setting it up with `start_visibility_setup`. Skip this step until it is ready.
