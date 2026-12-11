@@ -37,7 +37,8 @@ OTHER_CLIENTS = (
     "In other clients, the user signs in to the **keytomic** MCP server again."
 )
 OPENAI_CLIENTS = "In ChatGPT or Codex, use the Keytomic connection controls to sign in again."
-ALL_SCOPES = "approve all the scopes"
+# The repo skills say "approve all the scopes" or "approve all scopes".
+ALL_SCOPES = re.compile(r"approve all (?:the )?scopes")
 TASK_SCOPES = "approve the scopes needed for the requested task"
 # Word boundaries, so that a field such as `nextCursor` does not match.
 FORBIDDEN = re.compile(r"\bClaude Code\b|\bCursor\b|`/mcp`")
@@ -59,7 +60,8 @@ def skill_text(path: Path) -> tuple[str, bool]:
     count = text.count(OTHER_CLIENTS)
     if count > 1:
         fail(f"{path.relative_to(ROOT)} has the sign-in sentence {count} times")
-    text = text.replace(OTHER_CLIENTS, OPENAI_CLIENTS).replace(ALL_SCOPES, TASK_SCOPES)
+    text = text.replace(OTHER_CLIENTS, OPENAI_CLIENTS)
+    text = ALL_SCOPES.sub(TASK_SCOPES, text)
     found = FORBIDDEN.search(text)
     if found:
         fail(f"{path.relative_to(ROOT)} still names {found.group()}: update OTHER_CLIENTS in this script")

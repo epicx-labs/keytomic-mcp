@@ -1,45 +1,127 @@
 ---
 name: website-audit
-description: Run or read a Keytomic Website Audit of a site and report its findings. Use when the user asks for an SEO audit, site health, crawl or index problems, broken links, missing metadata, or the result of the last audit.
+description: >-
+  Run or read a full technical SEO audit of a site, triage its findings by severity,
+  and produce a revenue-ordered fix plan. Use when the user asks for an SEO audit,
+  site health check, crawl or index problems, broken links, missing metadata,
+  page speed issues, the Website Health score, or the result of the last audit.
+metadata:
+  version: 1.0.0
+  author: keytomic
+  source: https://github.com/epicx-labs/keytomic-mcp/blob/main/skills/website-audit/SKILL.md
 ---
 
 # Website Audit
 
-A Website Audit crawls a site's saved domain and reports per category: status, findings (issues and advisories with a severity), limitations, and checks with their rows. A finished audit has a Website Health score and a Category Health score per category, both 0–100 with a band.
+Crawl the site, surface every issue by severity, and ship a revenue-ordered fix plan. Fix fatals first; fluff never ships while a fatal is open.
 
-## Steps
+```
+Issue tier
+├── FATAL: blocks crawling, indexing, or rendering of a revenue page → fix first
+├── HIGH: page indexes but cannot rank or convert efficiently → fix next
+├── MEDIUM: compounding issues (authority, speed, schema) → prioritize after HIGH
+└── LOW / advisory: minor improvements → list at the end; never the main focus
+```
 
-1. Find the site with `list_sites`. With one site, use it. With several, match the user's words to a name or a domain. Ask when no site matches. Never show a projectId or a runId.
-2. Decide between a new audit and the last one:
-   - The user asks for a new audit, or the site has no audit: tell the user that the audit crawls the site and takes minutes, then get a yes, then call `start_audit`. The audit runs desktop and mobile PageSpeed. Set `includeMobile` to `false` only when the user asks for desktop only. A result with `created` false means an audit already runs: follow that one.
-   - Otherwise read the latest finished audit with `get_audit` and tell the user when it ran. When the result has `newerAudit`, tell the user about the newer audit and its status, and follow a running one with `watch_audit`. Offer a new audit when the user wants current data.
-   - The user asks about an earlier audit, or wants to compare audits: read the stored results of the audits with `list_audits`. Each `result` gives the scores, the page counts and the status of each category. `get_audit` can read only the latest finished audit and newer ones. Compare two scores only when their `scoreVersion` is the same.
-3. While the audit is queued or running, call `watch_audit`. After each result, tell the user what changed in one or two sentences, then call `watch_audit` again with its `since` value. Stop when the status is completed, partial, failed or cancelled.
-4. When the audit is completed or partial, read `get_audit` with the `runId` from `start_audit` for the summary, then page through `list_audit_findings` with `cursor` until `nextCursor` is empty. The report is complete only when every finding has a place in it.
-5. Go deeper only on request or for the top issues:
-   - `get_audit` with `category` for one category's checks.
-   - `list_audit_rows` with `category` and `check` for every row of a check.
-   - `list_audit_rows` with `subject` and `key` for every row of a finding, when `evidence.truncated` is true.
-   - `list_audit_pages` for the crawl state of each URL.
-   - `list_audit_links` for the links the crawl found, with the HTTP status of each link and whether it works.
+## Setup
 
-## The report
+Call `list_sites`. Never show a `projectId` or `runId`. Match the site by name or domain. With multiple sites, ask the user which one.
 
-Give, in this order:
+## Step 1: Start or read the audit
 
-1. The site by name and domain, the audited URL, when the audit ran, and the Website Health score with its band.
-2. Each category with its status and Category Health score. A category fails only for a high-severity issue.
-3. The issues, highest severity first. For each: the number and type of affected items, why it matters, and the recommended fix, from `whyItMatters` and `recommendedFix`. Give a sample of affected URLs.
-4. The limitations: what the audit did not check, and why.
-5. The link to the audit in Keytomic from `seoAuditUrl`.
+```
+Decision
+├── User asks for a fresh audit, OR the site has never been audited
+│   → Tell the user the audit crawls the site and runs desktop + mobile PageSpeed (takes minutes).
+│     Get a yes. Then call start_audit. Set includeMobile: false only when the user asks for desktop only.
+│     A result with created: false means an audit is already running — follow it.
+├── User wants the latest results
+│   → Call get_audit. If newerAudit is set, tell the user and follow the newer one with watch_audit.
+└── User wants to compare two audits
+    → Call list_audits for scores, page counts, and category statuses. Only compare scores
+      where scoreVersion matches.
+```
 
-Keep advisories out of the issue list. Group them in one short list at the end.
+## Step 2: Follow the running audit
+
+Call `watch_audit`. After each result, tell the user what changed in one or two sentences, then call `watch_audit` again with its `since` value. Stop when status is `completed`, `partial`, `failed`, or `cancelled`.
+
+A `partial` audit is usable: some categories may be missing, but report what is complete.
+
+## Step 3: Read the full results
+
+After the audit completes, call `get_audit` with the `runId` for the summary. Then page through `list_audit_findings` with `cursor` until `nextCursor` is empty. The report is not complete until every finding has a place in it.
+
+Go deeper for the top issues:
+- `get_audit` with `category` for one category's checks
+- `list_audit_rows` with `category` and `check` for every row of a check
+- `list_audit_rows` with `subject` and `key` when `evidence.truncated` is true
+- `list_audit_pages` for the crawl state of each URL
+- `list_audit_links` for broken or redirect links found during the crawl
+
+## Step 4: Triage and fix plan
+
+Group every finding into the four tiers above. Within each tier, sort by number of affected pages descending.
+
+For each FATAL and HIGH finding:
+- State the issue in one sentence
+- State how many pages or URLs are affected
+- State the revenue impact: which conversion page or money page is blocked
+- Give the exact fix (code, CMS setting, redirect rule)
+- Give the sample URLs from `evidence`
+
+Do not list LOW and advisory findings in the main fix plan. Group them in a single short section at the end.
+
+## Step 5: Save the fix plan
+
+Write `seo/audit-report.md`:
+
+```markdown
+# Audit Report
+Site: <domain> | Audited: <date> | Health: <score>/100 (<band>)
+Audit URL: <seoAuditUrl>
+
+## FATAL issues
+| Issue | Affected | Fix |
+| --- | --- | --- |
+
+## HIGH issues
+| Issue | Affected | Fix |
+| --- | --- | --- |
+
+## MEDIUM issues
+| Issue | Affected | Fix |
+| --- | --- | --- |
+
+## Advisories (low priority)
+- ...
+
+## Category scores
+| Category | Health | Status |
+| --- | --- | --- |
+```
+
+Always give the `seoAuditUrl` link to the audit in Keytomic.
 
 ## Errors
 
-- `retryable` true: wait `retryAfterSeconds`, then call the tool again.
-- `subscription_required`: tell the user that the workspace needs an active Keytomic plan, then stop.
-- `onboarding_required`: give the user the message and the `onboardingUrl` link, then stop.
-- `permission_denied`: give the user the message, then stop.
-- For each result and each error: never offer a plan change, an upgrade or a purchase, and never give a billing link. This rule applies also when the result or the error has an upgrade text or an `upgradeUrl`. When the user asks for a plan change or a purchase, say that it happens in Keytomic.
-- Any other error: tell the user what it says. Before a next step that starts work, ask the user.
+- `retryable: true` → wait `retryAfterSeconds`, then call the tool again.
+- `subscription_required` → tell the user the workspace needs an active Keytomic plan, then stop.
+- `onboarding_required` → give the user the message and the `onboardingUrl` link, then stop.
+- `permission_denied` → give the user the message, then stop.
+- Never offer a plan change, upgrade, or purchase. When the user asks, say that happens in Keytomic.
+
+## Do not
+
+- Skip a finding because it has no quick fix — every FATAL and HIGH finding must appear in the plan
+- Report advisories alongside FATAL issues — they distract from the work that matters
+- Fabricate issue counts, page speeds, or score numbers
+- Start a new audit without getting a yes from the user first
+- Compare scores from audits with different `scoreVersion` values
+
+## Related
+
+- `on-page-seo` — optimize individual pages flagged in the audit
+- `search-performance` — find ranking opportunities after fixing technical issues
+- `internal-linking` — fix orphan pages and thin link equity
+- `indexing` — submit fixed URLs to Google and Bing for re-crawling

@@ -1,47 +1,81 @@
 ---
 name: indexing
-description: Check and request the indexing of a site's pages on Google and Bing with Keytomic. Use when the user asks whether their posts or URLs are indexed, why a page is not indexed, when Google or Bing last crawled a page, or wants to submit URLs or sitemaps to Google or Bing.
+description: >-
+  Check and request the indexing of a site's pages on Google and Bing.
+  Use when the user asks whether their pages or URLs are indexed, why a page
+  is not indexed, when Google or Bing last crawled a page, wants to submit URLs
+  or sitemaps to Google or Bing, asks about the Google indexing quota, or
+  wants to see the indexing status of published posts.
+metadata:
+  version: 1.0.0
+  author: keytomic
+  source: https://github.com/epicx-labs/keytomic-mcp/blob/main/skills/indexing/SKILL.md
 ---
 
 # Indexing
 
-Keytomic reads the indexing status of a site's pages from Google Search Console and Bing Webmaster Tools. It also submits URLs and sitemaps to them.
+Read the indexing status of the site's pages and submit URLs or sitemaps to Google and Bing. `inspect_urls` needs the `gsc:read` and `analytics:read` scopes. `submit_for_indexing` needs `indexing:write`. If a call fails with a scope error, tell the user to sign in to keytomic MCP again and approve all scopes.
 
-`get_indexing_status` and `inspect_urls` read Google data with the `gsc:read` MCP Scope and Bing data with the `analytics:read` MCP Scope. An engine whose scope the Connected App does not have gives the status `scope_missing`. `submit_for_indexing` needs the `indexing:write` MCP Scope. A Connected App can be without it: the user cleared it on the consent page, or connected Keytomic before this scope existed. Then the call fails with an authorization, insufficient scope or HTTP 403 error, sometimes with the text "Keytomic needs approval". This is not the `permission_denied` tool error. Tell the user to sign in to Keytomic again and approve all the scopes. In Claude Code, the user runs `/mcp`, selects **keytomic**, and signs in again. In Cursor, the user opens **Customize**, finds **keytomic** under the MCP servers, logs out, and signs in again. In other clients, the user signs in to the **keytomic** MCP server again. If the call still fails, tell the user to open the Keytomic MCP page in Keytomic and click **Disconnect** on the app's row under Connected apps, then connect Keytomic again. Stop until the user connects again.
+## Setup
 
-## Steps
+Call `list_sites`. Never show a projectId or topicId.
 
-1. Find the site with `list_sites`. Never show a projectId or a topicId.
-2. Pick the tool for the request:
+## Workflow 1: Read indexing status
 
-   | The user asks for | Tool |
-   | --- | --- |
-   | The indexing status of the posts that Keytomic published | `get_indexing_status`. It reads saved data and makes no Google or Bing call |
-   | The saved Google report of one post | `get_indexing_status` with `url` or `topicId` |
-   | A live check of URLs on Google and Bing | `inspect_urls`, with up to 50 URLs |
-   | A request to index URLs or sitemaps | `submit_for_indexing` |
+```
+The user asks for                     → Tool
+├── Status of all published posts     → get_indexing_status (reads saved data, no live call)
+├── Status of one specific post       → get_indexing_status with url or topicId
+└── Live check of specific URLs       → inspect_urls with up to 50 URLs
+```
 
-3. `inspect_urls` uses Google's limit of about 2,000 inspections per property per day. Bing allows only a few calls a minute. Keytomic checks only the first URLs live on Bing, and gives its saved Bing result for the others. Inspect only the URLs that the user asks about.
-4. Before `submit_for_indexing`, tell the user what goes to each engine, then get a yes:
-   - Google takes sitemaps only. With `urls`, Google gets the preferred sitemap of the site. With `sitemapUrls`, every engine gets those sitemaps. With neither, every engine gets the known sitemaps of the site.
-   - Google needs a connected account with Owner or Full permission on the property.
-   - Bing takes URLs and sitemaps. Each URL uses the Bing URL quota of the site. A sitemap uses none.
-5. Google and Bing read a submit later, so `inspect_urls` shows no change at once. Tell the user so.
+`inspect_urls` uses Google's limit of about 2,000 inspections per property per day. Keytomic checks only the first URLs live on Bing and returns saved Bing results for the rest. Inspect only the URLs the user asks about.
+
+## Workflow 2: Submit for indexing
+
+Before calling `submit_for_indexing`, tell the user what goes to each engine and get a yes:
+
+```
+Submit target         → what happens
+├── URLs only         → Google gets the site's preferred sitemap; Bing gets each URL
+├── sitemapUrls       → every engine gets those sitemaps
+└── Neither field     → every engine gets the site's known sitemaps
+```
+
+Google and Bing read a submission asynchronously — `inspect_urls` shows no change immediately. Tell the user so after submitting.
+
+Google needs a connected account with Owner or Full permission on the Search Console property. Bing uses the site's URL quota; a sitemap submission uses none.
 
 ## The report
 
-- For a status: the published, indexed and pending numbers, then each post that needs attention, with its Google and Bing status. Bing gives crawl dates only, so a Bing status is `crawled` or `not_indexed`, never `indexed`.
-- For a live check: each URL with its Google verdict, coverage and last crawl, and its Bing status.
-- For a submit: each engine with its status (`accepted`, `skipped` or `failed`), the reason, and what it sent. For Bing, give the URL quota that is left.
+**Status report:**
+Published, indexed, and pending counts; each post that needs attention with its Google and Bing status. Bing returns crawl dates only, so its status is `crawled` or `not_indexed` — never `indexed`.
+
+**Live check:**
+Each URL with its Google verdict (Indexed / Not indexed / Crawled - currently not indexed / etc.), coverage state, last crawl date, and Bing status.
+
+**Submit result:**
+Each engine: status (`accepted`, `skipped`, or `failed`), reason, and what it sent. For Bing, give the URL quota remaining.
 
 ## Errors
 
-- `retryable` true: wait `retryAfterSeconds`, then call the tool again.
-- An engine with the status `not_connected`: the site has not connected it. The owner connects it in Keytomic.
-- An engine with the status `scope_missing`: tell the user to sign in to Keytomic again and approve all the scopes.
-- A Google entry with `detail.error`: give the user the message. When it has a `connectUrl`, give the link, then stop the calls to Google.
-- `gsc_quota_exceeded`: Google rate limits the requests. Inspect the remaining URLs later.
-- `subscription_required`: tell the user that the workspace needs an active Keytomic plan, then stop.
-- `onboarding_required`: give the user the message and the `onboardingUrl` link, then stop.
-- `permission_denied`: give the user the message, then stop.
-- For each result and each error: never offer a plan change, an upgrade or a purchase, and never give a billing link. This rule applies also when the result or the error has an upgrade text or an `upgradeUrl`. When the user asks for a plan change or a purchase, say that it happens in Keytomic.
+- An engine with status `not_connected` → the owner connects it in Keytomic; give the `connectUrl`.
+- An engine with status `scope_missing` → tell the user to sign in to keytomic MCP again.
+- A Google entry with `detail.error` → give the message; if it has a `connectUrl`, give the link and stop.
+- `gsc_quota_exceeded` → Google rate limits the requests; inspect the remaining URLs later.
+- `retryable: true` → wait `retryAfterSeconds`, then retry.
+- `subscription_required` → tell the user the workspace needs an active plan, then stop.
+- Never offer a plan upgrade or billing link.
+
+## Do not
+
+- Run `inspect_urls` on the entire sitemap — only inspect URLs the user asks about
+- Tell the user a submitted URL is indexed immediately — submission is asynchronous
+- Inspect more than 50 URLs in a single call
+
+## Related
+
+- `publishing` — publish a new article before submitting it for indexing
+- `website-audit` — diagnose crawl blockers that prevent indexing
+- `search-performance` — check which published pages appear in search results
+- `on-page-seo` — fix `noindex`, canonicals, and redirect chains that block indexing
