@@ -1,47 +1,108 @@
 ---
 name: workspace-setup
-description: Read and edit a Keytomic site's brand profile, Article Settings, indexing settings, author profiles, plan, Usage Limits and integrations. Use when the user asks what Keytomic knows about their brand, wants to change the brand voice, audience, guardrails, offer, tone, article length, authors, or post URL prefix, or asks what their plan allows or which integrations a site has.
+description: >-
+  Read and edit a Keytomic site's brand profile, Article Settings, indexing
+  settings, author profiles, plan usage, and integrations. Use when the user
+  asks what Keytomic knows about their brand, wants to change the brand voice,
+  audience, guardrails, offer, tone, article length, URL prefix, authors, or
+  default author, asks what their plan allows, wants to see which integrations
+  are connected, or asks about Usage Limits.
+metadata:
+  version: 1.0.0
+  author: keytomic
+  source: https://github.com/epicx-labs/keytomic-mcp/blob/main/skills/workspace-setup/SKILL.md
 ---
 
-# Workspace setup
+# Workspace Setup
 
-The brand profile is the owner's. Content generation uses it only after the owner completes the brand profile review in Keytomic. Edits through these tools spend no credits.
+Read the site's brand profile, settings, integrations, and plan — then make targeted edits. Brand profile edits affect how every future article is written. Read before every edit; never guess the current state.
 
-## Steps
+## Setup
 
-1. Find the site with `list_sites`. Never show a projectId.
-2. Read the site with `get_project` before any advice or edit. Without `sections`, it returns `profile`, `settings` and `integrations`. Add `usage` in `sections` for the plan:
-   - `profile`: name and domain, the brand profile (metadata, audience, Brand Voice, Content Guardrails, Offer Positioning, competitors), whether the review is complete, the setup checklist and the Domain Rating.
-   - `settings`: Article Settings, indexing settings, the automatic blog schedule and the author profiles with the default author.
-   - `usage`: the plan, the subscription state, and each Usage Limit with what is used and what is left.
-   - `integrations`: Search Console, Google Analytics, Bing Webmaster, each Shopify store and each publishing destination, with the status of each. An integration that is not connected, or needs attention, has a `connectUrl`. Only the owner connects or fixes it, in Keytomic.
-3. Report the state. Name what is missing from the setup checklist, whether the review is complete, and the Usage Limits that are near their cap.
-4. For an edit, show the user the exact fields and the new values, then get a yes, then call the tool:
+Call `list_sites`. Never show a projectId. Call `get_project` before any advice or edit to read the current state.
 
-   | Edit | Tool | Note |
-   | --- | --- | --- |
-   | Brand profile fields | `update_brand_profile` | `brandVoice`, `audienceProfile` and `contentGuardrails` replace the whole section: send every field of the section with the current values from the `profile` section. The other fields change one at a time. |
-   | Article length, tone, voice, links, images, YouTube, author override | `update_project_settings` with `articleSettings` | Only the named fields change. |
-   | URL prefix of the site's posts | `update_project_settings` with `indexing.urlPrefix` | `null` clears it. |
-   | Add an author | `save_author_profile` without `authorProfileId` | The first author becomes the default. One call makes one author. |
-   | Change an author | `save_author_profile` with `authorProfileId` | Send every field with the current values from the `settings` section. |
-   | Default author | `save_author_profile` with `authorProfileId` and `makeDefault` set to `true` | |
-   | Remove an author | `delete_author_profile` | Ask the user first. The result says which author became the default. |
+## Workflow 1: Read the site state
 
-5. After the edit, read the site again and confirm the new values to the user.
+Call `get_project` with the sections the question needs:
+
+```
+Section      → what it returns
+├── profile  → brand profile (name, domain, niche, audience, Brand Voice, Content Guardrails,
+│              Offer Positioning, competitors), review status, setup checklist, Domain Rating
+├── settings → Article Settings (tone, length, links, images, YouTube), URL prefix,
+│              automatic blog schedule, author profiles, default author
+├── integrations → Search Console, GA4, Bing Webmaster, Shopify stores, publishing
+│                  destinations — status of each; connectUrl for unconnected ones
+├── usage    → plan name, subscription state, each Usage Limit with used/remaining
+└── (default) → profile + settings + integrations (omit sections for all three)
+```
+
+Report the state: what is set, what is missing from the setup checklist, whether the brand profile review is complete, and which Usage Limits are near their cap.
+
+## Workflow 2: Edit the brand profile
+
+The brand profile is the owner's. Edits spend no credits. Only the owner completes the review in Keytomic.
+
+```
+Edit target                   → Tool + rules
+├── Any brand profile field   → update_brand_profile
+│   brandVoice, audienceProfile, contentGuardrails replace their whole section —
+│   send every existing field plus the change; other fields update one at a time
+├── Add a competitor          → add_brand_profile_competitor (makes 1 AI call; get yes first)
+└── Remove a competitor       → remove_brand_profile_competitor
+```
+
+Before any brand profile edit: show the user the exact fields and new values, get a yes, then call the tool. After the edit, read `get_project` again and confirm the new values.
+
+## Workflow 3: Edit Article Settings
+
+```
+Edit                            → Tool + field
+├── Article length, tone, voice,
+│   links, images, YouTube      → update_project_settings with articleSettings
+│                                  (only the named fields change)
+└── URL prefix of the site's
+    posts                       → update_project_settings with indexing.urlPrefix
+                                   (null clears it)
+```
+
+## Workflow 4: Manage author profiles
+
+```
+Action                → Tool
+├── Add an author     → save_author_profile (no authorProfileId)
+│                       The first author becomes the default
+├── Edit an author    → save_author_profile (with authorProfileId)
+│                       Send every field with current values from settings section
+├── Set default       → save_author_profile with makeDefault: true
+└── Remove an author  → delete_author_profile (ask first; result says the new default)
+```
 
 ## Limits
 
-- The brand profile review happens in Keytomic. Give the user the link from the `profile` section: `profileUrl`.
-- The automatic blog schedule is also set in Keytomic, in the site's automatic blog settings. No tool returns a link to it, so do not give `profileUrl` for it.
-- Plan changes and purchases also happen in Keytomic. No tool changes the plan. The billing rule in Errors applies.
-- Competitors, the sitemap inventory, screenshots and the Domain Rating are not editable here.
-- Put new content rules in Content Guardrails, Brand Voice or Offer Positioning. The legacy custom instructions field is read only.
+- Brand profile review happens in Keytomic; give the user the link from `profileUrl` in the profile section.
+- Automatic blog schedule is set in Keytomic's automatic blog settings; no tool links to it.
+- Plan changes and purchases happen in Keytomic; no tool changes the plan.
+- Competitors, sitemap inventory, screenshots, and Domain Rating are read-only here.
+- Put new content rules in Content Guardrails, Brand Voice, or Offer Positioning.
 
 ## Errors
 
-- `retryable` true: wait `retryAfterSeconds`, then call the tool again.
-- `subscription_required`: tell the user that the workspace needs an active Keytomic plan, then stop.
-- `onboarding_required`: give the user the message and the `onboardingUrl` link, then stop.
-- `permission_denied`: give the user the message, then stop.
-- For each result and each error: never offer a plan change, an upgrade or a purchase, and never give a billing link. This rule applies also when the result or the error has an upgrade text or an `upgradeUrl`. When the user asks for a plan change or a purchase, say that it happens in Keytomic.
+- `retryable: true` → wait `retryAfterSeconds`, then retry.
+- `subscription_required` → tell the user the workspace needs an active plan, then stop.
+- `onboarding_required` → give the user the message and the `onboardingUrl` link, then stop.
+- `permission_denied` → give the user the message, then stop.
+- Never offer a plan upgrade or billing link.
+
+## Do not
+
+- Edit the brand profile without reading `get_project` first
+- Send a partial `brandVoice`, `audienceProfile`, or `contentGuardrails` object — these replace the whole section
+- Tell the user to put content rules anywhere other than Content Guardrails, Brand Voice, or Offer Positioning
+- Offer to change the plan — say that happens in Keytomic
+
+## Related
+
+- `content-calendar` — use the brand profile context when planning and writing articles
+- `keyword-research` — use competitor domains from the brand profile for gap analysis
+- `analytics` — check integrations status for GA4 and Search Console

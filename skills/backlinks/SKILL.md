@@ -1,36 +1,77 @@
 ---
 name: backlinks
-description: Read a site's backlinks and backlink gaps from Keytomic and set the competitors of the gap list. Use when the user asks which sites link to them, about anchor text, broken or new backlinks, link authority or spam, which sites link to a competitor but not to them, link building or outreach, or wants to change their backlink competitors.
+description: >-
+  Read a site's backlinks, anchor text distribution, domain authority, broken
+  links, and backlink gaps from Keytomic. Use when the user asks which sites link
+  to them, about anchor text, broken or new backlinks, link authority or spam
+  scores, which sites link to a competitor but not to them, link building targets,
+  outreach opportunities, or wants to change their backlink competitor list.
+metadata:
+  version: 1.0.0
+  author: keytomic
+  source: https://github.com/epicx-labs/keytomic-mcp/blob/main/skills/backlinks/SKILL.md
 ---
 
 # Backlinks
 
-Keytomic keeps a backlink report for each site, the same data as the Backlinks page: the backlinks that point to the site, and the backlink gaps, which are pages that link to a competitor but not to the site.
+Read the site's backlink profile and competitor gap list. `get_backlinks` needs `visibility:read`. `set_backlink_competitors` needs `visibility:read` and `visibility:write`. If a call fails with a scope error, tell the user to sign in to keytomic MCP again and approve all scopes.
 
-`get_backlinks` needs the `visibility:read` MCP Scope. `set_backlink_competitors` needs both `visibility:read` and `visibility:write`. A Connected App can be without them: the user cleared them on the consent page, or connected Keytomic before these scopes existed. Then the call fails with an authorization, insufficient scope or HTTP 403 error, sometimes with the text "Keytomic needs approval". This is not the `permission_denied` tool error. Tell the user to sign in to Keytomic again and approve all the scopes. In Claude Code, the user runs `/mcp`, selects **keytomic**, and signs in again. In Cursor, the user opens **Customize**, finds **keytomic** under the MCP servers, logs out, and signs in again. In other clients, the user signs in to the **keytomic** MCP server again. If the call still fails, tell the user to open the Keytomic MCP page in Keytomic and click **Disconnect** on the app's row under Connected apps, then connect Keytomic again. Stop until the user connects again.
+## Setup
 
-## Steps
+Call `list_sites`. Never show a projectId.
 
-1. Find the site with `list_sites`. Never show a projectId.
-2. Read the report with `get_backlinks`. It reads saved data only and spends no credits. `fetchedAt` tells when Keytomic read the data.
-3. When no report is saved, give the user the `backlinksUrl`. The Backlinks page reads the data when the user opens it.
-4. To change the competitors of the gap list:
-   - Read the current list in `competitorDomains` of `get_backlinks`.
-   - Show the user the full new list, then get a yes. `set_backlink_competitors` replaces the list: send every domain that the list must have. An empty list clears it. A list has at most 10 domains.
-   - Tell the user that the gaps of a new competitor show after the next view of the Backlinks page.
+## Workflow 1: Read the backlink profile
 
-## The report
+Call `get_backlinks`. It reads saved data and uses no credits. `fetchedAt` says when Keytomic last updated it.
 
-- The backlinks: the referring page, the anchor text, the authority of the referring domain (0 to 100), dofollow or nofollow, the spam score (no spam score means that it was not checked, not that the link is clean), and whether the link is broken or new.
-- The gaps: the page that links to a competitor, and its outreach draft.
-- Say when the data was read (`fetchedAt`).
+If no report is saved yet, give the user the `backlinksUrl`. The Backlinks page reads the data when the user opens it.
+
+Report the profile:
+- **Backlinks**: the referring page URL, anchor text, domain authority (0–100), dofollow/nofollow, spam score, and whether the link is broken or new.
+- **Gaps**: pages that link to a competitor but not to the site, with the outreach draft Keytomic generated.
+- **Data age**: when `fetchedAt` was.
+
+## Workflow 2: Analyze the profile
+
+```
+User asks about              → surface from the data
+├── Best links               → sort by domain authority descending; flag dofollow
+├── Broken links             → filter broken: true; fix or reclaim these first
+├── Spam links               → filter spam score > 60; list for disavow consideration
+├── New links                → filter new: true; acknowledge or build on these
+├── Anchor text distribution → group by anchor, count; flag over-optimized exact-match anchors
+└── Link gaps                → list competitor gap pages with their outreach drafts
+```
+
+For the gap list: each row shows the competitor page that is linked, the domain, and the outreach draft. Tell the user the gaps update after the next time the Backlinks page is opened.
+
+## Workflow 3: Update competitor list
+
+The backlink gap list compares the site against up to 10 competitor domains.
+
+1. Read the current list from `competitorDomains` in `get_backlinks`.
+2. Show the user the full new list (not just the change). Get a yes.
+3. Call `set_backlink_competitors`. It replaces the list — send every domain the list must have. An empty list clears it.
+4. Tell the user that gaps for new competitors appear after the next Backlinks page view.
+
+## Do not
+
+- Fabricate domain authority scores, traffic, or spam scores
+- Use `set_backlink_competitors` with more than 10 domains (the tool rejects it)
+- Send a partial competitor list — the call replaces the whole list
+- Recommend disavowing a link without noting the spam score and checking the context first
 
 ## Errors
 
-- `retryable` true: wait `retryAfterSeconds`, then call the tool again.
-- `invalid_domains`: a value is not a domain. Ask the user for a domain such as `rival.com`.
-- `too_many_competitors`: the list has more than 10 domains. Ask the user which to keep.
-- `subscription_required`: tell the user that the workspace needs an active Keytomic plan, then stop.
-- `onboarding_required`: give the user the message and the `onboardingUrl` link, then stop.
-- `permission_denied`: give the user the message, then stop.
-- For each result and each error: never offer a plan change, an upgrade or a purchase, and never give a billing link. This rule applies also when the result or the error has an upgrade text or an `upgradeUrl`. When the user asks for a plan change or a purchase, say that it happens in Keytomic.
+- `invalid_domains` → a value is not a valid domain. Ask the user for a domain like `rival.com`.
+- `too_many_competitors` → more than 10 domains. Ask the user which to keep.
+- `retryable: true` → wait `retryAfterSeconds`, then retry.
+- `subscription_required` → tell the user the workspace needs an active plan, then stop.
+- Never offer a plan upgrade or billing link.
+
+## Related
+
+- `content-gap` — write content that earns contextual backlinks for target topics
+- `internal-linking` — distribute the equity from high-authority inbound links across the site
+- `website-audit` — check if any inbound links land on broken or redirected pages
+- `search-performance` — correlate link acquisition with ranking improvements
