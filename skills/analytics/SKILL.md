@@ -40,7 +40,7 @@ User asks about
 └── A device type                 → device: "desktop" | "mobile" | "tablet"
 ```
 
-For AI-assistant traffic specifically: set `trafficSegment: "llm"` and compare against organic to show what share of total sessions comes from AI platforms.
+For AI-assistant traffic specifically: set `trafficSegment: "llm"`. To show what share of total sessions comes from AI platforms, also read the same period and filters without `trafficSegment`, and divide the AI sessions by those total sessions. Do not divide by the organic sessions: organic is only one part of the total.
 
 ## Workflow 3: Events and key events
 

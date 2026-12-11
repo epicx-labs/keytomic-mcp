@@ -38,9 +38,13 @@ Step  Action
       └── A destination with draftMode not_supported → takes only publish
       └── A destination with draftMode receiver_decides (webhook) → the receiver decides
 
-4.    Call publish_draft WITHOUT confirm. The result has status: plan — nothing is sent yet.
+4.    Before the first publish_draft call, tell the user the article, the destination and the
+      mode, and get a yes. A first draft to a GoHighLevel destination runs on this call:
+      it sends the draft and returns the result, not a plan.
+      Otherwise call publish_draft WITHOUT confirm. The result has status: plan — nothing is sent yet.
       Show the plan: destination, mode, expected URL, new post or update, daily publish usage.
       Call again with confirm: true only after the user agrees.
+      Read the status of each result: a result that is not a plan was already sent.
 
 5.    If the call times out or returns internal_error, call get_publication_status first.
       The publish can still finish; a second call can use a second daily publish or add a second post.

@@ -109,9 +109,9 @@ After approval, for each `new` item:
 2. Call `search_keywords` for the cluster keyword to get exact `searchVolume`, `difficulty`, and `searchTrend` values.
 3. Call `add_keywords_to_calendar` with those values to queue the topic. If a collision is returned, nothing was added — show the collision to the user and ask if they want to proceed with `allowCannibalization: true`.
 
-For each `rewrite` item, call `list_calendar_topics` to find the existing topic and use `update_calendar_topic` to flag it for a refresh.
+For each `rewrite` item, do not change its calendar topic or start a new article: a topic that has an article returns `topic_has_article`. Chain `blog-refresher` to rewrite the existing article with `get_draft` and `update_draft`.
 
-After queuing, chain `content-calendar` to generate the articles.
+After queuing, chain `content-calendar` to generate the articles for the `new` items.
 
 ## Save the gap report
 

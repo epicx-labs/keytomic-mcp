@@ -134,6 +134,8 @@ COMPOUNDING tier for gaps, REVENUE for broken inbound links on money pages.
 
 From `get_visibility`:
 - Is AI Visibility set up?
+
+From `get_visibility_report`, for an explicit date range:
 - Brand mention rate on tracked prompts
 - Competitor share of voice
 
