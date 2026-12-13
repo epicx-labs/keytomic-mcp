@@ -12,6 +12,7 @@
   "homepage": "https://keytomic.com",
   "repository": "https://github.com/epicx-labs/keytomic-mcp",
   "license": "MIT",
+  "privacyPolicyUrl": "https://keytomic.com/privacy-policy",
   "keywords": [
     "ai-seo-agent",
     "ai-seo",
