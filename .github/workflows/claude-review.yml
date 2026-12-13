@@ -1,0 +1,69 @@
+name: Claude Review
+
+# Claude reviews a ready pull request when it is opened or marked ready for review, not on each push.
+# The review uses the Claude subscription of the person whose OAuth token is in the
+# CLAUDE_CODE_OAUTH_TOKEN secret. The action runs only when this file is the same as the
+# file on the default branch.
+on:
+  pull_request:
+    branches:
+      - main
+    types:
+      - opened
+      - ready_for_review
+
+jobs:
+  review:
+    # Bot PRs are skipped: Dependabot runs get no repository secrets, and the action refuses bot actors.
+    # Fork PRs are skipped: this repo is public, and a fork PR gets no repository secrets.
+    if: >-
+      github.event.pull_request.draft == false &&
+      github.event.pull_request.user.type != 'Bot' &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      pull-requests: write
+      issues: read
+      actions: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+
+      - uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          prompt: |
+            REPO: ${{ github.repository }}
+            PR NUMBER: ${{ github.event.pull_request.number }}
+
+            Review this pull request yourself and completely. Do not start subagents
+            and do not wait for anything: the run ends as soon as you answer.
+
+            This repository holds the public docs, plugin manifests and agent skills of the
+            Keytomic MCP server. The server code is not here. `README.md` documents the tools,
+            but it can lag behind the server, so a tool missing from it is not a finding.
+
+            1. Read title and description with `gh pr view` and the full diff with
+               `gh pr diff`. You may read files in the checkout for context.
+            2. Read `README.md` (tools, scopes, usage and errors) and `openai/README.md`.
+            3. Only report high-confidence findings:
+               - a skill or doc that contradicts `README.md`
+               - a skill step that makes a paid call or saves an edit without first getting
+                 the user's yes
+               - invalid JSON in a manifest (the Claude, Cursor and OpenAI versions differ
+                 on purpose)
+               - a secret, a private review case or a personal detail in the diff
+               Do not report style, taste, guesses or issues that existed before.
+            4. Verify every finding against the files again. If unsure, drop it.
+            5. Post each finding as an inline comment with
+               `mcp__github_inline_comment__create_inline_comment` and `confirmed: true`.
+            6. Always finish with exactly one `gh pr comment`, also without findings:
+               a `## Code review` heading, one sentence per finding or "No findings.",
+               and one line on what you checked.
+          claude_args: |
+            --model opus
+            --allowedTools "Bash(gh pr view:*),Bash(gh pr diff:*),Bash(gh pr comment:*),mcp__github_inline_comment__create_inline_comment"
