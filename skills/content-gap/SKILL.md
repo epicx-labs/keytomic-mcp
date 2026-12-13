@@ -106,7 +106,7 @@ Write content only after the user approves the table.
 
 After approval, for each `new` item:
 1. Use the `searchVolume`, `difficulty`, and `searchTrend` values that `search_keywords` returned for the cluster keyword in Step 2. Do not search again: each `search_keywords` call uses 1 monthly keyword search, and `add_keywords_to_calendar` uses none.
-2. Only for a cluster keyword with no values yet: call `get_project` with `sections: ["keywordSearches"]` to confirm searches remain, then call `search_keywords` for it.
+2. Only for a cluster keyword with no values yet: call `get_project` with `sections: ["keywordSearches"]` to confirm searches remain, tell the user that each search uses 1 monthly keyword search and how many remain, get a yes, then call `search_keywords` for it.
 3. Call `add_keywords_to_calendar` with those values to queue the topic. If a collision is returned, nothing was added — show the collision to the user and ask if they want to proceed with `allowCannibalization: true`.
 
 For each `rewrite` item, do not change its calendar topic or start a new article: a topic that has an article returns `topic_has_article`. Chain `blog-refresher` to rewrite the existing article with `get_draft` and `update_draft`.
