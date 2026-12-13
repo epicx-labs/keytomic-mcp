@@ -6,7 +6,7 @@ only the OpenAI plugin directory reads:
 - `plugin.json`: the manifest, with the listing text and the release notes
   under `extensions["com.openai"]`.
 - `mcp.json`: the remote MCP server.
-- `assets/keytomic.png`: the listing logo.
+- `assets/`: the listing logo. `plugin.json` names the file.
 
 The skills come from the shared `skills/` folder at the repo root.
 
