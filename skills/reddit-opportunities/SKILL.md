@@ -61,9 +61,11 @@ The draft follows the site's Agent Mode and respects the thread's Brand Mention 
 ```
 Action                   → Tool
 ├── Mark a thread done   → set_reddit_opportunity_status to done
-├── Hide a thread        → set_reddit_opportunity_status to hidden
-└── Restore a thread     → set_reddit_opportunity_status to open
+├── Hide a thread        → set_reddit_opportunity_status to dismissed
+└── Restore a thread     → set_reddit_opportunity_status to restored
 ```
+
+Restore works only for a done or hidden thread in History that is younger than `maxAgeHours` from `get_reddit_settings`.
 
 ## Workflow 7: Review history
 
@@ -80,7 +82,7 @@ Call `list_reddit_threads` with `view: "history"` to see threads that left the o
 ## Errors
 
 - `manual_check_used` → the site used today's scan. Give `checkNowAvailableAt`, then stop.
-- `opportunity_not_found` → the thread is not on the open list. Read `list_reddit_threads` again.
+- `opportunity_not_found` → the thread is not on the list it came from. Read `list_reddit_threads` again with that view (`open`, or `history` for a restore).
 - `reply_failed` → the reply broke brand rules; Keytomic saved no draft. Tell the user so.
 - `retryable: true` → wait `retryAfterSeconds`, then retry.
 - `subscription_required` → tell the user the workspace needs an active plan, then stop.

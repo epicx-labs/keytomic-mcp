@@ -30,7 +30,7 @@ If Keytomic is connected, call `list_sites` and pick the site. Then call `get_pr
 
 If the brand profile has competitors, use their domains as the basis for gap analysis in Step 2.
 
-Check `get_project` with `sections: ["keywordSearches"]` before running `search_keywords`. Tell the user how many searches remain. Each `search_keywords` call uses 1 monthly search.
+Check `get_project` with `sections: ["keywordSearches"]` before running `search_keywords`. Each `search_keywords` call uses 1 monthly search, which all members of the site share. Before the searches, tell the user how many `search_keywords` calls the plan needs (1 per seed keyword) and how many searches remain, and get a yes.
 
 ## Step 1: Expand seed keywords
 
@@ -53,7 +53,7 @@ Cluster by search intent before pulling data:
 ## Step 2: Pull search data
 
 **Keytomic is connected:**
-Call `search_keywords` with the seed. The result includes `searchVolume`, `difficulty`, `searchTrend`, and CPC. Run one call per seed keyword. For related seeds, batch closely related terms into one call.
+Call `search_keywords` with the seed. The result includes `searchVolume`, `difficulty`, `searchTrend`, and CPC. Each call takes one seed keyword; do not join several terms into one seed. The related keywords in the result cover the close variants. `searchTrend` is the monthly trend series, not a label: call a keyword rising, stable or declining from that series (for example, the last 3 months against the 3 before), and say that the label is derived.
 
 **Keytomic is not connected:**
 Use web search, the user's analytics export, or any available keyword tool to estimate monthly search volume and difficulty. Flag all estimates as `~est`.

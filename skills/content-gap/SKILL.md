@@ -34,7 +34,7 @@ Call `list_sites` and pick the site. Call `get_project` with `sections: ["profil
 - Competitor domains already in the brand profile
 - The setup checklist (is brand profile review complete?)
 
-Call `get_project` with `sections: ["keywordSearches"]` to check keyword search credits before running `search_keywords`.
+Call `get_project` with `sections: ["keywordSearches"]` to check keyword search credits before running `search_keywords`. Before the searches, tell the user how many `search_keywords` calls the plan needs (1 per seed keyword) and how many searches remain, and get a yes.
 
 ## Step 1: Snapshot existing content
 
@@ -50,7 +50,7 @@ Call `search_keywords` for each seed topic the user cares about (or extract 3–
 - Keywords the site already ranks in positions 1–5 (use `get_search_insight` with `kind: top_rankings`)
 - Keywords already covered by planned calendar topics
 
-Pick the highest-priority gaps: difficulty ≤ 50, search volume ≥ 100, rising or stable trend.
+Pick the highest-priority gaps: difficulty ≤ 50, search volume ≥ 100, rising or stable trend. `searchTrend` is the monthly trend series, not a label: call a keyword rising, stable or declining from that series (for example, the last 3 months against the 3 before), and say that the label is derived.
 
 ## Step 3: Find AI visibility gaps
 
@@ -110,6 +110,8 @@ After approval, for each `new` item:
 3. Call `add_keywords_to_calendar` with those values to queue the topic. If a collision is returned, nothing was added — show the collision to the user and ask if they want to proceed with `allowCannibalization: true`.
 
 For each `rewrite` item, do not change its calendar topic or start a new article: a topic that has an article returns `topic_has_article`. Chain `blog-refresher` to rewrite the existing article with `get_draft` and `update_draft`.
+
+For each `merge` item, pick the stronger URL. Chain `blog-refresher` to fold the weaker page's useful content into it, and tell the user to 301 the weaker URL to it in their CMS or server; no tool here makes a redirect.
 
 After queuing, chain `content-calendar` to generate the articles for the `new` items.
 
