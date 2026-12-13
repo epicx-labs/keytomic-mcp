@@ -37,11 +37,13 @@ Report the profile:
 User asks about              → surface from the data
 ├── Best links               → sort by domain authority descending; flag dofollow
 ├── Broken links             → filter broken: true; fix or reclaim these first
-├── Spam links               → filter spam score > 60; list for disavow consideration
+├── Spam links               → spam score above 60 in links, plus extraToxicLinks (toxic links of a large site that are not in links)
 ├── New links                → filter new: true; acknowledge or build on these
 ├── Anchor text distribution → group by anchor, count; flag over-optimized exact-match anchors
 └── Link gaps                → list competitor gap pages with their outreach drafts
 ```
+
+A null spam score means DataForSEO has no score: call the link unverified, not clean. `linkChecks` tells what a browser found on each checked link's page: leave links marked `page_gone` or `not_on_page` out of a disavow list. When `totalBacklinks` is above the saved links, `extraNewLinks` also has new links that are not in `links`.
 
 For the gap list: each row shows the competitor page that is linked, the domain, and the outreach draft. Tell the user the gaps update after the next time the Backlinks page is opened.
 

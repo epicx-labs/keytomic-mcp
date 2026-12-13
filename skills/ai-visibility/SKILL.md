@@ -31,7 +31,7 @@ Add `sections` for more detail:
 
 ```
 Section       → what it returns
-├── check     → the latest check results
+├── check     → the check overview: observations needed, used and left, canStart, blockedReason, latestCheck (no results; read them with get_visibility_report)
 ├── prompts   → the active and saved prompts
 └── suggestions → prompts the setup discovered but not yet activated
 ```
