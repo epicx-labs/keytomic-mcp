@@ -81,7 +81,7 @@ Action                                 → Tool + rules
 
 Before any edit: show the user the exact fields and new values, get a yes. Check `canEdit` in `get_draft` before editing — false means this connection cannot save edits. Tell the user so.
 
-After editing a published article: tell the user the live page does not change until the article is published again (use the `publishing` skill).
+After editing a published article: tell the user the live page does not change until the article is published again (use the `publishing` skill). One exception: only WordPress gets structured data from Keytomic, and a `structuredDataEdit` save can also send it to the live WordPress post. `liveUpdate` from `get_draft` tells when. That send needs the `content:publish` scope and the user's publish permission; without them, the edit saves and goes out with the next publish. When the save will reach the live post, tell the user before you ask for the yes. When `seoPluginCanOverride` is true, an SEO plugin on the site can show its own schema, so never tell the user that the live page shows Keytomic's structured data.
 
 ## Workflow 7: Hero image
 

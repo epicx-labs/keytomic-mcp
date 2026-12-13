@@ -319,8 +319,8 @@ as the authentication.
   traffic sources, top pages, and countries of a site, also for organic or AI
   assistant traffic only, and its events and key events.
 - **Workspace setup**: read a site's brand profile, settings, author profiles,
-  Usage Limits, and integrations. Edit the brand profile, the site settings
-  (article and indexing settings), and the author profiles.
+  Usage Limits, and integrations. Edit the brand profile and its competitors,
+  the site settings (article and indexing settings), and the author profiles.
 - **Content calendar**: read the topics planned for a site and their scheduled
   days, and read the number of keyword searches left for the site. Edit a
   topic, add topics from keywords or from a title, and start a content
@@ -353,7 +353,7 @@ as the authentication.
 | Area | Tools |
 | --- | --- |
 | Sites and workspace | `list_sites`, `get_project` |
-| Workspace edits | `update_brand_profile`, `update_project_settings`, `save_author_profile`, `delete_author_profile` |
+| Workspace edits | `update_brand_profile`, `add_brand_profile_competitor`, `remove_brand_profile_competitor`, `update_project_settings`, `save_author_profile`, `delete_author_profile` |
 | SEO Audits | `start_audit`, `watch_audit`, `get_audit`, `list_audits`, `list_audit_findings`, `list_audit_rows`, `list_audit_pages`, `list_audit_links` |
 | Search Console insights | `get_search_performance`, `get_search_insight` |
 | Search Console data | `search_analytics_query`, `list_sitemaps`, `list_sitemap_urls` |

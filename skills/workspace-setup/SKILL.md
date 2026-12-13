@@ -83,7 +83,7 @@ Action                → Tool
 - Brand profile review happens in Keytomic; give the user the link from `profileUrl` in the profile section.
 - Automatic blog schedule is set in Keytomic's automatic blog settings; no tool links to it.
 - Plan changes and purchases happen in Keytomic; no tool changes the plan.
-- Competitors, sitemap inventory, screenshots, and Domain Rating are read-only here.
+- Sitemap inventory, screenshots, and Domain Rating are read-only here. The brand profile competitors are separate from the backlink gap list, which `set_backlink_competitors` sets.
 - Put new content rules in Content Guardrails, Brand Voice, or Offer Positioning.
 
 ## Errors
