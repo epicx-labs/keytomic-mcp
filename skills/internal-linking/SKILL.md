@@ -94,6 +94,8 @@ Page type
 
 Every money page must be reachable in ≤ 3 clicks from the homepage. Pages deeper than 3 clicks get crawled less often and inherit less equity.
 
+For Keytomic articles, show each callout (Step 4) and each hub or cluster link (Step 5) with its exact text, and get a yes before the `update_draft` call, the same as in Step 3.
+
 ## Step 6: Verify and report
 
 After editing, re-run the internal link crawl (or update your counts). Give the after counts next to the before counts (in `seo/internal-links-report.md` when you work in the site's repository):

@@ -37,7 +37,7 @@ When the workspace can open only some topics for now, the content tools return o
 
 ## Workflow 2: Research keywords
 
-Before calling `search_keywords`, check `get_project` with `sections: ["keywordSearches"]` and tell the user how many searches remain. Each call uses 1 monthly search.
+Before calling `search_keywords`, check `get_project` with `sections: ["keywordSearches"]` tell the user how many searches remain and that each call uses 1 monthly search, which all members of the site share, and get a yes.
 
 Call `search_keywords` with the seed keyword. Report the seed keyword and each related keyword with its `searchVolume`, `difficulty`, `searchTrend`, and CPC. Keywords with no search volume are reference-only.
 
