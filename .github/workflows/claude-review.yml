@@ -1,6 +1,6 @@
 name: Claude Review
 
-# Claude reviews a ready pull request when it is opened or marked ready for review, not on each push.
+# Claude reviews a ready pull request when it is opened, marked ready for review, or gets a new push.
 # The review uses the Claude subscription of the person whose OAuth token is in the
 # CLAUDE_CODE_OAUTH_TOKEN secret. The action runs only when this file is the same as the
 # file on the default branch.
@@ -11,6 +11,7 @@ on:
     types:
       - opened
       - ready_for_review
+      - synchronize
 
 jobs:
   review:
