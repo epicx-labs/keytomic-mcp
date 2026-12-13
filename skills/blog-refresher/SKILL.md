@@ -119,7 +119,7 @@ Write the refresh only after the user approves.
 ## Phase 6: Write the refreshed version
 
 **Keytomic-managed articles:**
-Read the article with `get_draft` to get the exact current Markdown text. Use `update_draft` with `contentEdits` for targeted changes (find + replace pairs). For a full rewrite, use `update_draft` with `contentMarkdown` — read `get_draft` immediately before to avoid overwriting a newer save.
+Read the article with `get_draft` to get the exact current Markdown text. Use `update_draft` with `contentEdits` for targeted changes (find + replace pairs). For a full rewrite, use `update_draft` with `contentMarkdown` — read `get_draft` immediately before to avoid overwriting a newer save. Keep each `[[youtube:ID]]` token and each image URL that stays in the article: the save removes an image whose URL is no longer in the text.
 
 Refresh rules:
 - Keep the author's voice and existing strong sections

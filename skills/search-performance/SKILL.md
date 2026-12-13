@@ -28,7 +28,7 @@ Ask the user to export Search Console data (last 28 days, query + page dimension
 
 The highest ROI move in SEO: pages already indexed and seen, just not on page 1.
 
-**Keytomic:** Call `get_search_insight` with `kind: low_hanging_fruits`. It returns non-brand queries at positions 5–20 with a minimum impressions threshold, ranked by opportunity.
+**Keytomic:** Call `get_search_insight` with `kind: low_hanging_fruits`. It returns pages or queries in the position band just below the top results, with a minimum of impressions, most impressions first. It does not leave out brand queries: skip them yourself.
 
 **Manual / export:** Filter to positions 5–20 with impressions ≥ 100 (≥ 30 on small sites). Group by page, rank by impressions.
 
@@ -43,7 +43,7 @@ Give the findings (saved to `seo/search-performance-report.md` when you work in 
 
 Pages that ranked and are slipping need to be diagnosed before they fall off page 1.
 
-**Keytomic:** Call `get_search_insight` with `kind: declining`. Each result includes a `cause` field: `position_loss` (competitors pushed higher), `demand_loss` (search volume fell), `ctr_loss` (ranked but not clicked), or `unclear`.
+**Keytomic:** Call `get_search_insight` with `kind: declining`. Each result includes a `cause` field: `position_loss` (competitors pushed higher), `demand_loss` (search volume fell), `ctr_loss` (ranked but not clicked), or `unclear`. Rows with status `lost` (impressions before, none now) have no cause.
 
 **Manual / export:** Pull two consecutive 28-day windows. Isolate pages where average position dropped > 2 or clicks dropped > 20% with stable impressions.
 
@@ -54,7 +54,8 @@ Cause
 ├── position_loss → check competitor content gaps, add missing sections, refresh date
 ├── demand_loss   → check if the keyword is truly seasonal or dead; redirect to a surviving cluster
 ├── ctr_loss      → rewrite <title> and meta description; check for SERP feature distortion above the result
-└── unclear       → compare the page with the pages that now rank above it before you pick a fix
+├── unclear       → compare the page with the pages that now rank above it before you pick a fix
+└── lost (no cause) → check the URL with inspect_urls first: removed, redirected, noindexed or not indexed
 ```
 
 ## Workflow 3: CTR leak audit (positions 1–8)
@@ -96,14 +97,15 @@ Cannibalization type
 
 Pages in the sitemap with no search traffic are costing crawl budget.
 
-**Keytomic:** Call `get_search_insight` with `kind: zombie_pages`. It returns sitemap pages that have no meaningful search traffic in the last 90 days.
+**Keytomic:** Call `get_search_insight` with `kind: zombie_pages`. It returns sitemap pages with no Google impressions in a fixed recent period. A sitemap URL whose canonical URL is another one has no data of its own, so it also shows as a zombie, and pages with a recent sitemap lastmod are left out.
 
 For each zombie page:
 
 ```
 Decision
 ├── The topic has real search volume (check keyword-research) → rewrite, improve, or consolidate
-├── The topic has no search volume and no backlinks → noindex or 410
+├── The URL's canonical is another URL → fix the sitemap to list the canonical URL; do not noindex or 410 it
+├── The topic has no search volume and the user confirms no backlinks or other value → noindex or 410 after the user's yes
 └── The page is a utility (login, dashboard, API) → confirm it is excluded from sitemap; noindex if not
 ```
 

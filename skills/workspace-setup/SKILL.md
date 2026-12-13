@@ -59,12 +59,15 @@ Before any brand profile edit: show the user the exact fields and new values, ge
 ```
 Edit                            → Tool + field
 ├── Article length, tone, voice,
-│   links, images, YouTube      → update_project_settings with articleSettings
+│   links, images, YouTube,
+│   author override             → update_project_settings with articleSettings
 │                                  (only the named fields change)
 └── URL prefix of the site's
     posts                       → update_project_settings with indexing.urlPrefix
                                    (null clears it)
 ```
+
+Before a settings edit: show the user the exact fields and new values, get a yes, then call the tool.
 
 ## Workflow 4: Manage author profiles
 
@@ -77,6 +80,8 @@ Action                → Tool
 ├── Set default       → save_author_profile with makeDefault: true
 └── Remove an author  → delete_author_profile (ask first; result says the new default)
 ```
+
+Before you add, edit or set an author as default: show the user the exact fields and new values, get a yes, then call the tool.
 
 ## Limits
 

@@ -18,7 +18,7 @@ Publish a content calendar article to a connected CMS destination. `publish_draf
 
 ## Setup
 
-Call `list_sites`. Never show a projectId, topicId, or destinationId. Name a topic by its title and scheduled day; name a destination by its provider name.
+Call `list_sites`. Never show a projectId, topicId, or destinationId. Name a topic by its title and scheduled day; name a destination by its name and provider.
 
 ## Workflow 1: Publish an article
 

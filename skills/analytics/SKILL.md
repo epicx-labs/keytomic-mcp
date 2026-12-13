@@ -57,7 +57,7 @@ Set `startDate` and `endDate` as `YYYY-MM-DD`. Without them, the period is the 2
 ```
 Period shorthand → startDate / endDate
 ├── "last week"    → Monday to Sunday last week
-├── "this month"   → 1st of this month to yesterday
+├── "this month"   → 1st of this month to yesterday (on the 1st, there is no data for this month yet: say so)
 ├── "last 90 days" → 90 days ago to yesterday
 └── "last year"    → first to last day of last year
 ```
