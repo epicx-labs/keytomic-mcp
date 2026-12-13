@@ -31,9 +31,12 @@ Section      → what it returns
 │              Offer Positioning, competitors), review status, setup checklist, Domain Rating
 ├── settings → Article Settings (tone, length, links, images, YouTube), URL prefix,
 │              automatic blog schedule, author profiles, default author
-├── integrations → Search Console, GA4, Bing Webmaster, Shopify stores, publishing
-│                  destinations — status of each; connectUrl for unconnected ones
-├── usage    → plan name, subscription state, each Usage Limit with used/remaining
+├── integrations → Search Console, GA4, Bing Webmaster, Shopify stores —
+│                  status of each; connectUrl for unconnected ones
+├── usage    → plan name, subscription state, each Usage Limit with used/remaining (on request)
+├── destinations → publishing destinations and their status (on request)
+├── property → the Search Console property and the Google account's permission level (on request)
+├── keywordSearches → the keyword searches the site has left (on request)
 └── (default) → profile + settings + integrations (omit sections for all three)
 ```
 
