@@ -71,7 +71,7 @@ Period shorthand → startDate / endDate
 - For events: event name, count, users, and key events flag.
 - Surface the one or two findings that need action: a source growing fast, a page dropping, AI traffic emerging.
 
-Save to `seo/analytics-report.md` when the user asks for a written report.
+Save to `seo/analytics-report.md` when the user asks for a written report and you work in the site's repository.
 
 ## Errors
 

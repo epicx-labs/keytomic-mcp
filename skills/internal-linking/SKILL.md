@@ -49,7 +49,7 @@ Money page
 
 Footer and nav links do not count toward the threshold. A sitewide footer link is 1 template link repeated; it carries none of the topical context a body link carries.
 
-Take a snapshot of before counts in `seo/internal-links-report.md` before editing anything.
+Take a snapshot of the before counts before editing anything. When you work in the site's repository, save it in `seo/internal-links-report.md`.
 
 ## Step 3: Inject contextual links
 
@@ -64,7 +64,7 @@ Match each source page to 1–3 money page targets whose topic the post already 
 6. Edit minimally: wrap an existing phrase when it fits. If no phrase fits, add 1 new sentence that is useful on its own. Never rewrite the paragraph.
 
 **For Keytomic-managed articles:**
-Read the article with `get_draft` before editing. Then use `update_draft` with `contentEdits` — each edit has `find` (copied exactly from the Markdown text) and `replace`. Never send both `contentEdits` and `contentMarkdown` in the same call. After the edit, remind the user that published articles need to be republished to update the live page.
+Read the article with `get_draft` before editing. Show the user the links to add in each post, get a yes, then use `update_draft` with `contentEdits` — each edit has `find` (copied exactly from the Markdown text) and `replace`. Never send both `contentEdits` and `contentMarkdown` in the same call. After the edit, remind the user that published articles need to be republished to update the live page.
 
 ## Step 4: Product callouts
 
@@ -96,7 +96,7 @@ Every money page must be reachable in ≤ 3 clicks from the homepage. Pages deep
 
 ## Step 6: Verify and report
 
-After editing, re-run the internal link crawl (or update your counts). Write the after counts next to the before counts in `seo/internal-links-report.md`:
+After editing, re-run the internal link crawl (or update your counts). Give the after counts next to the before counts (in `seo/internal-links-report.md` when you work in the site's repository):
 
 ```markdown
 # Internal Links Report

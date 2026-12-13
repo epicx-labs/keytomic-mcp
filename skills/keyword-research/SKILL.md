@@ -14,7 +14,7 @@ metadata:
 
 # Keyword Research
 
-Map seed keywords to a prioritized target list with search volume, difficulty, demand trend, and intent. Output is `seo/keyword-map.csv` plus a prioritized shortlist the user can act on immediately.
+Map seed keywords to a prioritized target list with search volume, difficulty, demand trend, and intent. Output is a keyword map (saved to `seo/keyword-map.csv` when you work in the site's repository) plus a prioritized shortlist the user can act on immediately.
 
 ## Inputs
 
@@ -88,7 +88,7 @@ Filter out keywords where:
 
 ## Step 4: Build the keyword map
 
-Write `seo/keyword-map.csv`:
+Give the keyword map (saved to `seo/keyword-map.csv` when you work in the site's repository):
 
 ```csv
 keyword,search_volume,difficulty,trend,intent,priority_score,page_type,notes
@@ -99,7 +99,7 @@ keyword,search_volume,difficulty,trend,intent,priority_score,page_type,notes
 
 Sort by `priority_score` descending, then `search_volume` descending.
 
-Group into `seo/keyword-clusters.md`:
+Group into clusters (saved to `seo/keyword-clusters.md` when you work in the site's repository):
 
 ```markdown
 # Keyword clusters

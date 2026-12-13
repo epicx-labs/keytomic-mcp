@@ -15,7 +15,7 @@ metadata:
 
 # Content Gap Analysis
 
-Find the content the site should publish next: topics competitors cover, queries the site does not rank for, and prompts where AI platforms do not mention the brand. Output is `seo/content-gap.md` with a prioritized batch of 5 content pieces ready for creation.
+Find the content the site should publish next: topics competitors cover, queries the site does not rank for, and prompts where AI platforms do not mention the brand. Output is a report (saved to `seo/content-gap.md` when you work in the site's repository) with a prioritized batch of 5 content pieces ready for creation.
 
 Do not write articles here. Surface the gap, build the plan, get approval, then chain `content-calendar` to execute.
 
@@ -115,7 +115,7 @@ After queuing, chain `content-calendar` to generate the articles for the `new` i
 
 ## Save the gap report
 
-Write `seo/content-gap.md`:
+Give the report (saved to `seo/content-gap.md` when you work in the site's repository):
 
 ```markdown
 # Content Gap Report

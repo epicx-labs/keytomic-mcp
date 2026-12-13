@@ -59,7 +59,7 @@ Check each item against the primary query:
 2. **Score.** Produce a tight PASS/FIX scorecard (max 8 rows).
 3. **Skip cosmetic churn.** If the page already passes every structural check, say so and stop. No fewer-than-30-word wording tweaks just to touch the page.
 4. **Ship the fix.** Apply structural upgrades: title, H1, lead, H2s, `<table>`, visible Q&A. Never fabricate stats or prices.
-5. **Apply.** For Keytomic articles, use `update_draft` with `contentEdits` for targeted changes (read the article with `get_draft` first so the `find` text is exact). For CMS pages outside Keytomic, edit the source file directly.
+5. **Apply.** For Keytomic articles, show the user the exact edits, get a yes, then use `update_draft` with `contentEdits` for targeted changes (read the article with `get_draft` first so the `find` text is exact). Tell the user that an edit to a published article does not change the live page until the article is published again (use the `publishing` skill). For pages outside Keytomic, edit the source file when you work in the site's repository; otherwise give the user the exact changes to make in their CMS.
 
 ## Output format
 
@@ -76,7 +76,7 @@ Check each item against the primary query:
 | Bot access and mobile | PASS / FIX | ... |
 ```
 
-Save the report to `seo/on-page-report.md` with the page URL, the date, and the before/after for each FIX row.
+Give the report with the page URL, the date, and the before/after for each FIX row. When you work in the site's repository, also save it to `seo/on-page-report.md`.
 
 ## Do not
 

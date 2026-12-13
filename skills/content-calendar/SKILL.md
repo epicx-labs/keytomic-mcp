@@ -20,7 +20,7 @@ Plan, write, and manage articles on a Keytomic content calendar. The daily autom
 
 ## Setup
 
-Call `list_sites`. Never show a projectId, topicId, or runId. Name a topic by its title and scheduled day. The content tools need the `content:read` and `content:write` MCP scopes. If a call fails with an authorization or scope error, tell the user to sign in to the keytomic MCP server again and approve all scopes.
+Call `list_sites`. Never show a projectId, topicId, or runId. Name a topic by its title and scheduled day. The read tools need the `content:read` MCP scope. The tools that change data need both `content:read` and `content:write`. If a call fails with an authorization or scope error, tell the user to sign in to the keytomic MCP server again and approve all scopes.
 
 ## Workflow 1: Read the calendar
 
@@ -32,6 +32,8 @@ The user asks for                     → Tool
 ```
 
 Report each topic: title, primary keyword with volume, scheduled day, review status, whether the article is written or published.
+
+When the workspace can open only some topics for now, the content tools return only those and a `lockedTopicCount`. Say how many topics are locked for now. Never offer a plan upgrade or billing link.
 
 ## Workflow 2: Research keywords
 
@@ -48,6 +50,8 @@ Action                                 → Tool + rules
 ├── Add a topic from a user-written title → create_calendar_topic (uses 1 keyword search)
 └── Move or edit a topic's fields      → update_calendar_topic (show changes, get yes first)
 ```
+
+Before `add_keywords_to_calendar` or `create_calendar_topic`, tell the user what the call uses and get a yes. Both need articles left this month, or Article Credits, for the new topics. `create_calendar_topic` also uses 1 monthly keyword search: read `get_project` with `sections: ["keywordSearches"]` first and say how many remain. `add_keywords_to_calendar` uses no keyword search.
 
 If `add_keywords_to_calendar` or `create_calendar_topic` returns collisions, nothing was added. Show the collisions. Call again with `allowCannibalization: true` only after the user agrees.
 
@@ -85,7 +89,7 @@ After editing a published article: tell the user the live page does not change u
 
 ## Workflow 7: Hero image
 
-Call `generate_hero_image` without `confirm` first. The plan shows credits needed (1 Blog Hero Credit per image). Show the plan and get a yes. If the call times out, read the article with `get_draft` before calling again — the image can still finish, and a second call uses a second credit.
+Call `generate_hero_image` without `confirm` first. The plan shows credits needed (1 Blog Hero Credit per image). Show the plan and get a yes. If the call times out, read the article with `get_draft` before calling again — the image can still finish, and a second call uses a second credit. When the result is `generated_not_attached`, the credit is used and the image is in the Image Studio Media Library: tell the user to attach it in Content Studio. Do not call again.
 
 ## The report
 
@@ -113,7 +117,7 @@ Call `generate_hero_image` without `confirm` first. The plan shows credits neede
 - Call `generate_article` or `start_content_calendar` with `confirm: true` without showing the plan first
 - Send both `contentEdits` and `contentMarkdown` in the same `update_draft` call
 - Fabricate article text, keyword volumes, or credit counts
-- Tell the user a published article is live until they publish it again via the `publishing` skill
+- Tell the user an edit to a published article is live before it is published again with the `publishing` skill. The one exception is a `structuredDataEdit` that `liveUpdate` sends to the live WordPress post
 
 ## Related
 

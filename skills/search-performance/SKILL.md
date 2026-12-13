@@ -37,7 +37,7 @@ For each opportunity page, check:
 2. **Structural gaps:** does the page have a real HTML `<table>` and Q&A `<h2>`s aligned to the query? Add them if missing.
 3. **Internal links:** does any high-traffic page link to this URL with a descriptive anchor? Use `internal-linking`.
 
-Save findings to `seo/search-performance-report.md`.
+Give the findings (saved to `seo/search-performance-report.md` when you work in the site's repository).
 
 ## Workflow 2: Declining pages
 
@@ -119,7 +119,7 @@ For anything not covered by the insight kinds, use `search_analytics_query` with
 
 ## The report
 
-Save findings to `seo/search-performance-report.md`:
+Give the findings (saved to `seo/search-performance-report.md` when you work in the site's repository):
 
 ```markdown
 # Search Performance Report

@@ -143,7 +143,7 @@ COMPOUNDING if the brand has 0 mentions on commercial prompts. Use `content-gap`
 
 ## Step 4: Build the roadmap
 
-Write `seo/roast-roadmap.md` ordered by tier, then by number of affected revenue pages:
+Give the roadmap (and, when you work in the site's repository, write it to `seo/roast-roadmap.md`) ordered by tier, then by number of affected revenue pages:
 
 ```markdown
 # SEO Roast Roadmap

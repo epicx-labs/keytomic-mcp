@@ -67,7 +67,7 @@ Useful modifiers: `Best`, `Top`, `Complete`, `Free`, `[Year]`, numbers, `Essenti
 
 5. **Draft 3–5 options.** Pick the one that is accurate, concise, and most likely to earn the click.
 
-6. **Apply the change.** For Keytomic articles: use `update_draft` with the `title` field for the visible H1 title and `seoTitle` for the SERP title. For CMS pages outside Keytomic: edit the page's title tag and H1 directly.
+6. **Apply the change.** For Keytomic articles: show the user the old and new values, get a yes, then use `update_draft` with the `title` field for the visible H1 title and `seoTitle` for the SERP title. Tell the user that an edit to a published article does not change the live page until the article is published again (use the `publishing` skill). For pages outside Keytomic: edit the page's title tag and H1 when you work in the site's repository; otherwise give the user the new values to set in their CMS.
 
 7. **For bulk work**: return a before/after table (see output format below) and explain the pattern used for each change.
 

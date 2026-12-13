@@ -74,7 +74,7 @@ Do not list LOW and advisory findings in the main fix plan. Group them in a sing
 
 ## Step 5: Save the fix plan
 
-Write `seo/audit-report.md`:
+Give the report (saved to `seo/audit-report.md` when you work in the site's repository):
 
 ```markdown
 # Audit Report
