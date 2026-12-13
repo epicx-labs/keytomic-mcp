@@ -30,7 +30,7 @@ listing text does.
    refuses a plugin repo that has a `.py` file. From a keytomic checkout:
 
    ```bash
-   python3 packages/scripts/build_openai_zip.py --plugin-repo ../keytomic-mcp
+   pnpm zip:openai --plugin-repo ../keytomic-mcp
    ```
 
    Give `--plugin-repo` the path of your keytomic-mcp checkout. The script
