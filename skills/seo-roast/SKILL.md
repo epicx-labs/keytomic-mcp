@@ -58,14 +58,15 @@ Call `get_visibility` to see if AI Visibility is set up. Read the mention rates 
 **Backlinks (Keytomic):**
 Call `get_backlinks` to check domain authority, broken links, and gap data.
 
-**Manual checks (always run):**
+**Manual checks (always run):** with a shell, run the commands below. Without one, fetch the same URLs with the client's web tool, or ask the user to check them; never say a check ran when it did not.
 
 ```bash
 # Check robots.txt for default-deny or AI crawler blocks
 curl -s https://example.com/robots.txt
 
-# Check canonical and noindex
+# Check canonical and noindex: the headers, then the meta robots tag and rel=canonical in the HTML
 curl -sI https://example.com/money-page
+curl -s https://example.com/money-page | grep -i -E '<meta[^>]+robots|rel="canonical"'
 
 # Check sitemap resolves to XML
 curl -s https://example.com/sitemap.xml | head -5
@@ -81,7 +82,7 @@ Work through each point. Surface only real findings — no fabricated issues.
 Checks
 ├── robots.txt: does it block Bingbot, OAI-SearchBot, PerplexityBot, or Googlebot?
 │   → FATAL if any revenue page is blocked
-├── noindex on money pages: check canonical and X-Robots-Tag headers
+├── noindex on money pages: check the X-Robots-Tag header, the meta robots tag and the canonical in the HTML
 │   → FATAL
 ├── Sitemap: does it resolve to valid XML with the right URLs?
 │   → REVENUE if missing or stale
@@ -124,7 +125,7 @@ COMPOUNDING tier. Use the `internal-linking` skill to fix.
 ### 5. Authority and links
 
 From `get_backlinks`:
-- Domain authority (DR) vs. the top 3 competitors for the primary keyword
+- The authority of the referring domains and the link counts (`get_backlinks` has no site score and no competitor scores: compare with competitors only from another source, and say which)
 - Broken inbound links (links returning 404 or redirecting to wrong pages)
 - Competitor gap pages (sites linking to competitors but not to this site)
 

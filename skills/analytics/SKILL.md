@@ -67,7 +67,7 @@ Period shorthand → startDate / endDate
 - Name the period and the comparison period.
 - For performance: each metric with its value and change (up/down, % or absolute).
 - For sources: the top 5 sources by sessions with their share.
-- For pages: the top 5 pages by sessions with their share.
+- For pages: the top 5 pages by views.
 - For events: event name, count, users, and key events flag.
 - Surface the one or two findings that need action: a source growing fast, a page dropping, AI traffic emerging.
 

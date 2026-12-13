@@ -27,7 +27,7 @@ KEYWORD:      the primary query the page should rank for (or pull from GSC / Key
 
 ## Step 0: Get query data
 
-If Keytomic is connected, call `list_sites` and pick the site. Use `get_search_insight` with `kind: top_rankings` or `kind: underperforming` to pull real impressions, CTR, average position, and top queries for this URL before rewriting anything. Do not guess what the page already ranks for.
+If Keytomic is connected, call `list_sites` and pick the site. Use `search_analytics_query` with the query dimension and a filter on this page's URL to pull its real queries with impressions, CTR and average position before rewriting anything. `get_search_insight` with `kind: underperforming` tells whether the page gets fewer clicks than its position should give. Do not guess what the page already ranks for.
 
 If the page is a Keytomic-managed article, call `get_draft` to read the article title, SEO title, SEO description, and Markdown text before making any changes.
 
@@ -39,7 +39,7 @@ Nothing on-page counts if search engines cannot render or index the page cleanly
 - **Rendered content:** Core copy, `<h1>`, `<h2>`s, and tables must appear in the initial server HTML — not hidden behind JavaScript or lazy loading.
 - **Bot access:** Public pages must allow `Googlebot`, `Bingbot`, `OAI-SearchBot`, and `PerplexityBot` in `robots.txt`. Check for WAF rules that block known bot user agents.
 - **Mobile:** No horizontal overflow at 375px. Mobile triggers more AI Overviews than desktop.
-- **Crawl hygiene:** Thin pages, off-topic stubs, and `?param` spider traps dilute site focus. Mark them `noindex` or `410`.
+- **Crawl hygiene:** Thin pages, off-topic stubs, and `?param` spider traps dilute site focus. List them for the user; recommend `noindex` or `410` only for pages the user confirms have no links or value.
 
 ## 2. On-page checklist (`Title → H1 → Lead → H2s → Table`)
 
