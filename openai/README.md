@@ -25,15 +25,18 @@ listing text does.
 ## Release a new version
 
 1. Change `version` in `plugin.json` and write new `release_notes`.
-2. Build the ZIP from the repo root:
+2. Build the ZIP with the build script in the private epicx-labs/keytomic
+   repo. The script is not in this repo, because the Claude plugin directory
+   refuses a plugin repo that has a `.py` file. From a keytomic checkout:
 
    ```bash
-   python3 scripts/build_openai_zip.py
+   pnpm zip:openai --plugin-repo ../keytomic-mcp
    ```
 
-   The script writes `dist/keytomic-<version>.zip` with the review block in
-   its `plugin.json`. It replaces the Claude
-   Code and Cursor sign-in sentence in the skills with the ChatGPT and Codex
+   Give `--plugin-repo` the path of your keytomic-mcp checkout. The script
+   writes `dist/keytomic-<version>.zip` in that checkout, with the review
+   block in its `plugin.json`. It replaces the Claude Code and Cursor
+   sign-in sentence in the skills with the ChatGPT and Codex
    sentence when a skill has it, asks for the scopes of the task instead of
    all the scopes, and fails when a skill still names another client.
 3. Upload the ZIP in the OpenAI dashboard and submit it for review.
