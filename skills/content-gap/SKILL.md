@@ -39,7 +39,7 @@ Call `get_project` with `sections: ["keywordSearches"]` to check keyword search 
 ## Step 1: Snapshot existing content
 
 **Keytomic is connected:**
-Call `list_calendar_topics` without dates to see all planned and published topics. Note the primary keywords and scheduled days. This is the baseline — do not propose content that already exists or is planned.
+Call `list_calendar_topics` without dates to see all planned and published topics. Page with `startRow` until `nextStartRow` is empty. Note the primary keywords and scheduled days. This is the baseline — do not propose content that already exists or is planned.
 
 **Manual:**
 Ask the user to list their existing content topics, or point to their sitemap.

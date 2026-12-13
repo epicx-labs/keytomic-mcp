@@ -28,7 +28,7 @@ KEYWORD:           the primary query it should rank for (pull from GSC or Keytom
 ## Phase 1: Current state analysis
 
 **Keytomic is connected:**
-Call `list_sites`, find the topic in `list_calendar_topics`, then call `get_draft` to read the current article text, SEO fields, and word count. Call `get_search_insight` with `kind: declining` or `kind: low_hanging_fruits` to see the page's current position, impressions, and CTR.
+Call `list_sites`, find the topic in `list_calendar_topics` (page with `startRow` until `nextStartRow` is empty), then call `get_draft` to read the current article text, SEO fields, and word count. Call `search_analytics_query` with the query dimension and a filter on the post's URL to read its position, impressions, CTR and top queries. `get_search_insight` with `kind: declining` tells whether the page is losing traffic, and why.
 
 **Manual:**
 Read the current post. If you have GSC access, pull the page's impressions, clicks, average position, and top queries for the last 28 days.
