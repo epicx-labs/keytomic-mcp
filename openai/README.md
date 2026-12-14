@@ -9,6 +9,8 @@ only the OpenAI plugin directory reads:
 - `assets/`: the listing logo. `plugin.json` names the file.
 
 The skills come from the shared `skills/` folder at the repo root.
+`onboardingSkill` in `plugin.json` names `workspace-setup`, so ChatGPT offers
+the setup interview of that skill after a user installs the plugin.
 
 The review block (the review test cases, the starter prompts for review and
 the demo video link) is private, so it is not in this repo. Keep it in

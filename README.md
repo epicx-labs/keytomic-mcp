@@ -55,7 +55,7 @@ The Claude and Cursor plugins add the same server and these seventeen skills:
 | `seo-title-optimization` | Rewrite title tags and meta descriptions to lift click-through rate |
 | `seo-roast` | Revenue-first teardown of a site: surface fatal blockers and ship a prioritized fix roadmap |
 | `analytics` | Report the Google Analytics 4 traffic and events of a site |
-| `workspace-setup` | Finish onboarding step by step: connect Search Console, Google Analytics and a publishing destination, and complete the brand profile, the settings and the author profiles |
+| `workspace-setup` | Finish onboarding step by step: connect Search Console, a publishing destination, Google Analytics and Bing Webmaster, and complete the brand profile, the settings and the author profiles |
 | `content-calendar` | Research keywords, plan and edit the calendar topics, start a calendar run, write and edit articles, and generate hero images |
 | `publishing` | Publish an article to a connected CMS as a draft or live, and check where it was published |
 | `indexing` | Read the indexing status of pages on Google and Bing, inspect URLs, and submit URLs and sitemaps |
@@ -283,6 +283,25 @@ also add the server by hand:
 Each client that supports remote MCP servers can use the same URL:
 `https://app.keytomic.com/mcp`. Use Streamable HTTP as the transport and OAuth
 as the authentication.
+
+### First steps after you install
+
+Ask the assistant to set up your Keytomic workspace, for example "Set up my
+Keytomic workspace". The `workspace-setup` skill then:
+
+1. Shows the setup state of your site: the setup steps that are done, the
+   connections, the brand profile, the Article Settings, and the authors.
+2. Asks you to connect Search Console and a publishing destination. Setup
+   needs both. It also recommends Google Analytics and Bing Webmaster, which
+   you can skip. For each connection, it tells you why it is important and
+   what you lose without it, and gives the Keytomic link. You connect each
+   one in Keytomic; the skill checks it again before it says "connected".
+3. Asks you about the brand profile, one section at a time, and about the
+   Article Settings and the authors. It changes nothing until you say yes.
+4. Offers to start the first content calendar and to publish the first
+   article.
+
+In ChatGPT, the plugin offers this setup after you install it.
 
 ## Requirements
 
