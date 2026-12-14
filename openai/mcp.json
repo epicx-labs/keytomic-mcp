@@ -3,7 +3,20 @@
   "mcpServers": {
     "keytomic": {
       "type": "streamable-http",
-      "url": "https://app.keytomic.com/mcp"
+      "url": "https://app.keytomic.com/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://app.keytomic.com/api/auth/oauth2/authorize",
+            "tokenUrl": "https://app.keytomic.com/api/auth/oauth2/token",
+            "registrationUrl": "https://app.keytomic.com/api/auth/oauth2/register",
+            "client": {
+              "mode": "dcr"
+            }
+          }
+        }
+      }
     }
   }
 }
