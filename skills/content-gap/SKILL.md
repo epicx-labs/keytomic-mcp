@@ -154,4 +154,4 @@ Update the status column (`planned → queued → in progress → published`) as
 - `keyword-research` — deeper keyword expansion for a specific seed
 - `content-calendar` — write, edit, and publish the articles once the gap plan is approved
 - `ai-visibility` — track how AI platforms cite the brand on the target prompts
-- `search-performance` — find which existing pages are losing ground and need a refresh instead of new content
+- `site-performance` — find which existing pages are losing ground and need a refresh instead of new content

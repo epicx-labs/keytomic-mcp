@@ -98,4 +98,4 @@ When the schedule runs checks automatically, a user can only start the first che
 - `content-gap` — write content that answers the AI prompts where the brand is missing
 - `reddit-opportunities` — engage in the conversations AI platforms surface
 - `workspace-setup` — edit the brand profile and competitors that AI Visibility tracks
-- `search-performance` — combine AI visibility data with organic search rankings
+- `site-performance` — combine AI visibility data with organic search rankings

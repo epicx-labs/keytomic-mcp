@@ -140,5 +140,5 @@ Do not write the content. Offer to chain `content-gap` to plan the content calen
 
 - `content-gap` — plan content around the keyword shortlist
 - `on-page-seo` — optimize existing pages for target keywords
-- `search-performance` — find quick wins from current rankings
+- `site-performance` — find quick wins from current rankings
 - `content-calendar` — schedule and write articles for chosen keywords

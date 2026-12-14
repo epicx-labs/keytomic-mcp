@@ -245,5 +245,5 @@ Before you add, edit or set an author as default: show the user the exact fields
 
 - `content-calendar` — start the first calendar run and write articles with the brand profile
 - `publishing` — publish the first article to the connected destination
-- `search-performance` and `analytics` — use Search Console and Google Analytics after they are connected
+- `site-performance` — use Search Console and Google Analytics after they are connected
 - `keyword-research` — use competitor domains from the brand profile for gap analysis

@@ -124,7 +124,7 @@ Remaining orphans: /use-cases/x (no matching source topic; needs a blog post)
 
 ## Related
 
-- `search-performance` — find which pages get the most traffic (top sources to route from)
+- `site-performance` — find which pages get the most traffic (top sources to route from)
 - `on-page-seo` — optimize the money pages that receive new links
 - `content-gap` — write new posts for topics with no source page linking to key money pages
 - `website-audit` — check crawl depth and orphan pages at scale

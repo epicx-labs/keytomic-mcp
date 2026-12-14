@@ -141,7 +141,7 @@ After the refresh, offer to republish the article with the `publishing` skill.
 
 ## Related
 
-- `search-performance` — find which posts are declining and need a refresh
+- `site-performance` — find which posts are declining and need a refresh
 - `on-page-seo` — apply structural fixes after the content is refreshed
 - `seo-title-optimization` — rewrite the title for CTR after the content is updated
 - `publishing` — republish the refreshed article to the live site

@@ -179,7 +179,7 @@ One-line verdict: <blunt summary>
 ## Related
 
 - `website-audit` — go deeper on the technical audit findings
-- `search-performance` — dive into the full 6-workflow GSC analysis
+- `site-performance` — dive into the full 6-workflow GSC analysis
 - `on-page-seo` — apply structural fixes to each money page
 - `internal-linking` — fix orphaned money pages
 - `content-gap` — plan content for the AI visibility and keyword gaps

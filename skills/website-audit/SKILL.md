@@ -122,6 +122,6 @@ Always give the `seoAuditUrl` link to the audit in Keytomic.
 ## Related
 
 - `on-page-seo` — optimize individual pages flagged in the audit
-- `search-performance` — find ranking opportunities after fixing technical issues
+- `site-performance` — find ranking opportunities after fixing technical issues
 - `internal-linking` — fix orphan pages and thin link equity
 - `indexing` — submit fixed URLs to Google and Bing for re-crawling

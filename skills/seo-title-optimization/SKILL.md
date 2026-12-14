@@ -122,7 +122,7 @@ Write one when the page title is being updated. Formula: expand the title's prom
 
 ## Related
 
-- `search-performance` — `kind: underperforming` surfaces the highest-CTR-opportunity pages
+- `site-performance` — `kind: underperforming` surfaces the highest-CTR-opportunity pages
 - `on-page-seo` — align the H1, lead, and structure with the new title
 - `blog-refresher` — update titles as part of a full content refresh
 - `content-calendar` — set the SEO title and description when editing a Keytomic article

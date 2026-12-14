@@ -90,6 +90,6 @@ Give the report with the page URL, the date, and the before/after for each FIX r
 ## Related
 
 - `keyword-research` — find the right primary keyword for the page
-- `search-performance` — find which pages to audit next (underperforming, low-hanging fruits)
+- `site-performance` — find which pages to audit next (underperforming, low-hanging fruits)
 - `website-audit` — full site crawl for technical issues across all pages
 - `content-calendar` — write or rewrite the article text for Keytomic-managed articles
