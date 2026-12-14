@@ -36,6 +36,7 @@
         "logo": "./assets/keytomic.png",
         "composerIcon": "./assets/keytomic.png"
       },
+      "onboardingSkill": "./skills/workspace-setup/SKILL.md",
       "publication": {
         "release_notes": "Version 1.2.0 builds the workflow skills from epicx-labs/keytomic-mcp, the one source for the Keytomic plugins, and replaces them with 17 SEO workflow skills. New skills: keyword research, on-page SEO, search performance, internal linking, content gap, blog refresher, SEO title optimization, and SEO roast. Search performance replaces the Search Console review skill. The other skills are rewritten to match the current server: partial article text edits, article structured data, brand profile competitors, imported post publish checks, audit comparison, and backlink and AI visibility reports. Each skill asks before paid calls and edits. Adds the OAuth settings for the MCP server. Preserves the server endpoint, listing, icon, and starter prompts from 1.1.1. Updates the publish review case so that the assistant can confirm the article, destination, and mode before it asks for the publish plan."
       }
