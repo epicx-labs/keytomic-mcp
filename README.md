@@ -55,7 +55,7 @@ The Claude and Cursor plugins add the same server and these seventeen skills:
 | `seo-title-optimization` | Rewrite title tags and meta descriptions to lift click-through rate |
 | `seo-roast` | Revenue-first teardown of a site: surface fatal blockers and ship a prioritized fix roadmap |
 | `analytics` | Report the Google Analytics 4 traffic and events of a site |
-| `workspace-setup` | Read and edit the brand profile, the settings and the author profiles, and read the integrations |
+| `workspace-setup` | Finish onboarding step by step: connect Search Console, Google Analytics and a publishing destination, and complete the brand profile, the settings and the author profiles |
 | `content-calendar` | Research keywords, plan and edit the calendar topics, start a calendar run, write and edit articles, and generate hero images |
 | `publishing` | Publish an article to a connected CMS as a draft or live, and check where it was published |
 | `indexing` | Read the indexing status of pages on Google and Bing, inspect URLs, and submit URLs and sitemaps |
