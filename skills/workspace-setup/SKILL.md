@@ -4,9 +4,10 @@ description: >-
   Set up a Keytomic site from start to end, and read or edit its brand profile,
   Article Settings, author profiles, plan usage, and integrations. Use when the
   user has just connected Keytomic, asks to set up or finish setting up their
-  workspace or site, asks what is missing in their Keytomic setup or onboarding, wants to connect
-  Search Console, Google Analytics, or a publishing destination (CMS), asks what
-  Keytomic knows about their brand, wants to change the brand voice, audience,
+  workspace or site, asks what is missing in their Keytomic setup or
+  onboarding, wants to connect Search Console, Google Analytics, Bing
+  Webmaster, or a publishing destination (CMS), asks what Keytomic knows
+  about their brand, wants to change the brand voice, audience,
   guardrails, offer, competitors, tone, article length, URL prefix, authors, or
   default author, or asks what their plan allows or about Usage Limits.
 metadata:
@@ -17,7 +18,7 @@ metadata:
 
 # Workspace Setup
 
-This is the one skill a user needs to finish Keytomic onboarding. It shows the user the current state of the site, interviews them to fill each gap, and pushes them to connect Search Console, Google Analytics, and a publishing destination. It also makes direct edits to the brand profile, Article Settings, and authors. Brand profile edits change how every future article is written. Read before every edit; never guess the current state.
+This is the one skill a user needs to finish Keytomic onboarding. It shows the user the current state of the site, interviews them to fill each gap, and pushes them to connect Search Console, a publishing destination, Google Analytics, and Bing Webmaster. For each one, it says why it is important and what the user loses without it. It also makes direct edits to the brand profile, Article Settings, and authors. Brand profile edits change how every future article is written. Read before every edit; never guess the current state.
 
 ## Setup
 
@@ -29,7 +30,7 @@ Call `list_sites`. Never show a projectId, destinationId, or authorProfileId. If
 The user says                                        → Workflow
 ├── "set me up", "finish setup", "what is missing
 │   in my setup", or just connected Keytomic      → Workflow 1: Guided setup
-├── "connect Search Console / GA4 / my CMS"          → Workflow 1, only the Connect step for that item
+├── "connect Search Console / GA4 / Bing / my CMS"   → Workflow 1, only the Connect step for that item
 ├── "what does Keytomic know about my brand",
 │   "what is my plan", "what is connected"           → Workflow 2: Read the site state
 └── A direct edit ("change my tone to friendly",
@@ -53,7 +54,7 @@ Connections
   Search Console      connected (<name>) | needs attention | not connected
   Google Analytics    connected (<name>) | needs attention | not connected
   Publishing          <each destination: name (provider), status> | none
-  Bing Webmaster      connected | not connected (optional)
+  Bing Webmaster      connected (<name>) | needs attention | not connected
 
 Brand profile         <offer, audience, voice: one line each>; review complete: yes | no
 Article Settings      <tone, length>; URL prefix: <value | not set>
@@ -63,29 +64,50 @@ Next                  <the first open item, in the order of Steps 2–6 below>
 
 Take the setup steps from `setup.steps` in the `profile` section, and the count from `setup.completedCount` and `setup.totalCount`. Today the steps are: Review Brand Profile, Set up Image Studio, Connect Google Search Console, Connect Publishing Channel, Generate Content Calendar, Publish first Blog. Google Analytics is not a checklist step; read it from the `integrations` section. A Shopify store is a publishing destination; do not show the Shopify `not_connected` entry of `integrations` as a gap.
 
-If all setup steps are done and Search Console and Google Analytics are `connected`, say setup is complete. Then ask if the user wants to check the brand profile (Step 3) or the Article Settings and authors (Step 4), and stop if they do not.
+If all setup steps are done and Search Console, Google Analytics, and Bing Webmaster are `connected`, say setup is complete. Then ask if the user wants to check the brand profile (Step 3) or the Article Settings and authors (Step 4), and stop if they do not.
 
 ### Step 2: Connect the data and the publishing destination
 
-Do the connections first: the other steps work better with them. For each item that is not `connected`, in this order:
+Do the connections first: the other steps work better with them. Go through each item that is not `connected`, in this order:
 
 ```
-Item                   → Why it matters (tell the user in one sentence)        → Link
-├── Search Console     → Keytomic reads clicks, impressions, and queries,       → connectUrl of the search_console
-│                        finds what to fix, and checks the indexing status       entry in integrations
-├── Google Analytics   → Keytomic reads traffic, engagement, and conversions    → connectUrl of the google_analytics
-│                        of each page                                             entry in integrations
-└── Publishing         → Keytomic sends articles to the site's CMS as drafts    → connectUrl of the destinations
-    destination          or live posts                                            section (none yet), or the fixUrl
-                                                                                  of a destination that needs attention
+Item               → Link
+├── Search Console → connectUrl of the search_console entry in integrations
+├── Publishing     → connectUrl of the destinations section (none yet), or the fixUrl
+│   destination      of a destination that needs attention
+├── Google         → connectUrl of the google_analytics entry in integrations
+│   Analytics
+└── Bing Webmaster → connectUrl of the bing_webmaster entry in integrations
 ```
+
+For each item, tell the user why it is important and what they lose without it:
+
+```
+Item               → Why connect it                         → What the user loses without it
+├── Search Console → Keytomic reads clicks, impressions,      → No Google search data, no Google indexing
+│                    and queries, finds pages and queries       status, no URL inspection, no sitemap or URL
+│                    to improve, and checks Google indexing     submits to Google. Fixes are based on the
+│                                                               audit only, not on real search results.
+├── Publishing     → Keytomic sends articles to the site's    → Articles stay in Keytomic. The user must copy
+│   destination      CMS as drafts or live posts, also by       each one to the site by hand, and automatic
+│                    automatic publishing                       publishing cannot run.
+├── Google         → Keytomic reads the traffic, engagement,  → No view of what visitors do after they land:
+│   Analytics        conversions, and events of each page       no traffic, engagement, or conversion data
+│                                                               for each page, and no way to see which pages
+│                                                               bring results.
+└── Bing Webmaster → Keytomic reads the Bing indexing status  → No Bing indexing status, and new and updated
+                     of pages and submits new and updated       pages are not sent to Bing. Bing may find them
+                     URLs and sitemaps to Bing                  late or not at all.
+```
+
+Search Console and a publishing destination are needed to finish setup: they are steps of the setup checklist. Push for them. Google Analytics and Bing Webmaster are important but the user can skip them: recommend each one and say what they lose, but accept a skip at once.
 
 For each item:
-1. Tell the user why it matters and give the link. The workspace owner connects it in Keytomic; no tool connects anything. A member who is not the owner asks the owner to do it.
-2. Ask the user to say when it is done, or to skip it.
+1. Tell the user why it is important, what they lose without it, and give the link. The workspace owner connects it in Keytomic; no tool connects anything. A member who is not the owner asks the owner to do it.
+2. Ask the user to say when it is done, or to skip it. If the user skips Search Console or the publishing destination, say one time that setup stays incomplete without it, then accept the skip.
 3. When the user says it is done, call `get_project` again with the same section. Say "connected" only when the result shows `connected`. If it still is not connected, give the link one more time, then move on. The item stays open, and Step 7 lists it.
 
-`needs_attention` means the connection exists but broke: give the same link and say the owner must reconnect it. If the destinations section has an error, skip the publishing item; for `scope_missing`, repeat that the user must sign in again and approve all scopes. Bing Webmaster is optional: name it one time with its `connectUrl`, and do not push it.
+`needs_attention` means the connection exists but broke: give the same link and say the owner must reconnect it. If the destinations section has an error, skip the publishing item; for `scope_missing`, repeat that the user must sign in again and approve all scopes.
 
 ### Step 3: Complete the brand profile
 
