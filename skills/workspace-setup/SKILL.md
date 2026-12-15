@@ -41,9 +41,9 @@ Required item            → Done when
 ```
 
 - When all 5 are done, say nothing about setup and do the user's request.
-- When one or more are missing, tell the user what is missing in a short list, then do only the steps of Workflow 1 for those items: Step 2 for each missing connection, and for the review, the `profileUrl` link of Step 3. Do the user's request only after the 5 items are done, or after the user says to continue without the missing items. That choice holds for this conversation only; do not ask again in it.
+- When one or more are missing, tell the user what is missing in a short list and that they can continue without it, then do only the steps of Workflow 1 for those items: Step 2 for each missing connection, and for the review, the `profileUrl` link of Step 3. Do the user's request only after the 5 items are done, or after the user says to continue without the missing items. That choice holds for this conversation only; do not ask again in it.
 - After the setup or the user's choice to continue, go back to the user's first request.
-- A `needs_attention` entry or a section with an `error` does not block: tell the user one time. The Shopify entry of integrations is not one of the 5.
+- A `needs_attention` entry or a section with an `error` does not block: tell the user one time, with the `connectUrl` or `fixUrl` when there is one. The Shopify entry of integrations is not one of the 5.
 - Setup, connect, and Workflows 2–5 requests are never blocked; they are part of setup.
 - Only the workspace owner can fix these items. A member who is not the owner asks the owner, and can choose to continue.
 - The other setup steps (Image Studio, the first content calendar, the first blog) do not block.
@@ -124,7 +124,7 @@ Item               → Why connect it                         → What the user 
                      URLs and sitemaps to Bing                  late or not at all.
 ```
 
-All four are required items of the onboarding gate. Push for each one. The user can still skip one: then say one time that agents ask for it again before other work until it is connected, and accept the skip.
+All four are required items of the onboarding gate. Push for each one. The user can still skip one: then say one time that agents ask for it again in later conversations until it is connected, and accept the skip.
 
 For each item:
 1. Tell the user why it is important, what they lose without it, and give the link. The workspace owner connects it in Keytomic; no tool connects anything. A member who is not the owner asks the owner to do it.
