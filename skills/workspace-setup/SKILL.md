@@ -28,7 +28,7 @@ Call `list_sites`. Never show a projectId, destinationId, or authorProfileId. If
 
 ## The onboarding gate
 
-Keytomic needs 5 items on a site before an agent helps with other work on it. Read them from one `get_project` call with the default sections:
+Keytomic needs 5 items on a site before an agent helps with other work on it. Read them from a `get_project` call with the default sections. If the cmsIntegration step is not completed, also request the `destinations` section: it has the publishing link (`connectUrl` when there is none, or the `fixUrl` of a destination that needs attention).
 
 ```
 Required item            → Done when
