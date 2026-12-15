@@ -18,6 +18,10 @@ Audit one page for technical and on-page SEO, then ship the structural fixes. Th
 
 Structural upgrades win; cosmetic tweaks deliver nothing. Query-aligned H2s, a real HTML `<table>`, and Q&A blocks are the layout pattern cited across Google AI Overviews, ChatGPT, and Perplexity.
 
+## Onboarding first
+
+Before other work on a Keytomic site, call `get_project` with the default sections and check the onboarding gate of the `workspace-setup` skill. If a required item is missing, do the guided setup of that skill first, unless the user says to continue without it in this conversation. Then come back to this request.
+
 ## Inputs
 
 ```

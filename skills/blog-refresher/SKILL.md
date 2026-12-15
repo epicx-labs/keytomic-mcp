@@ -18,6 +18,10 @@ Update an existing blog post to outrank the pages above it. The 6-phase framewor
 
 Do not start the refresh without real research. Use search data and competitor analysis before rewriting anything.
 
+## Onboarding first
+
+Before other work on a Keytomic site, call `get_project` with the default sections and check the onboarding gate of the `workspace-setup` skill. If a required item is missing, do the guided setup of that skill first, unless the user says to continue without it in this conversation. Then come back to this request.
+
 ## Inputs
 
 ```

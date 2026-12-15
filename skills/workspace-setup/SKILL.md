@@ -2,7 +2,9 @@
 name: workspace-setup
 description: >-
   Set up a Keytomic site from start to end, and read or edit its brand profile,
-  Article Settings, author profiles, plan usage, and integrations. Use when the
+  Article Settings, author profiles, plan usage, and integrations. Use first,
+  before other Keytomic work on a site, when a required onboarding item is
+  missing. Use when the
   user has just connected Keytomic, asks to set up or finish setting up their
   workspace or site, asks what is missing in their Keytomic setup or
   onboarding, wants to connect Search Console, Google Analytics, Bing
@@ -24,6 +26,28 @@ This is the one skill a user needs to finish Keytomic onboarding. It shows the u
 
 Call `list_sites`. Never show a projectId, destinationId, or authorProfileId. If the user has more than one site, ask which site to set up.
 
+## The onboarding gate
+
+Keytomic needs 5 items on a site before an agent helps with other work on it. Read them from one `get_project` call with the default sections:
+
+```
+Required item            → Done when
+├── Brand profile review → setup.steps item brandProfileReview is completed
+├── Publishing           → setup.steps item cmsIntegration is completed
+│   destination
+├── Search Console       → the search_console entry of integrations is connected or needs_attention
+├── Google Analytics     → the google_analytics entry of integrations is connected or needs_attention
+└── Bing Webmaster       → the bing_webmaster entry of integrations is connected or needs_attention
+```
+
+- When all 5 are done, say nothing about setup and do the user's request.
+- When one or more are missing, tell the user what is missing in a short list, then do Workflow 1. Do the user's request only after the 5 items are done, or after the user says to continue without the missing items. That choice holds for this conversation only; do not ask again in it.
+- After the setup or the user's choice to continue, go back to the user's first request.
+- A `needs_attention` entry or a section with an `error` does not block: tell the user one time.
+- Setup, connect, and Workflows 2–5 requests are never blocked; they are part of setup.
+- Only the workspace owner can fix these items. A member who is not the owner asks the owner, and can choose to continue.
+- The other setup steps (Image Studio, the first content calendar, the first blog) do not block.
+
 ## Pick the workflow
 
 ```
@@ -37,7 +61,7 @@ The user says                                        → Workflow
     "add an author", "remove a competitor")          → Workflows 3–5, with no interview
 ```
 
-After a read or a direct edit, if setup is not complete, offer the guided setup one time. Do not offer it again in the same conversation.
+After a read or a direct edit, if a required item is missing, offer the guided setup one time. Do not offer it again in the same conversation.
 
 ## Workflow 1: Guided setup
 
@@ -100,11 +124,11 @@ Item               → Why connect it                         → What the user 
                      URLs and sitemaps to Bing                  late or not at all.
 ```
 
-Search Console and a publishing destination are needed to finish setup: they are steps of the setup checklist. Push for them. Google Analytics and Bing Webmaster are important but the user can skip them: recommend each one and say what they lose, but accept a skip at once.
+All four are required items of the onboarding gate. Push for each one. The user can still skip one: then say one time that agents ask for it again before other work until it is connected, and accept the skip.
 
 For each item:
 1. Tell the user why it is important, what they lose without it, and give the link. The workspace owner connects it in Keytomic; no tool connects anything. A member who is not the owner asks the owner to do it.
-2. Ask the user to say when it is done, or to skip it. If the user skips Search Console or the publishing destination, say one time that setup stays incomplete without it, then accept the skip.
+2. Ask the user to say when it is done, or to skip it.
 3. When the user says it is done, call `get_project` again with the same section. Say "connected" only when the result shows `connected`. If it still is not connected, give the link one more time, then move on. The item stays open, and Step 7 lists it.
 
 `needs_attention` means the connection exists but broke: give the same link and say the owner must reconnect it. If the destinations section has an error, skip the publishing item; for `scope_missing`, repeat that the user must sign in again and approve all scopes.
@@ -146,7 +170,7 @@ If the "Publish first Blog" step is open and a destination is connected, offer t
 
 ### Step 7: Close
 
-Call `get_project` with `sections: ["profile", "integrations", "destinations"]` one last time. Show the new count of steps done, what changed in this run, and each step that is still open with its link.
+Call `get_project` with `sections: ["profile", "integrations", "destinations"]` one last time. Show the new count of steps done, what changed in this run, and each step that is still open with its link. Say which required items of the onboarding gate are still missing. If the setup started from another request, go back to that request now.
 
 ## Workflow 2: Read the site state
 

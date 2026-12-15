@@ -19,6 +19,10 @@ Keytomic asks AI platforms the questions buyers ask (the prompts) and tracks whe
 
 Read tools need `visibility:read`. Tools that change data or start a check need `visibility:read` and `visibility:write`. If a call fails with a scope error, tell the user to sign in to keytomic MCP again and approve all scopes.
 
+## Onboarding first
+
+Before other work on a Keytomic site, call `get_project` with the default sections and check the onboarding gate of the `workspace-setup` skill. If a required item is missing, do the guided setup of that skill first, unless the user says to continue without it in this conversation. Then come back to this request.
+
 ## Setup
 
 Call `list_sites`. Never show a projectId, promptId, or checkId.

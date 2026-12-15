@@ -18,6 +18,10 @@ Most audits ship a 50-page report of minor warnings. The site keeps losing money
 
 **Open with a one-line verdict** ("Your robots.txt blocks Bing and every AI search crawler"). Then run the procedure. Never open with a score.
 
+## Onboarding first
+
+Before other work on a Keytomic site, call `get_project` with the default sections and check the onboarding gate of the `workspace-setup` skill. If a required item is missing, do the guided setup of that skill first, unless the user says to continue without it in this conversation. Then come back to this request.
+
 ## Issue tiers
 
 ```

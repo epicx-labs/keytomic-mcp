@@ -16,6 +16,10 @@ metadata:
 
 Publish a content calendar article to a connected CMS destination. `publish_draft` needs the `content:publish` and `content:read` MCP scopes. If a call fails with an authorization or scope error, tell the user to sign in to the keytomic MCP server again and approve all scopes.
 
+## Onboarding first
+
+Before other work on a Keytomic site, call `get_project` with the default sections and check the onboarding gate of the `workspace-setup` skill. If a required item is missing, do the guided setup of that skill first, unless the user says to continue without it in this conversation. Then come back to this request.
+
 ## Setup
 
 Call `list_sites`. Never show a projectId, topicId, or destinationId. Name a topic by its title and scheduled day; name a destination by its name and provider.

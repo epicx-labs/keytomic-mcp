@@ -16,6 +16,10 @@ metadata:
 
 Map seed keywords to a prioritized target list with search volume, difficulty, demand trend, and intent. Output is a keyword map (saved to `seo/keyword-map.csv` when you work in the site's repository) plus a prioritized shortlist the user can act on immediately.
 
+## Onboarding first
+
+Before other work on a Keytomic site, call `get_project` with the default sections and check the onboarding gate of the `workspace-setup` skill. If a required item is missing, do the guided setup of that skill first, unless the user says to continue without it in this conversation. Then come back to this request.
+
 ## Inputs
 
 ```

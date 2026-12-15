@@ -18,6 +18,10 @@ metadata:
 
 Plan, write, and manage articles on a Keytomic content calendar. The daily automation writes and publishes articles on their scheduled days; this skill lets you plan the calendar, trigger articles on demand, and edit drafts directly.
 
+## Onboarding first
+
+Before other work on a Keytomic site, call `get_project` with the default sections and check the onboarding gate of the `workspace-setup` skill. If a required item is missing, do the guided setup of that skill first, unless the user says to continue without it in this conversation. Then come back to this request.
+
 ## Setup
 
 Call `list_sites`. Never show a projectId, topicId, or runId. Name a topic by its title and scheduled day. The read tools need the `content:read` MCP scope. The tools that change data need both `content:read` and `content:write`. If a call fails with an authorization or scope error, tell the user to sign in to the keytomic MCP server again and approve all scopes.

@@ -16,6 +16,10 @@ metadata:
 
 Route the traffic and link equity that informational posts already earn into the pages that make money. The output is a before/after inbound-link table and in-place edits to source posts. A list of "suggested links" with no edits is a failed run.
 
+## Onboarding first
+
+Before other work on a Keytomic site, call `get_project` with the default sections and check the onboarding gate of the `workspace-setup` skill. If a required item is missing, do the guided setup of that skill first, unless the user says to continue without it in this conversation. Then come back to this request.
+
 ## Why internal linking is underpaid
 
 On a typical site, informational posts pull 70–80% of organic traffic and most backlinks. The pages that convert — `/pricing`, `/use-cases/*`, `/vs/*`, `/tools/*` — sit 4+ clicks from the homepage with 1 footer link each. Google passes ranking signals through internal links; visitors follow links that appear while they are still reading. Zero new content and zero new backlinks are needed to fix this.

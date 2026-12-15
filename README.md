@@ -290,17 +290,23 @@ Keytomic workspace". The `workspace-setup` skill then:
 
 1. Shows the setup state of your site: the setup steps that are done, the
    connections, the brand profile, the Article Settings, and the authors.
-2. Asks you to connect Search Console and a publishing destination. Setup
-   needs both. It also recommends Google Analytics and Bing Webmaster, which
-   you can skip. For each connection, it tells you why it is important and
-   what you lose without it, and gives the Keytomic link. You connect each
-   one in Keytomic; the skill checks it again before it says "connected".
+2. Asks you to connect Search Console, a publishing destination, Google
+   Analytics and Bing Webmaster. For each connection, it tells you why it is
+   important and what you lose without it, and gives the Keytomic link. You
+   connect each one in Keytomic; the skill checks it again before it says
+   "connected".
 3. Asks you about the brand profile, one section at a time, and about the
    Article Settings and the authors. It changes nothing until you say yes.
 4. Offers to start the first content calendar and to publish the first
    article.
 
 In ChatGPT, the plugin offers this setup after you install it.
+
+Keytomic asks the assistant to finish onboarding first. Before other work on a
+site, the assistant checks 5 required items: the brand profile review, Search
+Console, a publishing destination, Google Analytics, and Bing Webmaster. If one
+is missing, it runs the setup first. You can tell it to continue without the
+missing items for that conversation.
 
 ## Requirements
 

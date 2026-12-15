@@ -18,9 +18,13 @@ metadata:
 
 Tell the user what happened in Google Search and on the site, then what to fix. Every number comes from a tool result or is computed from one.
 
+## Onboarding first
+
+Before other work on a Keytomic site, call `get_project` with the default sections and check the onboarding gate of the `workspace-setup` skill. If a required item is missing, do the guided setup of that skill first, unless the user says to continue without it in this conversation. Then come back to this request.
+
 ## Setup
 
-Call `list_sites`. Never show a projectId. Call `get_project` with `sections: ["integrations", "property"]`. If Search Console or Google Analytics is not `connected`, do not call its tools: use the other one, and give the `connectUrl` of the missing one one time.
+Call `list_sites`. Never show a projectId. Call `get_project` with `sections: ["integrations", "property"]`. If Search Console or Google Analytics is not `connected`, do not call its tools: use the other one, and give the `connectUrl` of the missing one one time, unless the onboarding gate gave it already.
 
 ## Pick the tool
 
