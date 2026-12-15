@@ -70,9 +70,60 @@ Leave out brand queries when you pick what to fix.
 
 ## Report
 
-1. The period and the comparison period.
-2. Each number with its change.
-3. Up to 3 actions, each with the page or query and its numbers.
+Make the report visual. Use Markdown tables and Unicode charts in code blocks, so it reads well in every client. If the client can draw real charts (for example a Claude artifact or a ChatGPT chart), also draw a line chart of the daily series, this period against the comparison period.
+
+**Chart rules**
+- **Change:** `▲ +12%` or `▼ −8%`; for CTR and bounce rate give points (`▲ 0.4 pts`). For position, lower is better: write `▲ 2.1 better` or `▼ 1.3 worse`.
+- **Sparkline** of a daily series: one character for each day, from `▁▂▃▄▅▆▇█`, scaled from the lowest to the highest day. More than 31 days → average into 30 groups. Then the peak day and its value.
+- **Bar chart** of shares: `█` blocks, 20 for the largest row, then the percentage and the number.
+
+**Template** (leave out a section that has no data; for a source that is not connected, write one line: "<source>: not connected", with the link)
+
+````markdown
+## <Site> · <start> – <end>
+Compared with <start> – <end>
+
+> <One sentence: the biggest change and its likely reason.>
+
+### Google Search
+| Metric | Now | Before | Change |
+|---|--:|--:|--:|
+| Clicks | 1,509 | 381 | ▲ +296% |
+| Impressions | 246,209 | 215,892 | ▲ +14% |
+| CTR | 0.6% | 0.2% | ▲ 0.4 pts |
+| Avg. position | 27.2 | 40.6 | ▲ 13.3 better |
+
+```
+Clicks / day   ▁▃▅▅▃▂▂▂▂▂▁▂▁▁▁▁▂▂▂▂▁▁▂▅█▄▃▂   peak 191 on 9 Dec
+```
+
+### Site traffic (GA4)
+| Metric | Now | Change |
+|---|--:|--:|
+| Users | … | ▲ … |
+| Sessions | … | ▲ … |
+| Bounce rate | … | ▼ … pts |
+
+```
+Sessions / day ▂▂▅▄▃▂▁▂▃▂▂▃▁▄▄▄▄▂▂▃▄▄▄▅█▆▆▃   peak 972 on 9 Dec
+```
+
+### Where visitors come from
+```
+Direct          ████████████████████  61%  8,668
+google organic  ██████               19%  2,695
+AI assistants   █                     2%    268
+```
+
+### Top pages and queries
+| Page or query | Clicks or views | Change |
+|---|--:|--:|
+
+### What to fix
+1. **<page or query>** · <the numbers> → <the action>
+````
+
+Use the real numbers only; the numbers above show the format. Put up to 3 actions in "What to fix", the most clicks to gain first.
 
 Do a 301, noindex, 410, or page merge only after the user's yes.
 
