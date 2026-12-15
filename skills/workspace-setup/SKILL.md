@@ -41,7 +41,7 @@ Required item            → Done when
 ```
 
 - When all 5 are done, say nothing about setup and do the user's request.
-- When one or more are missing, tell the user what is missing in a short list, then do Workflow 1. Do the user's request only after the 5 items are done, or after the user says to continue without the missing items. That choice holds for this conversation only; do not ask again in it.
+- When one or more are missing, tell the user what is missing in a short list, then do only the steps of Workflow 1 for those items: Step 2 for each missing connection, and for the review, the `profileUrl` link of Step 3. Do the user's request only after the 5 items are done, or after the user says to continue without the missing items. That choice holds for this conversation only; do not ask again in it.
 - After the setup or the user's choice to continue, go back to the user's first request.
 - A `needs_attention` entry or a section with an `error` does not block: tell the user one time.
 - Setup, connect, and Workflows 2–5 requests are never blocked; they are part of setup.
@@ -128,7 +128,7 @@ All four are required items of the onboarding gate. Push for each one. The user 
 
 For each item:
 1. Tell the user why it is important, what they lose without it, and give the link. The workspace owner connects it in Keytomic; no tool connects anything. A member who is not the owner asks the owner to do it.
-2. Ask the user to say when it is done, or to skip it.
+2. Ask the user to say when it is done, or to skip it. A skip is the same as the choice to continue without it: do not ask about it again in this conversation.
 3. When the user says it is done, call `get_project` again with the same section. Say "connected" only when the result shows `connected`. If it still is not connected, give the link one more time, then move on. The item stays open, and Step 7 lists it.
 
 `needs_attention` means the connection exists but broke: give the same link and say the owner must reconnect it. If the destinations section has an error, skip the publishing item; for `scope_missing`, repeat that the user must sign in again and approve all scopes.
