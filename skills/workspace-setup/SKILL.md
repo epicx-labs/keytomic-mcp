@@ -33,8 +33,8 @@ Keytomic needs 5 items on a site before an agent helps with other work on it. Re
 ```
 Required item            → Done when
 ├── Brand profile review → setup.steps item brandProfileReview is completed
-├── Publishing           → setup.steps item cmsIntegration is completed
-│   destination
+├── Publishing           → setup.steps item cmsIntegration is completed, or the destinations
+│   destination              section has a destination that needs attention
 ├── Search Console       → the search_console entry of integrations is connected or needs_attention
 ├── Google Analytics     → the google_analytics entry of integrations is connected or needs_attention
 └── Bing Webmaster       → the bing_webmaster entry of integrations is connected or needs_attention
@@ -43,7 +43,7 @@ Required item            → Done when
 - When all 5 are done, say nothing about setup and do the user's request.
 - When one or more are missing, tell the user what is missing in a short list, then do only the steps of Workflow 1 for those items: Step 2 for each missing connection, and for the review, the `profileUrl` link of Step 3. Do the user's request only after the 5 items are done, or after the user says to continue without the missing items. That choice holds for this conversation only; do not ask again in it.
 - After the setup or the user's choice to continue, go back to the user's first request.
-- A `needs_attention` entry or a section with an `error` does not block: tell the user one time.
+- A `needs_attention` entry or a section with an `error` does not block: tell the user one time. The Shopify entry of integrations is not one of the 5.
 - Setup, connect, and Workflows 2–5 requests are never blocked; they are part of setup.
 - Only the workspace owner can fix these items. A member who is not the owner asks the owner, and can choose to continue.
 - The other setup steps (Image Studio, the first content calendar, the first blog) do not block.
