@@ -151,7 +151,7 @@ Images          ██████████████████    89  wa
 1. **<page, query or audit finding>** · <the numbers> → <the action>
 ````
 
-Use the real numbers only; the numbers above show the format. Put up to 5 actions in "What to fix", search and audit in one list. Order: (1) high-severity audit issues, most affected first; (2) search items, the most clicks to gain first (low_hanging_fruits by impressions, declining by clicks lost); (3) medium-severity audit issues; (4) low-severity findings and advisories. Stop at 5 items. For an audit finding, give its title and affected count; `website-audit` has the evidence and the fix.
+Use the real numbers only; the numbers above show the format. Put up to 5 actions in "What to fix", search and audit in one list. Order: (1) up to 2 audit items, in the order of `websiteHealth.topDeductions`: a `finding` → that finding; `lab_performance` or `status_ceiling` → the top finding of that category; (2) search items, the most clicks to gain first (low_hanging_fruits by impressions, declining by clicks lost); (3) if fewer than 5 items, more audit items in the same order. Stop at 5 items. For an audit finding, give its title and affected count; `website-audit` has the evidence and the fix.
 
 Do a 301, noindex, 410, or page merge only after the user's yes.
 
