@@ -57,7 +57,7 @@ Section  → what it returns
 ├── trend   → the visibility of each check
 ├── topics  → the visibility of each topic on each AI platform
 ├── sources → the top cited domains, pages, and sites (limit rows each, default 20) with totals
-├── answers → the AI answers that match the filters, 25 a page (page)
+├── answers → the AI answers that match the filters: 25 a call (rowLimit), next with startRow = nextStartRow
 └── actions → the Action items: open, In progress, and Done actions, hidden ones by reason, stats
 ```
 
