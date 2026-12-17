@@ -35,7 +35,7 @@ Add `sections` for more detail:
 
 ```
 Section       → what it returns
-├── check     → the check overview: observations needed, used and left, canStart, blockedReason, latestCheck (no results; read them with get_visibility_report)
+├── check     → the check overview: observations needed, used and left, canStart, blockedReason, latestCheck (no results; read them with get_visibility_report and latestCheck: true)
 ├── prompts   → the active and saved prompts
 └── suggestions → prompts the setup discovered but not yet activated
 ```
@@ -48,16 +48,24 @@ After the setup, follow it with `get_visibility` including `sections: ["overview
 
 ## Workflow 3: Read a report
 
-Call `get_visibility_report` for a date range. It returns:
-- Brand visibility score and trend
-- Score per AI platform
-- Competitor share of voice
-- Sources the AI answers cited
-- Answers to individual prompts
+Call `get_visibility_report`. Without `sections` it returns `summary` only; ask for a list section only when the question needs it.
 
-For one prompt's answers, call `get_visibility_report` with `promptId`.
+```
+Section  → what it returns
+├── summary (default) → the metrics with their change, the score on each AI platform, the competitor
+│                       share, mention and citation counts, opportunities, filterOptions
+├── trend   → the visibility of each check
+├── topics  → the visibility of each topic on each AI platform
+├── sources → the top cited domains, pages, and sites (limit rows each, default 20) with totals
+├── answers → the AI answers that match the filters, 25 a page (page)
+└── actions → the Action items: open, In progress, and Done actions, hidden ones by reason, stats
+```
 
-Name the date range and AI platforms. The report counts only the answers of the AI platforms that the plan gives the site, and leaves out older answers of an AI platform that the plan no longer has. Give the brand's visibility score and its trend, the score on each platform, the competitor share, and the top cited sources. Give the `visibilityUrl` link.
+- Date range: the last 28 days by default. `latestCheck: true` reads the days of the latest check instead and returns the check with its status; do not send dates with it. A check that still runs gives a partial result: say so.
+- One prompt's answers: `promptId`, with only `startDate` and `endDate`.
+- `actions` reads no report. Like the Action items tab, it first brings the actions up to date with the newest check; it makes no AI call and spends no credits. When Action items are off, it has an `error` and the other sections still return.
+
+Name the date range and AI platforms. The report counts only the answers of the AI platforms that the plan gives the site, and leaves out older answers of an AI platform that the plan no longer has. Give the brand's visibility score and its change, the score on each platform, the competitor share, and, when asked, the top cited sources and the open Action items. Give the `visibilityUrl` link.
 
 ## Workflow 4: Manage prompts
 
