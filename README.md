@@ -60,7 +60,7 @@ The Claude and Cursor plugins add the same server and these sixteen skills:
 | `indexing` | Read the indexing status of pages on Google and Bing, inspect URLs, and submit URLs and sitemaps |
 | `backlinks` | Read the backlinks and the backlink gaps of a site, and set the competitors of the gap list |
 | `reddit-opportunities` | Find Reddit threads to answer, write reply drafts, and change the scan settings |
-| `ai-visibility` | Set up AI Visibility, edit the prompts and the settings, run a check, and read the report |
+| `ai-visibility` | Read the latest check as a visual report (platforms, competitors, cited sources, weak prompts, Action items, next steps), set up and change the prompts and the settings, and run a check |
 
 The plugins have no code of their own. Each plugin declares one remote MCP
 server, `https://app.keytomic.com/mcp`, and its skills are text files. Your
