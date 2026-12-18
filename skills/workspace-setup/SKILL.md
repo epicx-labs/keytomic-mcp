@@ -110,9 +110,12 @@ Row                → Read                                      → Pending whe
 ├── Local SEO      → list_sites (localSeo.businesses, each     → no business, no keywords, or a
 │                    with its businessProfile state); then        businessProfile that is not_connected,
 │                    get_local_rankings for each business         needs_reconnect, or wrong_business
+│                    (one call with no businessId when there
+│                    is none: it gives not_linked)
 ├── Search         → get_search_competitors                    → status first_visit, no_country, or
 │   Competitors                                                  profile_review_required
-└── Reddit         → get_reddit_settings                       → topics is empty
+└── Reddit         → get_reddit_settings                       → topics is empty, or lastScanFailedAt is
+                                                                 later than lastScanCompletedAt
 ```
 
 - Leave a row out when the feature is not available: `feature_disabled`, `scope_missing`, a trial refusal, `unsupported_market`, a site with no `localSeo` key in `list_sites`, or an AI Visibility plan with an Active limit of 0.
@@ -213,13 +216,13 @@ Go through the pending rows in the order of the card, then offer the backlink ga
 5. To add prompts, draft up to 5 more from the brand profile (offer, audience, competitors) and the user's answers in this run: real questions a buyer asks an AI assistant, each 10 to 500 characters, each with a topic. Let the user pick, edit, add, or remove from the numbered list in one answer (for example "1, 3, 5, and edit 7"), up to `activeSlotsLeft`.
 6. Branded prompts: a Suggested prompt with `branded` true, or a text that names a brand term (`brandTerms` of the suggestions section). The site can add at most one in total, and none when `activeBrandedCount` is above 0. Count the picked Suggested prompts, the edits, and the drafts together; when there are too many, ask the user which one to keep, or none.
 7. Before the yes, show the final list and the cost: each scheduled check asks each Active prompt on each AI platform of the site, and each answer uses one observation of the plan (Active prompts × platforms for each check). Then call `add_visibility_prompts` with the picked Suggested prompts as `selectedPromptIds` and the new or edited texts as `customPrompts`. Show the Active prompts of the result and each skipped prompt with its reason; reason `edit` is a Suggested prompt that an earlier edit made: offer to change it with item 8.
-8. To change an Active prompt: `update_visibility_prompt` with the text and `expectedRevision`, or with a state (paused or archived), after a yes. A text edit of an Active prompt archives the old prompt and makes a new promptId, which starts with no history: say so before the yes.
+8. To change an Active prompt: `update_visibility_prompt` with the text and `expectedRevision`, or with a state (paused or archived), after a yes. A text edit of an Active prompt makes a new prompt with a new promptId and archives the old one, which keeps its answers: say so before the yes.
 9. Refusals: `check_running` → a check runs now; try again when it ends. `active_prompt_limit_reached` → say the plan's Active limit is reached; offer to pause a prompt, never an upgrade. `setup_branded_limit_exceeded` → drop a branded prompt (item 6), then ask again. `saved_prompt_limit_reached`, `prompt_duplicate`, or `prompt_revision_conflict` → give the message, read the prompts again, and ask.
 10. Say when the next check runs: `nextRunAt` of the overview. Starting a check now belongs to the `ai-visibility` skill.
 
 **Local SEO** (only when `list_sites` has a `localSeo` key for the site). It tracks the business in Google Maps for local searches. Pass `businessId` when the site has more than one business.
 - No business → first ask if the business serves customers in one area and has a Google Maps listing; if not, skip it. If yes, give the `localSeoUrl` of `get_local_rankings`: the owner links the Maps Listing in Keytomic. No tool does it.
-- `businessProfile` not_connected, needs_reconnect, or wrong_business → the owner connects or fixes the Google Business Profile in Keytomic: give the `localSeoUrl` from the error of `get_business_profile`. No tool does it.
+- `businessProfile` not_connected, needs_reconnect, or wrong_business → the owner connects or fixes the Google Business Profile in Keytomic: give the `localSeoUrl` of `get_local_rankings` for that business. No tool does it.
 - No keywords → suggest up to 5 local searches from the brand profile, such as "<service> near me" or "<service> <city>". Each keyword is 49 map searches in each weekly Grid Scan, against the workspace's Local SEO Usage Limit: read `get_project` with `sections: ["usage"]` and show what is left before the yes. After a yes, call `set_local_seo_keywords` with every keyword.
 
 **Search Competitors.** It compares the site with competitors in Google search.
@@ -234,7 +237,7 @@ Go through the pending rows in the order of the card, then offer the backlink ga
   - Write up to `topicLimit` topics with the user. Ask for the subreddits (empty searches all of Reddit) and the Agent Mode (founder or user: the voice of the replies). Save them with `update_reddit_settings`. A save with new topics makes one AI call. It starts no scan: the threads come with the next daily scan at `nextCheckAt`.
 
 **Backlinks gap list.** It finds sites that link to competitors but not to this site. Ask one time if the user wants to check it. If yes, call `get_backlinks` with `limit` 1 and read only `competitorDomains`.
-- `set_backlink_competitors` replaces the whole list. Call it only after a successful read in this run; `truncated` is about the backlinks, not the competitors. With no saved report, give `backlinksUrl` and do not set the list here.
+- `set_backlink_competitors` replaces the whole list. Call it only when you saw the `competitorDomains` field in this run; `truncated` is about the backlinks, not the competitors. With no saved report, the result has no `competitorDomains`: give `backlinksUrl` and do not set the list here.
 - Competitors already set → show them and ask if they are right.
 - None, or a change → let the user pick up to 10 domains, starting from the saved list and the brand profile competitors (use the domain of each; ask for a domain when only a name is there). After a yes, call `set_backlink_competitors` with every domain. It spends no credits; the gaps come after the next view of the Backlinks page.
 
