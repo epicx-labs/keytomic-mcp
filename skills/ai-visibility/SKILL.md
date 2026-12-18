@@ -55,13 +55,13 @@ Do not ask for `trend` or `topics` here: they are large, and with `latestCheck` 
 
 ### Rules
 
-- **Values.** Each `value` is already a percentage (0–100). Give "n of m" only for `primaryVisibility`, `citationCoverage`, and the platform bars; other metrics are weighted, so give the value only. Visibility counts the organic prompts only: its m is organic prompts × platforms, so it can be smaller than `promptCount` × platforms; say so in one line. A metric whose `state` is not `available` is "not measured". With `latestCheck`, the change compares one day with the day before and is usually null: leave the change out and do not say "no earlier data".
+- **Values.** Each `value` is already a percentage (0–100). Give "n of m" only for `primaryVisibility`, `citationCoverage`, and the platform bars; for other metrics give the value only, because their n of m does not always give the value. Visibility counts only the successful answers of organic prompts (branded prompts are left out), so its m can be smaller than `promptCount` × platforms; say so in one line. A metric whose `state` is not `available` is "not measured". With `latestCheck`, the change compares one day with the day before and is usually null: leave the change out and do not say "no earlier data".
 - **The check.** Name the check day from `latestCheck.startedAt` and its AI platforms. `status` not `completed` → say the results are partial and leave out the weak prompts. `failedResponses` above 0 → say how many answers failed, and that a prompt with failed answers can look weak.
 - **Platforms.** One bar for each row of `platformScorecards`, by `visibility.value`, highest first.
 - **Competitor share.** Each row of `competitorShare`: `appearances` of `mentionDenominator`, highest first, the brand (`isTargetBrand`) marked. Rows with 0 appearances go in one line under the chart. Round each bar to the nearest block.
-- **Sources.** The top 5 rows of `sources.domains`, in their order, each with its `retrieval` value and n of m ("Retrieved in") and its `relationship`: owned, `approved_competitor` → competitor, `third_party` → third party. Then `sources.totals`.
-- **Weak prompts.** List them by topic, at most 10, then the count of the rest. Say that one check is a small sample. A branded prompt (`type` branded) that is weak is the first to name. Do not use `actions.stats.notNamedPrompts` for this count: it counts in another way.
-- **Action items.** The `actions` section brings the Action items up to date with the newest check each time it is read (no AI call, no credits). Show `stats` (open, high impact, in progress, done) and the first 5 rows of `open` by `rank`, each with its `tool`, impact, page or target, and prompts. Name the `inProgress` actions in one line. `actions.error` → leave the section out. `hidden` → one line with each count and reason (`platform_off`: the AI platform is not in the settings).
+- **Sources.** The top 5 rows of `sources.domains`, in their order, each with its `citation` value and n of m ("Cited in") and its `relationship`: owned, `approved_competitor` → competitor, `third_party` → third party. Then `sources.totals`.
+- **Weak prompts.** List them by topic, at most 10, then the count of the rest. Say that one check is a small sample. A branded prompt (`type` branded) that is weak is the first to name. A prompt added or edited after the check (an edit makes a new promptId) has no answers yet: do not call it weak. Do not use `actions.stats.notNamedPrompts` for this count: it counts in another way.
+- **Action items.** The `actions` section brings the Action items up to date with the newest check each time it is read (no AI call, no credits). Show `stats` (open, high impact, in progress, done) and the first 5 rows of `open` by `rank`, each with its `tool`, impact, page or target, and prompts. Name the `inProgress` actions in one line. `actions.error` → leave the section out. `hidden` → one line with each count and reason: `platform_off` (the AI platform is off in the settings), `plan_changed` (out of the plan), `prompt_inactive`, `competitor_removed`, `market_changed`.
 
 ### Next steps
 
@@ -72,7 +72,12 @@ tool             → Next step
 ├── content_refresh → refresh the page at pageUrl (blog-refresher skill)
 ├── own_page        → improve the page at pageUrl (on-page-seo skill)
 ├── calendar        → write a new article for its prompts (content-calendar skill)
-└── outreach        → ask the site at pageUrl to name the brand; no tool sends it
+├── outreach        → ask the site at pageUrl to name the brand; no tool sends it
+├── reddit          → join the Reddit threads on its prompts (reddit-opportunities skill)
+├── brand_profile   → change the brand profile (workspace-setup skill)
+└── ai_crawl_health,
+    review_site, or
+    another value   → give the action and the visibilityUrl: it is done on the AI Visibility page
 ```
 
 A weak prompt with no Action item → write content that answers it (content-gap skill). Say that content may improve AI visibility; never promise it.
@@ -100,7 +105,7 @@ Keytomic ◀      ██                     7 of 95
 ```
 
 ### Top sources in AI answers
-| Domain | Retrieved in | Type |
+| Domain | Cited in | Type |
 
 ### Weak prompts (no mention in this check)
 
@@ -134,13 +139,13 @@ Section  → what it returns
 ```
 
 - Filters: `platforms`, `intents`, `topics`, `outcomes`, `promptType`, `approvedCompetitorIds` (the entityId of filterOptions.competitors), `locales`. Take the values from `filterOptions` of the summary: when the user names a topic or competitor, read `summary` first (or in the same call) to match the exact value.
-- Name the range in the answer. For a trend, use a date range that covers the checks and show one sparkline of the brand's visibility for each check (`▁▂▃▄▅▆▇█`, scaled from the lowest to the highest check), then the highest and lowest check.
+- Name the range in the answer. For a trend, use a date range that covers the checks (not `latestCheck`). Use the `trend` rows of series `mention` where `isTargetBrand` is true; for each `checkId`, add the numerators and the denominators of its platforms. Show one sparkline of the brand's visibility for each check (`▁▂▃▄▅▆▇█`, scaled from the lowest to the highest check), then the highest and lowest check.
 - One prompt: `promptId` from the prompts section of `get_visibility`, with only `startDate` and `endDate`.
 - The report counts only the AI platforms of the plan, and leaves out older answers of a platform the plan no longer has. Name the date range and the platforms.
 
 ## Workflow 4: Settings
 
-Read `get_visibility` overview first: the settings and the limits of the plan (AI platforms and run days). `update_visibility_settings` replaces the settings: send every AI platform and every run day it must have (1 to 3 UTC run days, such as `["mon", "thu"]`). Before the save, compare the change with the limits: when it goes over, say so and ask which platform or day to drop; never send a save that goes over. Cost: each check uses Active prompts × platforms observations, and each run day adds about 4 checks a month. Show the change and the cost, get a yes, save, and read again. `tier_limit_exceeded` → give the limit from the overview.
+Read `get_visibility` overview first: `settings` (enabledPlatforms, runDays) and `limits` (`allowedPlatforms`, `maxRunDays`). The run days set the scheduled checks; `schedule.days` is the server job, not the site's days. `update_visibility_settings` replaces the settings: send every AI platform and every run day it must have (1 to 3 UTC run days, such as `["mon", "thu"]`). Before the save, check each platform is in `allowedPlatforms` and the run days are at most `maxRunDays`: when the change goes over, say so and ask which day to drop or which platform to leave out; never send a save that goes over. Cost: each check uses Active prompts × platforms observations, and each run day adds about 4 checks a month. Show the change and the cost, get a yes, save, and read again. `tier_limit_exceeded` → give the limit from the overview.
 
 ## Workflow 5: Run a check
 
