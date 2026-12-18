@@ -26,7 +26,7 @@ Before other work on a Keytomic site, call `get_project` with the default sectio
 
 ## Setup
 
-Call `list_sites`. Never show a projectId, promptId, checkId, or entityId. If the user has more than one site, ask which one.
+Call `list_sites`. Never show a projectId, promptId, checkId, or entityId as text; the `visibilityUrl` link is fine. If the user has more than one site, ask which one.
 
 ## Pick the workflow
 
@@ -48,35 +48,34 @@ The user says                                        → Workflow
 Make 3 calls:
 
 1. `get_visibility` with `sections: ["overview", "prompts"]` and `promptState: "active"`: the setup status, the AI platforms, `nextRunAt`, and the Active prompts. If the setup is not `completed` or no prompt is Active, say so and go to Workflow 2.
-2. `get_visibility_report` with `latestCheck: true`, `sections: ["summary", "sources", "actions"]`, and `limit: 5`.
-3. `get_visibility_report` with `latestCheck: true`, `sections: ["answers"]`, `outcomes: ["mentioned"]`, and `rowLimit: 100`. Weak prompts are the Active prompts whose `promptId` is in no row: no AI platform mentioned the brand for them in this check.
+2. `get_visibility_report` with `latestCheck: true`, `sections: ["summary", "sources", "actions"]`, and `limit: 5`. `no_check` → no check has run yet: give `nextRunAt`, offer Workflow 5, and stop.
+3. `get_visibility_report` with `latestCheck: true`, `sections: ["answers"]`, `outcomes: ["mentioned"]`, and `rowLimit: 100`; while `nextStartRow` is not null, call again with `startRow: nextStartRow`. Weak prompts are the Active prompts whose `promptId` is in no row: no AI platform mentioned the brand for them in this check. Skip this call while the check is not `completed`: the prompts it has not asked yet would look weak.
 
 Do not ask for `trend` or `topics` here: they are large, and with `latestCheck` the trend has one check only. Do not read the `check` section of `get_visibility`: it can call DataForSEO.
 
 ### Rules
 
-- **Values.** Each `value` is already a percentage (0–100). Give the numerator and denominator with it ("7.4%, 7 of 95"). A metric whose `state` is not `available` is "not measured". `change` null → "no earlier data to compare".
-- **The check.** Name the check day from `latestCheck.startedAt` and its AI platforms. `status` not `completed` → say the results are partial. `failedResponses` above 0 → say how many answers failed.
+- **Values.** Each `value` is already a percentage (0–100). Give "n of m" only for `primaryVisibility`, `citationCoverage`, and the platform bars; other metrics are weighted, so give the value only. Visibility counts the organic prompts only: its m is organic prompts × platforms, so it can be smaller than `promptCount` × platforms; say so in one line. A metric whose `state` is not `available` is "not measured". With `latestCheck`, the change compares one day with the day before and is usually null: leave the change out and do not say "no earlier data".
+- **The check.** Name the check day from `latestCheck.startedAt` and its AI platforms. `status` not `completed` → say the results are partial and leave out the weak prompts. `failedResponses` above 0 → say how many answers failed, and that a prompt with failed answers can look weak.
 - **Platforms.** One bar for each row of `platformScorecards`, by `visibility.value`, highest first.
-- **Competitor share.** Each row of `competitorShare`: `appearances` of `mentionDenominator`, highest first, the brand (`isTargetBrand`) marked. Rows with 0 appearances go in one line under the chart.
-- **Sources.** The top 5 of `sources.domains`, with `retrieval.value` and its numerator and denominator, and `relationship` (owned, competitor, or third party). Then `sources.totals`.
-- **Weak prompts.** List them by topic, at most 10, then the count of the rest. Say that one check is a small sample. A branded prompt (`type` branded) that is weak is the first to name.
-- **Action items.** The `actions` section brings the Action items up to date with the newest check each time it is read (no AI call, no credits). Show `stats` (open, high impact, in progress, done) and the first 5 open actions by `rank`, each with its `tool`, impact, and target. `actions.error` → leave the section out. `hidden` → one line with the reason and count.
+- **Competitor share.** Each row of `competitorShare`: `appearances` of `mentionDenominator`, highest first, the brand (`isTargetBrand`) marked. Rows with 0 appearances go in one line under the chart. Round each bar to the nearest block.
+- **Sources.** The top 5 rows of `sources.domains`, in their order, each with its `retrieval` value and n of m ("Retrieved in") and its `relationship`: owned, `approved_competitor` → competitor, `third_party` → third party. Then `sources.totals`.
+- **Weak prompts.** List them by topic, at most 10, then the count of the rest. Say that one check is a small sample. A branded prompt (`type` branded) that is weak is the first to name. Do not use `actions.stats.notNamedPrompts` for this count: it counts in another way.
+- **Action items.** The `actions` section brings the Action items up to date with the newest check each time it is read (no AI call, no credits). Show `stats` (open, high impact, in progress, done) and the first 5 rows of `open` by `rank`, each with its `tool`, impact, page or target, and prompts. Name the `inProgress` actions in one line. `actions.error` → leave the section out. `hidden` → one line with each count and reason (`platform_off`: the AI platform is not in the settings).
 
 ### Next steps
 
-At most 5, from the open Action items by `rank`. Map each `tool` to the work:
+At most 5: first the open Action items by `rank`, then, if a slot is left, one weak prompt that no Action item names. Map each action by its `tool` only:
 
 ```
 tool             → Next step
 ├── content_refresh → refresh the page at pageUrl (blog-refresher skill)
 ├── own_page        → improve the page at pageUrl (on-page-seo skill)
-├── calendar        → write a new article on the prompt (content-calendar skill)
-├── outreach        → ask the site at pageUrl to name the brand; no tool sends it
-└── rule no_page    → write a page that answers the prompt (content-gap skill)
+├── calendar        → write a new article for its prompts (content-calendar skill)
+└── outreach        → ask the site at pageUrl to name the brand; no tool sends it
 ```
 
-For weak prompts with no Action item, suggest content that answers the prompt. Say that content may improve AI visibility; never promise it.
+A weak prompt with no Action item → write content that answers it (content-gap skill). Say that content may improve AI visibility; never promise it.
 
 ### Layout
 
@@ -100,13 +99,13 @@ Semrush         ████████████████████  63
 Keytomic ◀      ██                     7 of 95
 ```
 
-### Top cited sources
-| Domain | Cited in | Type |
+### Top sources in AI answers
+| Domain | Retrieved in | Type |
 
 ### Weak prompts (no mention in this check)
 
 ### Action items · <open> open, <high> high impact
-| # | Action | Impact | For prompts |
+| # | Action (tool) | Page or target | Impact | For prompts |
 
 ### What to do next
 1. …
@@ -134,18 +133,19 @@ Section  → what it returns
 └── actions → the Action items (see Workflow 1)
 ```
 
-- Filters: `platforms`, `intents`, `topics`, `outcomes`, `promptType`, `approvedCompetitorIds` (the entityId of filterOptions.competitors), `locales`. Take the values from `filterOptions`.
+- Filters: `platforms`, `intents`, `topics`, `outcomes`, `promptType`, `approvedCompetitorIds` (the entityId of filterOptions.competitors), `locales`. Take the values from `filterOptions` of the summary: when the user names a topic or competitor, read `summary` first (or in the same call) to match the exact value.
+- Name the range in the answer. For a trend, use a date range that covers the checks and show one sparkline of the brand's visibility for each check (`▁▂▃▄▅▆▇█`, scaled from the lowest to the highest check), then the highest and lowest check.
 - One prompt: `promptId` from the prompts section of `get_visibility`, with only `startDate` and `endDate`.
 - The report counts only the AI platforms of the plan, and leaves out older answers of a platform the plan no longer has. Name the date range and the platforms.
 
 ## Workflow 4: Settings
 
-Read `get_visibility` overview first: the settings and the limits of the plan. `update_visibility_settings` replaces the settings: send every AI platform and every run day it must have (1 to 3 UTC run days, such as `["mon", "thu"]`), within the limits. More platforms use more observations in each check (Active prompts × platforms). Show the change, get a yes, save, and read again. `tier_limit_exceeded` → give the limit from the overview.
+Read `get_visibility` overview first: the settings and the limits of the plan (AI platforms and run days). `update_visibility_settings` replaces the settings: send every AI platform and every run day it must have (1 to 3 UTC run days, such as `["mon", "thu"]`). Before the save, compare the change with the limits: when it goes over, say so and ask which platform or day to drop; never send a save that goes over. Cost: each check uses Active prompts × platforms observations, and each run day adds about 4 checks a month. Show the change and the cost, get a yes, save, and read again. `tier_limit_exceeded` → give the limit from the overview.
 
 ## Workflow 5: Run a check
 
 1. Call `start_visibility_check` without `confirm`. It returns the plan and starts nothing.
-2. Show the plan: the observations the check needs and the observations left this month, or, while the schedule runs the checks, `usesExtraRun` and `extraRunsLeft` (an Extra Run is a Keytomic grant and uses no observations). `canStart` false → give `blockedReason`; for `manual_check_not_allowed`, give `nextRunAt`.
+2. Show the plan in words: `usesExtraRun` true → the check uses one Extra Run (a Keytomic grant) and no observations, with `extraRunsLeft` (say when it is the last one); otherwise the observations it needs and the observations left this month. `canStart` false → say why in words (for `manual_check_not_allowed`: no Extra Run is left and the schedule runs the checks; give `nextRunAt`), and do not call with `confirm`.
 3. Call again with `confirm: true` only after the user agrees. The check runs in the background; read the results later with Workflow 1.
 
 ## Do not
@@ -160,7 +160,7 @@ Read `get_visibility` overview first: the settings and the limits of the plan. `
 
 - `feature_disabled` → AI Visibility is off in this deployment. Tell the user, then stop.
 - `brand_profile_review_required` → the owner completes the brand profile review first; give `profileUrl` from `get_project`.
-- `check_running` → a check runs now; prompts cannot change until it ends.
+- `check_running` → a check runs now; prompts cannot change, and a new check cannot start, until it ends.
 - `active_prompt_limit_reached` → the plan's Active limit is reached; offer to pause a prompt.
 - `saved_prompt_limit_reached`, `tier_limit_exceeded` → give the limit from the overview.
 - `setup_branded_limit_exceeded` → too many prompts name the brand; ask which one to keep.
