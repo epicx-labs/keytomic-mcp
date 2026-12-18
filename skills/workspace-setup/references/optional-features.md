@@ -23,7 +23,7 @@ It shows how often AI answers (ChatGPT, Gemini, Perplexity and others) name the 
 
 Only when `list_sites` has a `localSeo` key for the site. It tracks the business in Google Maps for local searches. Pass `businessId` when the site has more than one business.
 
-- No business → first ask if the business serves customers in one area and has a Google Maps listing; if not, skip it. If yes, give the `localSeoUrl` of `get_local_rankings`: the owner links the Maps Listing in Keytomic. No tool does it.
+- No business → ask one time if the business serves customers in one area and has a Google Maps listing. If not, the row is "not used" for the rest of this run: do not count it as pending, and do not offer it again in Step 8. If yes, give the `localSeoUrl` of `get_local_rankings`: the owner links the Maps Listing in Keytomic. No tool does it.
 - `businessProfile` not_connected, needs_reconnect, or wrong_business → the owner connects or fixes the Google Business Profile in Keytomic: give the `localSeoUrl` of `get_local_rankings` for that business. No tool does it.
 - No keywords → suggest up to 5 local searches from the brand profile, such as "<service> near me" or "<service> <city>". Each keyword is 49 map searches in each weekly Grid Scan, against the workspace's Local SEO Usage Limit: read `get_project` with `sections: ["usage"]` and show what is left before the yes. After a yes, call `set_local_seo_keywords` with every keyword.
 

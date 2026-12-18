@@ -96,7 +96,7 @@ Optional features
   AI Visibility       <n> Active prompts (<slots> left) | Active limit reached | discovery running |
                       discovery failed | not set up | needs the brand profile review
   Local SEO           <each business: keywords n of 5; Business Profile <businessProfile state>> |
-                      no Maps Listing
+                      no Maps Listing | not used (the user said in this run that there is no local business)
   Search Competitors  <n> tracked | first analysis not run | needs a country | needs the brand profile review
   Reddit              <n> topics; last scan <date> | last scan failed <date> | no topics yet
   Backlinks           <n> gap competitors | none
