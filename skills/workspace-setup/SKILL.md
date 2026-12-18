@@ -211,7 +211,7 @@ If the "Publish first Blog" step is open and a destination is connected, offer t
 
 ### Step 7: Optional features
 
-Read `references/optional-features.md` in this skill folder, and follow it for each pending row of the card. Each write there needs the user's yes, with its cost first.
+Read `references/optional-features.md` in this skill folder, and follow it for each pending row of the card. For AI Visibility, also read `references/visibility-prompts.md` in this skill folder. Each write there needs the user's yes, with its cost first.
 
 ### Step 8: Close
 
