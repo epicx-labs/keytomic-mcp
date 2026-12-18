@@ -91,33 +91,39 @@ Authors               <names; which is the default> | none
 Next                  <the first open item, in the order of Steps 2–7 below>
 
 Optional features
-  AI Visibility       <n> Active prompts | prompt discovery running | not set up
-  Local SEO           <each business: keywords n of 5, Business Profile connected | not connected> | no Maps Listing
-  Search Competitors  <n> tracked | first analysis not run | needs a country in the brand profile
-  Backlinks           <n> gap competitors | none
-  Reddit              <n> topics | no topics yet
+  AI Visibility       <n> Active prompts (<slots> left) | Active limit reached | discovery running |
+                      discovery failed | not set up | needs the brand profile review
+  Local SEO           <each business: keywords n of 5; Business Profile connected | not connected> |
+                      no Maps Listing
+  Search Competitors  <n> tracked | first analysis not run | needs a country | needs the brand profile review
+  Reddit              <n> topics; last scan <date> | last scan failed <date> | no topics yet
+  Backlinks           set up in Step 7 (no cheap read)
 ```
 
 Read the optional rows in the same turn, with read tools only:
 
 ```
 Row                → Read                                      → Pending when
-├── AI Visibility  → get_visibility, sections overview and     → the setup status is not completed, or
-│                    suggestions (never check: it can call       there is no Active prompt
+├── AI Visibility  → get_visibility, sections overview and     → the setup is not completed, or no prompt is
+│                    suggestions (never check: it can call       Active while activeSlotsLeft is above 0
 │                    DataForSEO)
-├── Local SEO      → list_sites (localSeo of the site), then   → no Maps Listing (not_linked), no keywords,
-│                    get_local_rankings for each business        or the Business Profile is not connected
-├── Search         → get_search_competitors                    → status first_visit or no_country
-│   Competitors
-├── Backlinks      → get_backlinks with limit 1                → competitorDomains is empty
+├── Local SEO      → list_sites (localSeo of the site); then   → no Maps Listing (not_linked), no keywords,
+│                    get_local_rankings for each business (no    or the Business Profile is not connected
+│                    businessId when there is none), and
+│                    get_business_profile with sections
+│                    ["details"] for each linked business
+├── Search         → get_search_competitors                    → status first_visit, no_country, or
+│   Competitors                                                  profile_review_required
 └── Reddit         → get_reddit_settings                       → topics is empty
 ```
 
-Leave a row out when the feature is not available: `feature_disabled`, `scope_missing`, a trial refusal, `unsupported_market`, or a site with no `localSeo` in `list_sites`. A row whose read fails is "could not read". `profile_review_required` is pending: Step 3 and the review come first.
+- Leave a row out when the feature is not available: `feature_disabled`, `scope_missing`, a trial refusal, `unsupported_market`, a site with no `localSeo` key in `list_sites`, or an AI Visibility plan with an Active limit of 0.
+- A `get_business_profile` error that says the profile is not connected means "not connected", with its `localSeoUrl`; it is not a failed read. Any other failed read is "could not read".
+- Do not call `get_backlinks` for the card: it returns up to 100 backlink gaps with outreach drafts, even with `limit` 1. Step 7 reads it only when the user wants the gap list.
 
 Take the setup steps from `setup.steps` in the `profile` section, and the count from `setup.completedCount` and `setup.totalCount`. Today the steps are: Review Brand Profile, Set up Image Studio, Connect Google Search Console, Connect Publishing Channel, Generate Content Calendar, Publish first Blog. Google Analytics is not a checklist step; read it from the `integrations` section. A Shopify store is a publishing destination; do not show the Shopify `not_connected` entry of `integrations` as a gap.
 
-If all setup steps are done, Search Console, Google Analytics, and Bing Webmaster are `connected`, and no optional feature is pending, say setup is complete. Then ask if the user wants to check the brand profile (Step 3) or the Article Settings and authors (Step 4), and stop if they do not. If only optional features are pending, go to Step 7.
+If all setup steps are done, Search Console, Google Analytics, and Bing Webmaster are `connected`, and no optional feature is pending, say setup is complete. Then ask if the user wants to check the brand profile (Step 3) or the Article Settings and authors (Step 4), and stop if they do not. If only optional features are pending, go to Step 7. Step 7 also shows the AI Visibility prompts every time, so the user can read and change them.
 
 ### Step 2: Connect the data and the publishing destination
 
@@ -199,36 +205,42 @@ If the "Publish first Blog" step is open and a destination is connected, offer t
 
 ### Step 7: Optional features
 
-Go through each pending row of the card, in the order of the card. These features are optional: say in one line what each one does, and accept a skip at once. For each write, show the exact change and its cost, get a yes, call the tool, then read again and show the result. This step sets each feature up the first time; later changes belong to the skill named in Related.
+Go through the rows in the order of the card. AI Visibility and Backlinks come every time; the other rows only when they are pending. These features are optional: say in one line what each one does, and accept a skip at once. For each write, show the exact change and its cost, get a yes, call the tool, then read again and show the result. This step sets each feature up the first time; later changes belong to the skill named in Related.
 
-**AI Visibility: prompt discovery and the first prompts.** It shows how often AI answers (ChatGPT, Gemini, Perplexity and others) name the brand, from the questions buyers ask.
-1. The brand profile review must be complete: the setup refuses with `brand_profile_review_required`. If it is not, give the `profileUrl` link and skip this feature.
-2. Setup status `not_started` or `failed` → offer prompt discovery: Keytomic researches the site and the brand profile and saves Suggested prompts. Keytomic pays for it; it activates no prompt and starts no check. After a yes, call `start_visibility_setup`. It runs in the background: read `get_visibility` with `sections: ["overview", "suggestions"]` again until the status is `completed` or `failed`. While it runs, go on with the next feature and come back to it.
-3. Read the prompts: `get_visibility` with `sections: ["suggestions", "prompts"]`. Show the Suggested prompts, best first, each with its topic and intent, and the Active prompts, with `activeSlotsLeft`.
-4. Draft up to 5 more prompts from the brand profile (offer, audience, competitors) and the user's answers in this run: real questions a buyer asks an AI assistant, each 10 to 500 characters, each with a topic. Mark which ones name the brand: the call takes at most one such prompt, and none when the market already tracks one.
-5. Let the user pick, edit, add, or remove prompts, one question at a time, up to `activeSlotsLeft`. Then show the final list and get a yes.
-6. Call `add_visibility_prompts` with the picked Suggested prompts as `selectedPromptIds` and the new or edited texts as `customPrompts`. An edit of a Suggested prompt goes in as a custom prompt. Show the Active prompts of the result and each skipped prompt with its reason.
-7. Say when the first check runs (`nextRunAt`). Starting a check now belongs to the `ai-visibility` skill. `check_running` → wait, then try again.
+**AI Visibility: prompt discovery and the prompts.** It shows how often AI answers (ChatGPT, Gemini, Perplexity and others) name the brand, from the questions buyers ask.
+1. Brand profile review not complete → the setup refuses with `brand_profile_review_required`. Give the `profileUrl` link and skip this feature.
+2. Setup status `not_started` or `failed` → offer prompt discovery: Keytomic researches the site and the brand profile and saves Suggested prompts. Keytomic pays for it; it activates no prompt and starts no check. After a yes, call `start_visibility_setup`. Its result gives the status from before the start (`not_started` means it started now); do not call it again in this run.
+3. Status `running` (after a start, or from earlier) → go on with the next feature, then read `get_visibility` with `sections: ["overview", "suggestions"]` again, at most 3 times. Still running → tell the user it continues in Keytomic, give `visibilityUrl`, and stop this feature. `failed` after a start in this run → say so, give `visibilityUrl`, and offer no new start.
+4. Read the prompts: `get_visibility` with `sections: ["overview", "suggestions", "prompts"]`. Show the Active prompts and the Suggested prompts (best first), each with its topic, intent, and type, and `activeSlotsLeft`. Then ask: keep them as they are, or change them?
+5. To add prompts, draft up to 5 more from the brand profile (offer, audience, competitors) and the user's answers in this run: real questions a buyer asks an AI assistant, each 10 to 500 characters, each with a topic. Let the user pick, edit, add, or remove, one question at a time, up to `activeSlotsLeft`.
+6. Branded prompts: a prompt of type `branded`, or a draft that names the brand. One call takes at most one, and none when an Active prompt is already `branded`. Count the picked Suggested prompts, the edits, and the drafts together.
+7. Before the yes, show the final list and the cost: each Active prompt is asked on each AI platform of the plan in every scheduled check, and uses the plan's observations. Then call `add_visibility_prompts` with the picked Suggested prompts as `selectedPromptIds` and the new or edited texts as `customPrompts`. Show the Active prompts of the result and each skipped prompt with its reason; for reason `edit`, change that prompt with `update_visibility_prompt`.
+8. To change an Active prompt: `update_visibility_prompt` with the text and `expectedRevision`, or with a state (paused or archived), after a yes. A text edit of an Active prompt makes a new promptId.
+9. Refusals: `check_running` → a check runs now; try again when it ends. `active_prompt_limit_reached` → say the plan's Active limit is reached; offer to pause a prompt, never an upgrade.
+10. Say when the next check runs: `nextRunAt` of the overview. Starting a check now belongs to the `ai-visibility` skill.
 
-For a site with Active prompts already, show them and ask if the user wants to change any. A change of one prompt is `update_visibility_prompt` (text with `expectedRevision`, or state), with the same yes rule.
-
-**Local SEO** (only when the site has `localSeo`). It tracks the business in Google Maps for local searches.
+**Local SEO** (only when `list_sites` has a `localSeo` key for the site). It tracks the business in Google Maps for local searches. First ask if the business serves customers in one area and has a Google Maps listing; if not, skip it.
 - No Maps Listing (`not_linked`) or a Business Profile that is not connected → give the `localSeoUrl`: the owner links it in Keytomic. No tool does it.
-- No keywords → suggest up to 5 local searches from the brand profile, such as "<service> near me" or "<service> <city>". Each keyword is 49 map searches in each weekly Grid Scan, which count against the Local SEO Usage Limit: say so. After a yes, call `set_local_seo_keywords` with every keyword.
+- No keywords → suggest up to 5 local searches from the brand profile, such as "<service> near me" or "<service> <city>". Each keyword is 49 map searches in each weekly Grid Scan, against the workspace's Local SEO Usage Limit: read `get_project` with `sections: ["usage"]` and show what is left before the yes. After a yes, call `set_local_seo_keywords` with every keyword.
 
 **Search Competitors.** It compares the site with competitors in Google search.
 - `first_visit` → give the `searchCompetitorsUrl`: the owner starts the first analysis in Keytomic. No tool starts it.
 - `no_country` → the brand profile needs a primary country and language: edit it with Workflow 3, after a yes.
-
-**Backlinks gap list.** It finds sites that link to competitors but not to this site.
-- No competitors → suggest up to 10 competitor domains from the brand profile competitors. After a yes, call `set_backlink_competitors` with every domain. It spends no credits; the gaps come after the next view of the Backlinks page.
+- `profile_review_required` → the brand profile review comes first: give the `profileUrl`.
 
 **Reddit Opportunities.** It finds Reddit threads where the brand can help.
-- No topics → offer one of two ways: start a scan with `scan_reddit` (Keytomic pays; the first scan makes the topics from the brand profile; one manual scan a day), or write up to `topicLimit` topics with the user and save them with `update_reddit_settings` (send the topics, the subreddits, and the Agent Mode; a save with new topics makes one AI call). Ask for the Agent Mode: founder or user.
+- Last scan failed → say so with its date; the next daily scan runs at `nextCheckAt`.
+- No topics → offer one of two ways:
+  - Start a scan with `scan_reddit`: Keytomic pays, and the first scan makes the topics from the brand profile. One manual scan each UTC day: when the result is `manual_check_used`, give `checkNowAvailableAt` and `nextCheckAt`.
+  - Write up to `topicLimit` topics with the user. Ask for the subreddits (empty searches all of Reddit) and the Agent Mode (founder or user: the voice of the replies). Save them with `update_reddit_settings`. A save with new topics makes one AI call, which Keytomic pays for. It starts no scan: the threads come with the next daily scan at `nextCheckAt`.
+
+**Backlinks gap list.** It finds sites that link to competitors but not to this site. Ask if the user wants it. If yes, call `get_backlinks` with `limit` 1 and read only `competitorDomains`.
+- Competitors already set → show them and ask if they are right.
+- None, or a change → let the user pick up to 10 domains, starting from the brand profile competitors (use the domain of each; ask for a domain when only a name is there). After a yes, call `set_backlink_competitors` with every domain. It spends no credits; the gaps come after the next view of the Backlinks page.
 
 ### Step 8: Close
 
-Call `get_project` with `sections: ["profile", "integrations", "destinations"]` one last time, and read the optional rows again. Show the new count of steps done, what changed in this run, each step that is still open with its link, and each optional feature that is still pending. Say which required items of the onboarding gate are still missing. If the setup started from another request, go back to that request now.
+Call `get_project` with `sections: ["profile", "integrations", "destinations"]` one last time, and read again only the optional rows that changed in this run. Show the new count of steps done, what changed in this run, each step that is still open with its link, and each optional feature that is still pending. Say which required items of the onboarding gate are still missing. If the setup started from another request, go back to that request now.
 
 ## Workflow 2: Read the site state
 
