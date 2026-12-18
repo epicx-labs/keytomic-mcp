@@ -54,7 +54,7 @@ The Claude and Cursor plugins add the same server and these sixteen skills:
 | `blog-refresher` | Diagnose a declining article, fill the content gaps, and ship a refreshed version |
 | `seo-title-optimization` | Rewrite title tags and meta descriptions to lift click-through rate |
 | `seo-roast` | Revenue-first teardown of a site: surface fatal blockers and ship a prioritized fix roadmap |
-| `workspace-setup` | Finish onboarding step by step: connect Search Console, a publishing destination, Google Analytics and Bing Webmaster, and complete the brand profile, the settings and the author profiles |
+| `workspace-setup` | Finish onboarding step by step: connect Search Console, a publishing destination, Google Analytics and Bing Webmaster, complete the brand profile, the settings and the author profiles, and set up AI Visibility prompts, Local SEO, Search Competitors, backlink competitors and Reddit topics |
 | `content-calendar` | Research keywords, plan and edit the calendar topics, start a calendar run, write and edit articles, and generate hero images |
 | `publishing` | Publish an article to a connected CMS as a draft or live, and check where it was published |
 | `indexing` | Read the indexing status of pages on Google and Bing, inspect URLs, and submit URLs and sitemaps |
@@ -289,7 +289,8 @@ Ask the assistant to set up your Keytomic workspace, for example "Set up my
 Keytomic workspace". The `workspace-setup` skill then:
 
 1. Shows the setup state of your site: the setup steps that are done, the
-   connections, the brand profile, the Article Settings, and the authors.
+   connections, the brand profile, the Article Settings, the authors, and the
+   optional features that are set up or pending.
 2. Asks you to connect Search Console, a publishing destination, Google
    Analytics and Bing Webmaster. For each connection, it tells you why it is
    important and what you lose without it, and gives the Keytomic link. You
@@ -299,6 +300,11 @@ Keytomic workspace". The `workspace-setup` skill then:
    Article Settings and the authors. It changes nothing until you say yes.
 4. Offers to start the first content calendar and to publish the first
    article.
+5. Helps you set up each optional feature that is pending: AI Visibility
+   (prompt discovery, then you pick, edit and activate the prompts), Local SEO
+   keywords, Search Competitors, the backlink gap competitors, and the Reddit
+   topics. It shows each change and its cost, and changes nothing until you say
+   yes.
 
 In ChatGPT, the plugin offers this setup after you install it.
 
