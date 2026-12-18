@@ -25,7 +25,7 @@ Before other work on a Keytomic site, call `get_project` with the default sectio
 
 ## Setup
 
-Call `list_sites`. Never show a projectId. Call `get_project` with `sections: ["integrations", "property"]`. If Search Console or Google Analytics is not `connected`, do not call its tools: use the other one, and give the `connectUrl` of the missing one one time, unless the onboarding gate gave it already.
+Call `list_sites`. Never show a projectId. Call `get_project` one time, for the onboarding gate and for this setup, with `sections: ["profile", "settings", "integrations", "property"]` (add `destinations` only when the gate needs it). If Search Console or Google Analytics is not `connected`, do not call its tools: use the other one, and give the `connectUrl` of the missing one one time, unless the onboarding gate gave it already.
 
 ## Pick the tool
 
@@ -67,7 +67,7 @@ get_search_insight kind  → Fix
 └── top_rankings, new_rankings, improving → report; protect the pages that bring the most clicks
 ```
 
-Leave out brand queries when you pick what to fix.
+Leave out brand queries when you pick what to fix. A page in more than one list counts one time, in its first list.
 
 ## Rules
 
@@ -76,7 +76,8 @@ Leave out brand queries when you pick what to fix.
 - **Different units.** Clicks are not sessions. Never add them or show one as the other.
 - **AI share.** Divide the `sessions` of the `llm` call by the `sessions` of the call with no segment (same dates), not by the organic sessions. Give it as one line under the sources chart; it is sessions, the chart is users.
 - **Sources chart.** The `share` of a `topSources` row is its part of the active users of all sources, so the chart shows users: each row's `share` and `activeUsers`. Top 5 rows by users.
-- **Possibly not real visitors.** A country or source with at least 5% of the users and a bounce rate of 90% or more can be bot traffic. Name it in one line with its users and bounce rate, as "possibly not real visitors: check it before you read the growth as real". Never take it out of the totals.
+- **Other hosts in GA4.** One GA4 property can also count another host, such as an app on a subdomain. In top pages, keep only pages of the site's domain, and say in one line that the totals include the other host.
+- **Possibly not real visitors.** A country or source with at least 5% of the users and a bounce rate of 90% or more can be bot traffic; so can a source whose users more than doubled with a bounce rate of 80% or more. Name it in one line with its users and bounce rate, as "possibly not real visitors: check it before you read the growth as real". Never take it out of the totals.
 - **Percentages.** `ctr`, `bounceRate`, and `share` are 0–1; show them as percentages.
 - **Missing is not zero.** A tool that is not connected or fails gives "no data", never 0.
 - **Audit: read only.** Read the latest finished audit with `get_audit`; never start or follow one here. An audit is finished when its status is `completed` or `partial`. No finished audit → show no score, say so (name a running audit), and point to `website-audit`. Show its completed date. It is one moment, not the period: give no change arrows. Older than 30 days → say so and offer a new audit with `website-audit`. A `newerAudit` that runs or failed → name it in one line.
@@ -90,7 +91,7 @@ Leave out brand queries when you pick what to fix.
 Make the report visual. Use Markdown tables and Unicode charts in code blocks, so it reads well in every client. If the client can draw real charts (for example a Claude artifact or a ChatGPT chart), also draw a line chart of the daily series, this period against the comparison period.
 
 **Chart rules**
-- **Change:** `▲ +12%` or `▼ −8%`; for CTR and bounce rate give points (`▲ 0.4 pts`). For position, lower is better: write `▲ 2.1 better` or `▼ 1.3 worse`.
+- **Change:** `▲ +12%` or `▼ −8%`; for CTR and bounce rate give points (`▲ 0.4 pts`). For position, lower is better: write `▲ 2.1 better` or `▼ 1.3 worse`. For bounce rate, higher is worse: write `▲ 4.2 pts worse` or `▼ 1.0 pts better`.
 - **Sparkline** of a daily series: one character for each day, from `▁▂▃▄▅▆▇█`, scaled from the lowest to the highest day. More than 31 days → average into 30 groups. Then the peak day and its value.
 - **Bar chart** of shares: `█` blocks, 20 for the largest row, then the percentage and the number. A row above 0 that rounds to 0 blocks gets 1 block.
 
@@ -144,7 +145,7 @@ Security        ███████████████       76  warn
 Links           ██████████████████    89  warn
 Images          ██████████████████    89  warn
 ```
-(Report Areas with status warn or fail, lowest score first, 20 blocks = 100.)
+(Report Areas with status warn or fail, lowest score first, 20 blocks = 100. A category can fail inside an area that passes, such as PageSpeed in Performance: it is not on this chart, and "What to fix" names it.)
 
 ### Indexing
 120 of 138 published posts indexed on Google · 18 pending · Bing crawled 137 · checked since 1 Dec
@@ -161,8 +162,12 @@ Perplexity                             0.0%   0 of 127
 ```
 
 ### Top pages and queries
-| Page or query | Clicks or views | Change |
-|---|--:|--:|
+| Page or query | Source | Clicks or views | Change |
+|---|---|--:|--:|
+| /pricing | Google Search | 28 clicks | — |
+| "seo audit tools" | Google Search | 5 clicks | — |
+| /pricing | GA4 | 851 views | ▲ +101% |
+(Up to 3 Search Console pages, 2 non-brand queries and 3 GA4 pages. Leave out brand queries. Search Console gives no change for these rows: write —. Clicks and views stay in their own rows, never added.)
 
 ### What to fix
 1. **<page, query or audit finding>** · <the numbers> → <the action>
