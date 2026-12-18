@@ -31,7 +31,8 @@ Call `list_sites`. Never show a projectId. Call `get_project` with `sections: ["
 
 ```
 The user asks                               → Tool
-├── How is the site doing (overview)        → get_search_performance + get_analytics_performance,
+├── How is the site doing (overview)        → get_search_performance + get_analytics_performance
+│                                             (all, then trafficSegment llm, same dates),
 │                                             get_search_insight low_hanging_fruits and declining
 │                                             (dimension page), get_audit (no runId),
 │                                             get_indexing_status (filter needs_attention), and
@@ -73,7 +74,9 @@ Leave out brand queries when you pick what to fix.
 - **Period.** With no period named, use the tool default (28 days). "This month" or "last month" → the calendar dates. Search Console data ends 2 to 3 days ago, so say when the period ends earlier than the user asked.
 - **Same dates.** GA4 data ends yesterday. For an overview, read Search Console first, then send its `startDate` and `endDate` to the GA4 tool.
 - **Different units.** Clicks are not sessions. Never add them or show one as the other.
-- **AI share.** Divide the `llm` sessions by the sessions with no segment, not by the organic sessions.
+- **AI share.** Divide the `sessions` of the `llm` call by the `sessions` of the call with no segment (same dates), not by the organic sessions. Give it as one line under the sources chart; it is sessions, the chart is users.
+- **Sources chart.** The `share` of a `topSources` row is its part of the active users of all sources, so the chart shows users: each row's `share` and `activeUsers`. Top 5 rows by users.
+- **Possibly not real visitors.** A country or source with at least 5% of the users and a bounce rate of 90% or more can be bot traffic. Name it in one line with its users and bounce rate, as "possibly not real visitors: check it before you read the growth as real". Never take it out of the totals.
 - **Percentages.** `ctr`, `bounceRate`, and `share` are 0–1; show them as percentages.
 - **Missing is not zero.** A tool that is not connected or fails gives "no data", never 0.
 - **Audit: read only.** Read the latest finished audit with `get_audit`; never start or follow one here. An audit is finished when its status is `completed` or `partial`. No finished audit → show no score, say so (name a running audit), and point to `website-audit`. Show its completed date. It is one moment, not the period: give no change arrows. Older than 30 days → say so and offer a new audit with `website-audit`. A `newerAudit` that runs or failed → name it in one line.
@@ -89,7 +92,7 @@ Make the report visual. Use Markdown tables and Unicode charts in code blocks, s
 **Chart rules**
 - **Change:** `▲ +12%` or `▼ −8%`; for CTR and bounce rate give points (`▲ 0.4 pts`). For position, lower is better: write `▲ 2.1 better` or `▼ 1.3 worse`.
 - **Sparkline** of a daily series: one character for each day, from `▁▂▃▄▅▆▇█`, scaled from the lowest to the highest day. More than 31 days → average into 30 groups. Then the peak day and its value.
-- **Bar chart** of shares: `█` blocks, 20 for the largest row, then the percentage and the number.
+- **Bar chart** of shares: `█` blocks, 20 for the largest row, then the percentage and the number. A row above 0 that rounds to 0 blocks gets 1 block.
 
 **Template** (leave out a section that has no data; for a source that is not connected, write one line: "<source>: not connected", with the link)
 
@@ -122,12 +125,13 @@ Clicks / day   ▁▃▅▅▃▂▂▂▂▂▁▂▁▁▁▁▂▂▂▂▁�
 Sessions / day ▂▂▅▄▃▂▁▂▃▂▂▃▁▄▄▄▄▂▂▃▄▄▄▅█▆▆▃   peak 972 on 9 Dec
 ```
 
-### Where visitors come from
+### Where visitors come from (users)
 ```
-Direct          ████████████████████  61%  8,668
-google organic  ██████               19%  2,695
-AI assistants   █                     2%    268
+Direct           ████████████████████  71.8%  8,372
+google organic   ███                   12.2%  1,419
+l.instagram.com  █                      4.8%    559
 ```
+AI assistants: 234 of 14,646 sessions (1.6%)
 
 ### Site health · SEO Audit of <date>
 | Score | Value | Band |
@@ -164,7 +168,7 @@ Perplexity                             0.0%   0 of 127
 1. **<page, query or audit finding>** · <the numbers> → <the action>
 ````
 
-Use the real numbers only; the numbers above show the format. Put up to 5 actions in "What to fix", search and audit in one list. Order: (1) up to 2 audit items, in the order of `websiteHealth.topDeductions`: a `finding` → that finding; `lab_performance` or `status_ceiling` → the top finding of that category; (2) search items, the most clicks to gain first (low_hanging_fruits by impressions, declining by clicks lost); (3) if fewer than 5 items, more audit items in the same order. Stop at 5 items. For an audit finding, give its title and affected count; `website-audit` has the evidence and the fix.
+Use the real numbers only; the numbers above show the format. Put up to 5 actions in "What to fix", search and audit in one list. Order: (1) up to 2 audit items, in the order of `websiteHealth.topDeductions`: a `finding` → that finding; `lab_performance` or `status_ceiling` → the top finding of that category; (2) search items: first the `low_hanging_fruits` rows, most impressions first, then the `declining` rows, most clicks lost first; (3) if fewer than 5 items, more audit items in the same order. Stop at 5 items. For an audit finding, give its title and affected count; `website-audit` has the evidence and the fix.
 
 Do a 301, noindex, 410, or page merge only after the user's yes.
 
