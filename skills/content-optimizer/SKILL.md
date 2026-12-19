@@ -27,7 +27,7 @@ Before other work on a Keytomic site, call `get_project` with the default sectio
 
 ## Setup
 
-Call `list_sites`; if the user has more than one site, ask which one. Never show a projectId, topicId, draftId, or destinationId. Name an article by its title and scheduled day.
+Call `list_sites`; if the user has more than one site, ask which one. Never show a projectId, topicId, draftId, or destinationId as text; the `contentStudioUrl` link is fine. Name an article by its title and scheduled day.
 
 ## Pick the work
 
@@ -44,11 +44,15 @@ User asks
 
 ## Step 1: Find the article
 
-The user gives a Content Studio link, a title, a keyword, or a published URL. `get_draft` needs the topic, so find it with `list_calendar_topics` (page with `startRow: nextStartRow` until it is null) and match the title, primary keyword, or published URL. A Content Studio link names the draft, not the topic: ask for the title when no topic matches. More than one match → ask which one. No article on the topic → offer the content-calendar skill to write it, and stop.
+The user gives a Content Studio link, a title, a keyword, or a published URL. `get_draft` needs the topic, so find it with `list_calendar_topics` (page with `startRow: nextStartRow` until it is null) and match the `title`, `primaryKeyword`, or `slug`. The list has no published URL: for a URL, match its last path part with the slug or the title, then confirm with `publication.url` of `get_draft`. A Content Studio link names the draft, not the topic: ask for the title when no topic matches. Only topics whose `publishingStatus` or `generationStatus` shows a written article have one. More than one match → ask which one. No article on the topic → offer the content-calendar skill to write it, and stop.
 
 Call `get_draft`. `canEdit` false → this connection cannot save edits: do the review only, and say so. Keep the exact `contentMarkdown`: every `contentEdits` find text comes from it.
 
-When `publication.status` is `published`, also read its search data: `search_analytics_query` with the query dimension and a filter on `publication.url` (last 28 days), and `get_search_insight` with `kind: declining` and `kind: underperforming`. Never guess what the page ranks for.
+When `publication.status` is `published`:
+- Open `publication.url` with web fetch. A 404 or an error → say so first: the article is not live there, so ask whether the destination is the real site before any link work.
+- Read its search data: `search_analytics_query` with the query dimension and a filter on `publication.url` (last 28 days), and `get_search_insight` with `dimension: page` and `kind: declining`, then `kind: underperforming`. `gsc_not_connected` → say there is no search data, and go on without it. Never guess what the page ranks for.
+
+Check the language: the article text, its title and SEO title, `serpSnapshot.languageCode`, and the brand profile language must agree. When they do not, ask the user which language the article is for before any title or text change.
 
 ## Step 2: Compare with the SERP
 
@@ -85,7 +89,7 @@ Read `references/link-rules.md` in this skill folder for the placement and ancho
 ## Step 6: Save
 
 - Read `get_draft` again right before the save, so the find text is current.
-- Use `update_draft` with `contentEdits` for each part (the find text copied exactly), and the fields `title`, `seoTitle`, `seoDescription` for the titles. Use `contentMarkdown` only for a rewrite the user asked for. Never send both in one call.
+- Use `update_draft` with `contentEdits` for each part: each edit has `find` (copied exactly from the text, and found only once in it; add words around it until it is unique) and `replace`, and the fields `title`, `seoTitle`, `seoDescription` for the titles. Use `contentMarkdown` only for a rewrite the user asked for. Never send both in one call.
 - Keep each `[[youtube:ID]]` token and each image URL that stays: the save removes an image whose URL is no longer in the text.
 - Never change `slug` of a published article unless the user asks: it breaks the links to it.
 - Read `get_draft` again and confirm the edits are in.

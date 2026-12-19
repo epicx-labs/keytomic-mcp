@@ -6,6 +6,7 @@
 
 - `serpSnapshot` null → say no SERP was saved for this article. Ask whether to read the top results with the client's web search; with no web search, skip the comparison and do only the on-page checks.
 - Say the check time: a snapshot older than about 3 months can be out of date.
+- Check `market`, `locationCode`, and `languageCode` against the article's language and the results: when they disagree (for example market United Kingdom with a German language code, and English results), say so; the results may not be the ones the article competes with.
 - A result on the site's own domain → name it: the article can compete with the site's own page.
 - Read the top 5 results (not the site's own) with the client's web fetch, when it has one. A page that does not load → leave it out and say so. With no web fetch, compare by titles and domains only, and say the comparison is partial.
 
