@@ -44,7 +44,7 @@ Check each item against the primary keyword. Fix only what fails; no small word 
 
 | Check | Pass |
 |---|---|
-| SEO title (`seoTitle`) | 40–55 characters, keyword near the front, a clear benefit or modifier, unique on the site |
+| SEO title (`seoTitle`) | 40–55 characters without a " \| Brand" ending, keyword near the front, a clear benefit or modifier, not the same as another title of the site |
 | Meta description (`seoDescription`) | 135–155 characters, says what the reader gets, no keyword stuffing |
 | Title (`title`, the H1) | matches the query and the SEO title; one H1 only |
 | Lead | the first 80–120 words answer the query directly |
