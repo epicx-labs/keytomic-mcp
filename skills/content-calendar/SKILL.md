@@ -90,7 +90,7 @@ Action                                 → Tool + rules
 
 Before any edit: show the user the exact fields and new values, get a yes. Keep each `[[youtube:ID]]` token and each image URL that stays in the article: the save removes an image whose URL is no longer in the text. Check `canEdit` in `get_draft` before editing — false means this connection cannot save edits. Tell the user so.
 
-After editing a published article: tell the user the live page does not change until the article is published again (use the `publishing` skill). One exception: only WordPress gets structured data from Keytomic, and a `structuredDataEdit` save can also send it to the live WordPress post. `liveUpdate` from `get_draft` tells when. That send needs the `content:publish` scope and the user's publish permission; without them, the edit saves and goes out with the next publish. When the save will reach the live post, tell the user before you ask for the yes. When `seoPluginCanOverride` is true, an SEO plugin on the site can show its own schema, so never tell the user that the live page shows Keytomic's structured data.
+After editing a published article: tell the user the live page does not change until the article is published again (use the `content-optimizer` skill). One exception: only WordPress gets structured data from Keytomic, and a `structuredDataEdit` save can also send it to the live WordPress post. `liveUpdate` from `get_draft` tells when. That send needs the `content:publish` scope and the user's publish permission; without them, the edit saves and goes out with the next publish. When the save will reach the live post, tell the user before you ask for the yes. When `seoPluginCanOverride` is true, an SEO plugin on the site can show its own schema, so never tell the user that the live page shows Keytomic's structured data.
 
 ## Workflow 7: Hero image
 
@@ -122,12 +122,10 @@ Call `generate_hero_image` without `confirm` first. The plan shows credits neede
 - Call `generate_article` or `start_content_calendar` with `confirm: true` without showing the plan first
 - Send both `contentEdits` and `contentMarkdown` in the same `update_draft` call
 - Fabricate article text, keyword volumes, or credit counts
-- Tell the user an edit to a published article is live before it is published again with the `publishing` skill. The one exception is a `structuredDataEdit` that `liveUpdate` sends to the live WordPress post
+- Tell the user an edit to a published article is live before it is published again with the `content-optimizer` skill. The one exception is a `structuredDataEdit` that `liveUpdate` sends to the live WordPress post
 
 ## Related
 
 - `keyword-research` — deeper keyword research outside the content calendar
 - `content-gap` — plan what topics to add to the calendar
-- `publishing` — publish a written article to the connected CMS
-- `on-page-seo` — optimize the article's title, structure, and on-page elements
-- `blog-refresher` — update an existing article that is declining in search
+- `content-optimizer` — improve an article against the SERP, link it, and publish it

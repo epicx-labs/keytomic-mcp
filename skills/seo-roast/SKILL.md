@@ -184,7 +184,7 @@ One-line verdict: <blunt summary>
 
 - `website-audit` — go deeper on the technical audit findings
 - `site-performance` — dive into the full 6-workflow GSC analysis
-- `on-page-seo` — apply structural fixes to each money page
+- `content-optimizer` — apply structural fixes to each money page
 - `internal-linking` — fix orphaned money pages
 - `content-gap` — plan content for the AI visibility and keyword gaps
 - `ai-visibility` — set up and track AI visibility if not already running

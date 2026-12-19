@@ -79,7 +79,6 @@ Each engine: status (`accepted`, `skipped`, or `failed`), reason, and what it se
 
 ## Related
 
-- `publishing` — publish a new article before submitting it for indexing
+- `content-optimizer` — publish a new article before submitting it for indexing
 - `website-audit` — diagnose crawl blockers that prevent indexing
 - `site-performance` — check which published pages appear in search results
-- `on-page-seo` — fix `noindex`, canonicals, and redirect chains that block indexing

@@ -41,22 +41,19 @@ For more information, go to [keytomic.com/mcp](https://keytomic.com/mcp).
 This README is the main documentation for the Keytomic MCP server and the
 plugins. The Claude plugin and the Cursor plugin use the same `skills/` folder.
 
-The Claude and Cursor plugins add the same server and these sixteen skills:
+The Claude and Cursor plugins add the same server and these thirteen skills:
 
 | Skill | Use it for |
 | --- | --- |
 | `keyword-research` | Research and prioritize keywords by search volume, difficulty, and demand trend |
-| `on-page-seo` | Run a fast technical and on-page audit of a page and ship structural fixes |
 | `site-performance` | Report Google Search and Google Analytics 4 results, and find quick wins, decliners, CTR leaks, and cannibalization |
 | `website-audit` | Run or read a full technical SEO audit and get a revenue-ordered fix plan |
 | `internal-linking` | Route link equity from high-traffic pages to money pages via contextual links |
 | `content-gap` | Find missing content from keyword gaps and AI search coverage gaps |
-| `blog-refresher` | Diagnose a declining article, fill the content gaps, and ship a refreshed version |
-| `seo-title-optimization` | Rewrite title tags and meta descriptions to lift click-through rate |
+| `content-optimizer` | Take one article, draft or published, against the top Google results: sourced information gain, title and meta description, structure, internal links in and out with a link map, then save and publish |
 | `seo-roast` | Revenue-first teardown of a site: surface fatal blockers and ship a prioritized fix roadmap |
 | `workspace-setup` | Finish onboarding step by step: connect Search Console, a publishing destination, Google Analytics and Bing Webmaster, complete the brand profile, the settings and the author profiles, and set up AI Visibility prompts, Local SEO, Search Competitors, backlink competitors and Reddit topics |
 | `content-calendar` | Research keywords, plan and edit the calendar topics, start a calendar run, write and edit articles, and generate hero images |
-| `publishing` | Publish an article to a connected CMS as a draft or live, and check where it was published |
 | `indexing` | Read the indexing status of pages on Google and Bing, inspect URLs, and submit URLs and sitemaps |
 | `backlinks` | Read the backlinks and the backlink gaps of a site, and set the competitors of the gap list |
 | `reddit-opportunities` | Find Reddit threads to answer, write reply drafts, and change the scan settings |
@@ -111,7 +108,7 @@ You can also add Keytomic as a custom connector:
 5. Click **Connect**, sign in to Keytomic, and approve.
 
 The [AI SEO with Keytomic](https://github.com/epicx-labs/keytomic-mcp)
-plugin for Claude adds the same server and sixteen skills. The skills cover
+plugin for Claude adds the same server and thirteen skills. The skills cover
 keyword research, on-page SEO, Google Search and Google Analytics results,
 technical audits, internal linking, content gap analysis, workspace setup,
 the content calendar with articles and hero images, publishing, indexing,
@@ -158,7 +155,7 @@ this computer.
 Start Claude Code and sign in to Keytomic when it prompts you. You can also run
 `/mcp`, select **keytomic**, and complete the sign-in.
 
-To install the AI SEO with Keytomic plugin with its sixteen skills, run this
+To install the AI SEO with Keytomic plugin with its thirteen skills, run this
 command:
 
 ```bash
@@ -203,7 +200,7 @@ You can also add the server yourself:
 3. Sign in to Keytomic when Cursor asks.
 
 The [AI SEO with Keytomic for Cursor](https://github.com/epicx-labs/keytomic-mcp)
-plugin adds the same server and the sixteen skills to Cursor. It needs Cursor 2.5 or
+plugin adds the same server and the thirteen skills to Cursor. It needs Cursor 2.5 or
 later. Copy the repository to your local Cursor plugins folder, then run
 **Developer: Reload Window**:
 

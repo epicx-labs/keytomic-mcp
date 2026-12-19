@@ -69,8 +69,8 @@ At most 5: first the open Action items by `rank`, then, if a slot is left, one w
 
 ```
 tool             → Next step
-├── content_refresh → refresh the page at pageUrl (blog-refresher skill)
-├── own_page        → improve the page at pageUrl (on-page-seo skill)
+├── content_refresh → refresh the article at pageUrl (content-optimizer skill)
+├── own_page        → improve the page at pageUrl (content-optimizer skill)
 ├── calendar        → write a new article for its prompts (content-calendar skill)
 ├── outreach        → ask the site at pageUrl to name the brand; no tool sends it
 ├── reddit          → join the Reddit threads on its prompts (reddit-opportunities skill)
@@ -179,7 +179,7 @@ Read `get_visibility` overview first: `settings` (enabledPlatforms, runDays) and
 ## Related
 
 - `content-gap` — write content that answers the prompts where the brand is missing
-- `blog-refresher`, `on-page-seo`, `content-calendar` — do the Action items
+- `content-optimizer`, `content-calendar` — do the Action items
 - `reddit-opportunities` — join the conversations AI platforms cite
 - `workspace-setup` — edit the brand profile and competitors that AI Visibility tracks
 - `site-performance` — AI visibility next to Google Search and GA4

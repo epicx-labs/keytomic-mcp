@@ -207,7 +207,7 @@ If the "Set up Image Studio" step is open, tell the user that the Image Studio s
 
 If the "Generate Content Calendar" step is open, offer to start the first calendar run. Follow the `content-calendar` skill for it: `start_content_calendar` without `confirm` returns a plan; show it, and call again with `confirm: true` only after the user agrees.
 
-If the "Publish first Blog" step is open and a destination is connected, offer to publish the first written article. If the site has no written article yet, offer to write one first with the `content-calendar` skill. Follow the `publishing` skill for the publish: tell the user the article, destination, and mode, get a yes, show the plan, and confirm only after the user agrees. Only a live publish completes this step; a draft leaves it open. Tell the user this, and let them choose the mode.
+If the "Publish first Blog" step is open and a destination is connected, offer to publish the first written article. If the site has no written article yet, offer to write one first with the `content-calendar` skill. Follow the publish part of the `content-optimizer` skill: tell the user the article, destination, and mode, get a yes, show the plan, and confirm only after the user agrees. Only a live publish completes this step; a draft leaves it open. Tell the user this, and let them choose the mode.
 
 ### Step 7: Optional features
 
@@ -315,7 +315,7 @@ Before you add, edit or set an author as default: show the user the exact fields
 ## Related
 
 - `content-calendar` — start the first calendar run and write articles with the brand profile
-- `publishing` — publish the first article to the connected destination
+- `content-optimizer` — publish the first article to the connected destination
 - `site-performance` — use Search Console and Google Analytics after they are connected
 - `keyword-research` — use competitor domains from the brand profile for gap analysis
 - `ai-visibility` — run a check, read the report and the Action items, and change the prompts later

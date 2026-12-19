@@ -54,11 +54,11 @@ The user asks                               → Tool
 ```
 get_search_insight kind  → Fix
 ├── low_hanging_fruits   → position 11–20: match the title and H1 to the query, add the missing
-│                          sections, add internal links (on-page-seo, internal-linking)
+│                          sections, add internal links (content-optimizer)
 ├── declining            → by cause: position_loss → improve the content; demand_loss → check if the
 │                          topic is seasonal; ctr_loss → rewrite the title and meta description;
 │                          lost → check the URL with the indexing skill
-├── underperforming      → rewrite the title and meta description (seo-title-optimization); first
+├── underperforming      → rewrite the title and meta description (content-optimizer); first
 │                          check if an AI Overview, featured snippet, or ads take the clicks
 ├── cannibalization      → merge or 301 the weaker page, or give it another query
 ├── zombie_pages         → canonical is another URL → fix the sitemap; topic has demand → rewrite;
@@ -188,7 +188,7 @@ Do a 301, noindex, 410, or page merge only after the user's yes.
 ## Related
 
 - `workspace-setup` — connect Search Console or Google Analytics
-- `on-page-seo`, `seo-title-optimization`, `internal-linking` — apply the fixes
+- `content-optimizer`, `internal-linking` — apply the fixes
 - `indexing` — check and submit URLs
 - `website-audit` — start an audit, and read the evidence and the fix of each finding
 - `ai-visibility` — the AI answers, cited sources, and Action items behind the score
