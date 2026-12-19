@@ -23,6 +23,10 @@ Issue tier
 └── LOW / advisory: minor improvements → list at the end; never the main focus
 ```
 
+## Onboarding first
+
+Before other work on a Keytomic site, call `get_project` with the default sections for that site (after `list_sites`) and check the onboarding gate of the `workspace-setup` skill. If a required item is missing, first do only the guided setup steps of that skill for the missing items, unless the user says to continue without it in this conversation. Then come back to this request.
+
 ## Setup
 
 Call `list_sites`. Never show a `projectId` or `runId`. Match the site by name or domain. With multiple sites, ask the user which one.
@@ -121,7 +125,7 @@ Always give the `seoAuditUrl` link to the audit in Keytomic.
 
 ## Related
 
-- `on-page-seo` — optimize individual pages flagged in the audit
-- `search-performance` — find ranking opportunities after fixing technical issues
+- `content-optimizer` — optimize individual pages flagged in the audit
+- `site-performance` — find ranking opportunities after fixing technical issues
 - `internal-linking` — fix orphan pages and thin link equity
 - `indexing` — submit fixed URLs to Google and Bing for re-crawling

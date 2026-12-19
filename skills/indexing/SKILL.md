@@ -16,6 +16,10 @@ metadata:
 
 Read the indexing status of the site's pages and submit URLs or sitemaps to Google and Bing. `inspect_urls` needs the `gsc:read` and `analytics:read` scopes. `submit_for_indexing` needs `indexing:write`. If a call fails with a scope error, tell the user to sign in to keytomic MCP again and approve all scopes.
 
+## Onboarding first
+
+Before other work on a Keytomic site, call `get_project` with the default sections for that site (after `list_sites`) and check the onboarding gate of the `workspace-setup` skill. If a required item is missing, first do only the guided setup steps of that skill for the missing items, unless the user says to continue without it in this conversation. Then come back to this request.
+
 ## Setup
 
 Call `list_sites`. Never show a projectId or topicId.
@@ -75,7 +79,6 @@ Each engine: status (`accepted`, `skipped`, or `failed`), reason, and what it se
 
 ## Related
 
-- `publishing` — publish a new article before submitting it for indexing
+- `content-optimizer` — publish a new article before submitting it for indexing
 - `website-audit` — diagnose crawl blockers that prevent indexing
-- `search-performance` — check which published pages appear in search results
-- `on-page-seo` — fix `noindex`, canonicals, and redirect chains that block indexing
+- `site-performance` — check which published pages appear in search results

@@ -16,6 +16,10 @@ metadata:
 
 Read the site's backlink profile and competitor gap list. `get_backlinks` needs `visibility:read`. `set_backlink_competitors` needs `visibility:read` and `visibility:write`. If a call fails with a scope error, tell the user to sign in to keytomic MCP again and approve all scopes.
 
+## Onboarding first
+
+Before other work on a Keytomic site, call `get_project` with the default sections for that site (after `list_sites`) and check the onboarding gate of the `workspace-setup` skill. If a required item is missing, first do only the guided setup steps of that skill for the missing items, unless the user says to continue without it in this conversation. Then come back to this request.
+
 ## Setup
 
 Call `list_sites`. Never show a projectId.
@@ -76,4 +80,4 @@ The backlink gap list compares the site against up to 10 competitor domains.
 - `content-gap` — write content that earns contextual backlinks for target topics
 - `internal-linking` — distribute the equity from high-authority inbound links across the site
 - `website-audit` — check if any inbound links land on broken or redirected pages
-- `search-performance` — correlate link acquisition with ranking improvements
+- `site-performance` — correlate link acquisition with ranking improvements

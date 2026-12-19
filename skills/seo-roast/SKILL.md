@@ -18,6 +18,10 @@ Most audits ship a 50-page report of minor warnings. The site keeps losing money
 
 **Open with a one-line verdict** ("Your robots.txt blocks Bing and every AI search crawler"). Then run the procedure. Never open with a score.
 
+## Onboarding first
+
+Before other work on a Keytomic site, call `get_project` with the default sections for that site (after `list_sites`) and check the onboarding gate of the `workspace-setup` skill. If a required item is missing, first do only the guided setup steps of that skill for the missing items, unless the user says to continue without it in this conversation. Then come back to this request.
+
 ## Issue tiers
 
 ```
@@ -179,8 +183,8 @@ One-line verdict: <blunt summary>
 ## Related
 
 - `website-audit` — go deeper on the technical audit findings
-- `search-performance` — dive into the full 6-workflow GSC analysis
-- `on-page-seo` — apply structural fixes to each money page
+- `site-performance` — dive into the full 6-workflow GSC analysis
+- `content-optimizer` — apply structural fixes to each money page
 - `internal-linking` — fix orphaned money pages
 - `content-gap` — plan content for the AI visibility and keyword gaps
 - `ai-visibility` — set up and track AI visibility if not already running

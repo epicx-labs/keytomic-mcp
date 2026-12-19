@@ -16,6 +16,10 @@ metadata:
 
 Map seed keywords to a prioritized target list with search volume, difficulty, demand trend, and intent. Output is a keyword map (saved to `seo/keyword-map.csv` when you work in the site's repository) plus a prioritized shortlist the user can act on immediately.
 
+## Onboarding first
+
+Before other work on a Keytomic site, call `get_project` with the default sections for that site (after `list_sites`) and check the onboarding gate of the `workspace-setup` skill. If a required item is missing, first do only the guided setup steps of that skill for the missing items, unless the user says to continue without it in this conversation. Then come back to this request.
+
 ## Inputs
 
 ```
@@ -126,7 +130,7 @@ Present 10–20 priority targets to the user, grouped by cluster. For each row:
 - Suggested page type (new post, landing page, existing page to update)
 - One-line angle
 
-Do not write the content. Offer to chain `content-gap` to plan the content calendar or `on-page-seo` to optimize an existing page.
+Do not write the content. Offer to chain `content-gap` to plan the content calendar or `content-optimizer` to optimize an existing article.
 
 ## Do not
 
@@ -139,6 +143,6 @@ Do not write the content. Offer to chain `content-gap` to plan the content calen
 ## Related
 
 - `content-gap` — plan content around the keyword shortlist
-- `on-page-seo` — optimize existing pages for target keywords
-- `search-performance` — find quick wins from current rankings
+- `content-optimizer` — optimize existing articles for target keywords
+- `site-performance` — find quick wins from current rankings
 - `content-calendar` — schedule and write articles for chosen keywords
