@@ -9,8 +9,9 @@ description: >-
   Keytomic draft or post (link, title, keyword, or URL) and wants to review,
   improve, optimize, refresh, update, or rewrite it; asks why a post does not
   rank or fell behind competitors; wants a better SEO title or meta
-  description; wants internal links for an article; or wants to publish an
-  article or check where it was published.
+  description, for one article or many pages; wants internal links for an
+  article; wants an on-page check of a site page such as a feature or pricing
+  page; or wants to publish an article or check where it was published.
 metadata:
   version: 1.0.0
   author: keytomic
@@ -37,19 +38,19 @@ User asks
 ├── Only the SEO title or meta description ─→ Step 1, then Step 3 (titles part), then Step 6
 ├── Only internal links for an article ─────→ Step 1, then Step 5, then Step 6
 ├── Publish an article, or where it went ───→ references/publish.md
-├── A site page that is not a Keytomic article (such as a feature page) → Steps 2–5 with the page read by web fetch;
-│     the edits go the way of section 3 of references/internal-links.md (WordPress, repository, or by hand)
+├── A site page that is not a Keytomic article (feature, pricing, home) → references/site-pages.md
+├── Titles of many pages (low click rate) ──→ references/site-pages.md, "Titles for many pages"
 └── Links across the whole site, no one article → the internal-linking skill
 ```
 
 ## Step 1: Find the article
 
-The user gives a Content Studio link, a title, a keyword, or a published URL. `get_draft` needs the topic, so find it with `list_calendar_topics` (page with `startRow: nextStartRow` until it is null) and match the `title`, `primaryKeyword`, or `slug`. The list has no published URL: for a URL, match its last path part with the slug or the title, then confirm with `publication.url` of `get_draft`. A Content Studio link names the draft, not the topic: ask for the title when no topic matches. Only topics whose `publishingStatus` or `generationStatus` shows a written article have one. More than one match → ask which one. No article on the topic → offer the content-calendar skill to write it, and stop.
+The user gives a Content Studio link, a title, a keyword, or a published URL. `get_draft` needs the topic, so find it with `list_calendar_topics` (page with `startRow: nextStartRow` until it is null) and match the `title` or `primaryKeyword`. The list has no published URL and its `slug` can be empty: for a URL, match its last path part with the title, then confirm with `slug` and `publication.url` of `get_draft`. A Content Studio link names the draft, not the topic: ask for the title when no topic matches. More than one match → ask which one. No article on the topic → offer the content-calendar skill to write it, and stop.
 
 Call `get_draft`. `canEdit` false → this connection cannot save edits: do the review only, and say so. Keep the exact `contentMarkdown`: every `contentEdits` find text comes from it.
 
 When `publication.status` is `published`:
-- Open `publication.url` with web fetch. A 404 or an error → say so first: the article is not live there, so ask whether the destination is the real site before any link work.
+- When the client has web fetch, open `publication.url`. A 404 or an error → say so first: the article is not live there, so ask whether the destination is the real site before any link work.
 - Read its search data: `search_analytics_query` with the query dimension and a filter on `publication.url` (last 28 days), and `get_search_insight` with `dimension: page` and `kind: declining`, then `kind: underperforming`. `gsc_not_connected` → say there is no search data, and go on without it. Never guess what the page ranks for.
 
 Check the language: the article text, its title and SEO title, `serpSnapshot.languageCode`, and the brand profile language must agree. When they do not, ask the user which language the article is for before any title or text change.

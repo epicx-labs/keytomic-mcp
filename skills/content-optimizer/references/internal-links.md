@@ -5,7 +5,7 @@ Follow `references/link-rules.md` for every link.
 ## 1. Find the pages
 
 - **Keytomic articles:** `list_calendar_topics` (all pages). Keep the ones with a written article. The list has no URL: read `get_draft` of each candidate for `publication.url` (only published ones can be linked to).
-- **The site's other pages:** `list_sitemap_urls` (product, feature, pricing, and service pages); it needs Search Console. With `gsc_not_connected`, read the site's sitemap (from the `get_project` overview) with web fetch. Keytomic does not edit these pages.
+- **The site's other pages:** `list_sitemap_urls` (product, feature, pricing, and service pages); it needs Search Console. With `gsc_not_connected`, read the sitemap URLs in `sitemapInventory.brand.sources` of `get_project` (sections `["profile"]`) with web fetch. Keytomic does not edit these pages.
 - **Traffic:** `get_search_insight` with `kind: top_rankings` and `dimension: page` gives the pages with the most clicks. A link from a page with traffic is worth more. With no Search Console, say the picks are by topic only.
 
 ## 2. Links out of this article
