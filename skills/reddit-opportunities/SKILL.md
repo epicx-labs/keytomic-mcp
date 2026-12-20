@@ -34,7 +34,7 @@ Call `list_sites`. Never show a projectId or an opportunityId. Name a thread by 
 - `relevanceScore` (0 to 100) and `fitReason`: how well the thread fits the site, and why.
 - `brandMentionSafety`: `safe_to_mention`, `mention_carefully` or `do_not_mention`. It says whether a reply can name the brand.
 - `searchTopic`: the Reddit Search Topic that found the thread. Null when the topic was removed.
-- `redditResultRank`: the place of the thread among the Reddit results of the scan's Google search for that topic, from 1. That search was limited to reddit.com and to recent posts, so this is **not** a Google position. A low number means Google shows the thread high for that topic. Never write "ranks #N on Google".
+- `redditResultRank`: the place of the thread among the Reddit results of the scan's Google search for that topic, from 1. That search was limited to reddit.com and to recent posts, so this is **not** a Google position. Use it only to compare threads of the same topic: a lower number came earlier among the Reddit results. Never write "ranks #N on Google".
 - `publishedAt`: the post date, often null. `createdAt` is when Keytomic found the thread. When `publishedAt` is null, say "found on" the `createdAt` date, not "posted on".
 - `replyDraft`: the newest Reply Draft, or null.
 
@@ -59,7 +59,7 @@ The draft follows the site's Agent Mode and the thread's Brand Mention Safety. S
 
 ## Workflow 3: How the replies perform
 
-Call `list_reddit_threads` with `view: "history"`. Report `outcomeCounts` (replied, done, hidden, not_answered) and the reply rate: replied out of all the threads in History. `foundByDay` shows how many threads the scans found each day; it counts UTC days, so it can differ from the page by a day.
+Call `list_reddit_threads` with `view: "history"`. Report `outcomeCounts` (replied, done, hidden, not_answered) as "replied N of M threads in History". Do not give it as a percent: the Reddit page can count it another way. `foundByDay` shows how many threads the scans found each day; it counts UTC days, so it can differ from the page by a day.
 
 Many `not_answered` threads → the user lets threads expire: suggest a fixed time each week to work through the open list (Workflow 1). Many hidden threads → the topics may be too wide: suggest a settings change (Workflow 5).
 

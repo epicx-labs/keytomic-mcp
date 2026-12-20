@@ -45,7 +45,7 @@ User asks about                              → sections
 Call `get_backlinks` with `sections: ["summary", "gaps"]`. Report in this order, with numbers from the result only.
 
 1. **Profile.** `summary.backlinks` backlinks from `summary.referringDomains` referring domains, Domain Rating `domainRating` (and the change from `previousDomainRating` when both are there), and the data date (`fetchedAt`). `dofollowShare` is a share from 0 to 1 of the `savedLinks`, not of all backlinks: say "of the N links Keytomic saved".
-2. **What changed.** `newReferringDomains` (first seen in the last 30 days) and `lostLinks` (lost in the last 60 days). When more links were lost than domains were won, say this first.
+2. **What changed.** `newReferringDomains`: referring domains first seen in the last 30 days. `lostLinks`: links lost in the last 60 days. Give each number with its window; they count different things over different days, so do not subtract one from the other.
 3. **Risk.** `toxicSites`: sites with a link of spam score above 60 whose disavow the user has not confirmed; `highRiskToxicSites` of them are from 80. `brokenLinks`: saved links to a page that is broken. When all are 0, say the profile is clean in one line.
 4. **Competitor gaps.** `summary.gaps.sites` sites link to a competitor but not to the site. Show `byType` and `byCompetitor` as two short lists, and say what the mix means, for example "competitors get Resource Page and Press Coverage links; you have none".
 5. **Next 5 links.** Do steps 1 to 3 of Workflow 2 on the `gaps` rows of the same result.
@@ -76,7 +76,7 @@ Give the playbook of the types that `summary.gaps.byType` shows:
 
 - **New and lost.** `sections: ["newLinks"]` or `["lostLinks"]`: the rows of the New and Lost tabs. A new link: thank the site, or ask it to link to a better page. A lost link: check that the page is still there, then ask the site to put the link back, or redirect the target page when it moved.
 - **Toxic.** `sections: ["toxicLinks"]`: the worst link of each site that Toxic risk counts, worst first. `linkChecks` says what a browser found on the page: `page_gone` or `not_on_page` means the link is gone, so no disavow is needed. Recommend a disavow only after you show the spam score and the page. The user confirms disavows on the Backlinks page.
-- **Best, broken, anchors, target pages.** `sections: ["links"]` with a larger `limit` (default 25, at most 1000). These are the saved links, strongest first; `truncated: true` says there are more. Each count from this list is "of the N links read", not of all backlinks.
+- **Best, broken, anchors, target pages.** `sections: ["links"]` with `limit: 100` (default 25). Go higher (at most 1000) only when the user asks: each row is about 500 characters. These are the saved links, strongest first; `truncated: true` says there are more. Each count from this list is "of the N links read", not of all backlinks.
   - Best: the highest `rank` (0 to 100) with `dofollow: true`.
   - Broken: `isBroken: true` → fix or redirect the target page (`targetPageUrl`) to get the value of the link back.
   - Anchor mix: group `anchorText` as brand, URL, generic ("click here") and keyword. Many exact-match keyword anchors are a risk.

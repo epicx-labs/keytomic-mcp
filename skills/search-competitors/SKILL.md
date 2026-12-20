@@ -18,7 +18,7 @@ metadata:
 
 Keytomic compares the site with its Tracked Competitors in Google search: their traffic, keywords, Domain Rating and top pages, the keywords they rank for and the site does not (Keyword Gap), and the keywords where they rank just above the site (Where you are behind). This skill turns that data into a plan to beat them.
 
-The read tools need `visibility:read`. `add_search_competitor` and `remove_search_competitor` need `visibility:read` and `visibility:write`. If a call fails with a scope error, tell the user to sign in to keytomic MCP again and approve all scopes.
+The read tools need `visibility:read`. `add_search_competitor` and `remove_search_competitor` need `visibility:read` and `visibility:write`. `add_keywords_to_calendar` needs `content:read` and `content:write`. If a call fails with a scope error, tell the user to sign in to keytomic MCP again and approve all scopes.
 
 ## Onboarding first
 
@@ -70,7 +70,9 @@ Use the `get_search_competitors` result. Call the list tools only for more depth
 When the user picks keywords to target:
 
 1. Show the chosen keywords with their searches a month, difficulty and the competitor that ranks.
-2. Use the `content-planner` skill to add them: the gap rows have no search trend, so content-planner searches each keyword first (1 keyword search each) and adds it to the calendar with its rules for credits and collisions (its Workflow 4). Get a yes before any call that uses keyword searches or articles.
+2. Tell the user that each keyword becomes one calendar topic, one a day on the site's automation days, and that the topics need articles left this month or Article Credits. Get a yes.
+3. Call `add_keywords_to_calendar` with `startDay` (tomorrow in UTC or later) and each keyword with its `searchVolume` and `difficulty` from the gap row, unchanged. Leave out `searchTrend`: the gap rows do not have it, so the topic shows no search demand chart. A keyword with a null `searchVolume` cannot be added. This uses no keyword search.
+4. When the result lists collisions, nothing was added. Show the collisions. Call again with `allowCannibalization: true` only after the user agrees.
 
 For a "Where you are behind" keyword, use `content-optimizer` on the site's page, not a new article: a second page on the same keyword competes with the first.
 
@@ -103,6 +105,8 @@ These are not the backlink gap competitors (`backlinks` skill) or the brand prof
 - `own_domain` → the domain is the site itself.
 - `not_tracked` → the domain is not a Tracked Competitor, or (for `list_competitor_top_pages`) it has no data yet. Read `get_search_competitors` again.
 - `invalid_domain` → ask the user for a domain like `rival.com`.
+- `usage_limit_reached` or `insufficient_credits` (from `add_keywords_to_calendar`) → give `limitName` and what is left, then stop adding.
+- `brand_profile_incomplete` (from `add_keywords_to_calendar`) → the brand profile needs more fields first (`workspace-setup` skill).
 - `market_not_supported` → Keytomic has no data for the brand profile's country and language.
 - `retryable: true` → wait `retryAfterSeconds`, then retry.
 - `permission_denied` → the user's role cannot change this site. Tell the user to ask a workspace owner.

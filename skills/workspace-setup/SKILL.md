@@ -125,7 +125,7 @@ Row                → Read                                      → Pending whe
 
 - Leave a row out when the feature is not available: `feature_disabled`, `scope_missing`, a trial refusal, `unsupported_market`, a site with no `localSeo` key in `list_sites`, an AI Visibility plan with an Active limit of 0, or (Backlinks) a `brandProfile` that is null.
 - A failed read is "could not read".
-- Never call `get_backlinks` in this skill: it returns up to 100 backlink gaps with outreach drafts, even with `limit` 1. The gap list itself belongs to the `backlinks` skill.
+- Never call `get_backlinks` in this skill: the gap competitors are in the profile section, and the backlink report belongs to the `backlinks` skill.
 
 Take the setup steps from `setup.steps` in the `profile` section, and the count from `setup.completedCount` and `setup.totalCount`. Today the steps are: Review Brand Profile, Set up Image Studio, Connect Google Search Console, Connect Publishing Channel, Generate Content Calendar, Publish first Blog. Google Analytics is not a checklist step; read it from the `integrations` section. A Shopify store is a publishing destination; do not show the Shopify `not_connected` entry of `integrations` as a gap.
 
