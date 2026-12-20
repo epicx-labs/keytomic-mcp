@@ -6,9 +6,9 @@ description: >-
   difficulty, add and edit calendar topics, start a calendar run, write
   articles now, read and edit article text, and generate hero images. Use when
   the user asks what to write or publish next, what topics are missing, what
-  competitors rank for that the site does not, what queries to target, for
-  keyword ideas, search volume, keyword difficulty or topic clusters, what
-  ChatGPT or Perplexity does not mention the brand for, what articles are
+  queries to target, for keyword ideas, search volume, keyword difficulty or
+  topic clusters, what ChatGPT or Perplexity does not mention the brand for,
+  what articles are
   planned or scheduled, wants to add, move or edit topics, wants to start a
   calendar run or follow one, wants an article written now, wants to read or
   edit a draft, wants a new hero image, or asks about article SEO fields.
@@ -230,3 +230,4 @@ Call `generate_hero_image` with `creativeDirection` and `exclusions`, without `c
 - `content-optimizer` — improve one article against the top Google results, link it, and publish it
 - `site-performance` — find which articles are declining and need a refresh instead of new content
 - `ai-visibility` — track how AI platforms mention the brand on the target prompts
+- `search-competitors` — the keywords competitors rank for and the site does not

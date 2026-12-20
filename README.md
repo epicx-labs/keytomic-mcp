@@ -41,7 +41,7 @@ For more information, go to [keytomic.com/mcp](https://keytomic.com/mcp).
 This README is the main documentation for the Keytomic MCP server and the
 plugins. The Claude plugin and the Cursor plugin use the same `skills/` folder.
 
-The Claude and Cursor plugins add the same server and these seven skills:
+The Claude and Cursor plugins add the same server and these eight skills:
 
 | Skill | Use it for |
 | --- | --- |
@@ -50,8 +50,9 @@ The Claude and Cursor plugins add the same server and these seven skills:
 | `ai-visibility` | Read the latest check as a visual report (platforms, competitors, cited sources, weak prompts, Action items, next steps), set up and change the prompts and the settings, and run a check |
 | `content-planner` | Find what to publish next from keyword and AI search gaps, research keywords, plan and edit the calendar topics, start a calendar run, write and edit articles, and generate hero images |
 | `content-optimizer` | Take one article, draft or published, against the top Google results: sourced information gain, title and meta description, structure, internal links in and out with a link map, then save and publish |
-| `backlinks` | Read the backlinks and the backlink gaps of a site, and set the competitors of the gap list |
-| `reddit-opportunities` | Find Reddit threads to answer, write reply drafts, and change the scan settings |
+| `search-competitors` | Compare the site with its competitors in Google search (traffic, keywords, top pages, Keyword Gap, keywords where a competitor is just ahead) and plan how to beat them; add and remove tracked competitors |
+| `backlinks` | Read the backlink profile as a report (new, lost, toxic and broken links, Domain Rating), pick the next links to earn from the competitor gaps, and set the competitors of the gap list |
+| `reddit-opportunities` | Work through Reddit threads to answer one at a time, write reply drafts, see how the replies perform, and change the scan settings |
 
 The plugins have no code of their own. Each plugin declares one remote MCP
 server, `https://app.keytomic.com/mcp`, and its skills are text files. Your
@@ -102,11 +103,11 @@ You can also add Keytomic as a custom connector:
 5. Click **Connect**, sign in to Keytomic, and approve.
 
 The [AI SEO with Keytomic](https://github.com/epicx-labs/keytomic-mcp)
-plugin for Claude adds the same server and seven skills. The skills cover
+plugin for Claude adds the same server and eight skills. The skills cover
 workspace setup, Google Search and Google Analytics results, AI Visibility,
 content planning with keyword research, the calendar, articles and hero
-images, article optimization with internal links and publishing, backlinks,
-and Reddit Opportunities. To add the plugin, open **Customize > Plugins** on claude.ai. Each
+images, article optimization with internal links and publishing, Search
+Competitors, backlinks, and Reddit Opportunities. To add the plugin, open **Customize > Plugins** on claude.ai. Each
 new version needs a directory review, so the directory version can be older
 than the repository.
 
@@ -149,7 +150,7 @@ this computer.
 Start Claude Code and sign in to Keytomic when it prompts you. You can also run
 `/mcp`, select **keytomic**, and complete the sign-in.
 
-To install the AI SEO with Keytomic plugin with its seven skills, run this
+To install the AI SEO with Keytomic plugin with its eight skills, run this
 command:
 
 ```bash
@@ -194,7 +195,7 @@ You can also add the server yourself:
 3. Sign in to Keytomic when Cursor asks.
 
 The [AI SEO with Keytomic for Cursor](https://github.com/epicx-labs/keytomic-mcp)
-plugin adds the same server and the seven skills to Cursor. It needs Cursor 2.5 or
+plugin adds the same server and the eight skills to Cursor. It needs Cursor 2.5 or
 later. Copy the repository to your local Cursor plugins folder, then run
 **Developer: Reload Window**:
 

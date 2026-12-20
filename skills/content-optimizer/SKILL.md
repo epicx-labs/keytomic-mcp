@@ -140,3 +140,4 @@ Ask what to do with the article:
 
 - `content-planner` — topics the site has no article for, the calendar, and new articles
 - `site-performance` — find which articles are declining or underperforming
+- `search-competitors` — the keywords where a competitor ranks just above the site's page
