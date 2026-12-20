@@ -24,12 +24,13 @@ Make one Keytomic article beat the pages that rank for its keyword, link it into
 
 ## Onboarding first
 
-Do this before Step 1, and before you pick an article. Call `list_sites`, then `get_project` with the default sections for that site. Check these 5 required items:
+Do this before Step 1, and before you pick an article. Call `list_sites`, then `get_project` with the default sections for that site. If the cmsIntegration step is not completed, also request the `destinations` section: it has the publishing link (`connectUrl` when there is none, or the `fixUrl` of a destination that needs attention). Check these 5 required items:
 
 ```
 Required item            → Done when
 ├── Brand profile review → setup.steps item brandProfileReview is completed
-├── Publishing           → setup.steps item cmsIntegration is completed
+├── Publishing           → setup.steps item cmsIntegration is completed, or the destinations
+│   destination              section has a destination that needs attention
 ├── Search Console       → integrations search_console is connected or needs_attention
 ├── Google Analytics     → integrations google_analytics is connected or needs_attention
 └── Bing Webmaster       → integrations bing_webmaster is connected or needs_attention
