@@ -24,7 +24,7 @@ Make one Keytomic article beat the pages that rank for its keyword, link it into
 
 ## Onboarding first
 
-Do this before Step 1, and before you pick an article. Call `list_sites`, then `get_project` with the default sections for that site. If the cmsIntegration step is not completed, also request the `destinations` section: it has the publishing link (`connectUrl` when there is none, or the `fixUrl` of a destination that needs attention). Check these 5 required items:
+Do this before any other work on a Keytomic site. Call `list_sites`, then `get_project` with the default sections for that site. If the cmsIntegration step is not completed, also request the `destinations` section: it has the publishing link (`connectUrl` when there is none, or the `fixUrl` of a destination that needs attention). Check these 5 required items:
 
 ```
 Required item            → Done when
@@ -37,9 +37,9 @@ Required item            → Done when
 ```
 
 - All 5 done: say nothing about setup.
-- One or more missing: your first reply starts with a short list of the missing items, each with its `connectUrl` (or the brand profile link), and says what this run loses without it (for Search Console: no rankings, clicks, or declining-page data for the article). Ask the user to connect them now or to continue without them. Wait for the answer. Do not run Steps 1–7 in the same reply.
+- One or more missing: your first reply is only a short list of the missing items, each with its link (`connectUrl`, `fixUrl`, or the brand profile link) and one line on what this request loses without it. Ask the user to connect them now or to continue without them, and wait for the answer. Do not do the request in the same reply.
 - The choice to continue holds for this conversation; do not ask again in it. If the user wants the guided setup, follow the `workspace-setup` skill when it is available, then come back to this request.
-- Only the workspace owner can connect items. A `needs_attention` item does not block: mention it one time with its link.
+- Only the workspace owner can connect items; no tool connects anything. A `needs_attention` item does not block: mention it one time with its link.
 
 ## Setup
 

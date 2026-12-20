@@ -22,7 +22,22 @@ Read tools need `visibility:read`. Tools that change data or start a check need 
 
 ## Onboarding first
 
-Before other work on a Keytomic site, call `get_project` with the default sections for that site (after `list_sites`) and check the onboarding gate of the `workspace-setup` skill. If a required item is missing, first do only the guided setup steps of that skill for the missing items, unless the user says to continue without it in this conversation. Then come back to this request.
+Do this before any other work on a Keytomic site. Call `list_sites`, then `get_project` with the default sections for that site. If the cmsIntegration step is not completed, also request the `destinations` section: it has the publishing link (`connectUrl` when there is none, or the `fixUrl` of a destination that needs attention). Check these 5 required items:
+
+```
+Required item            → Done when
+├── Brand profile review → setup.steps item brandProfileReview is completed
+├── Publishing           → setup.steps item cmsIntegration is completed, or the destinations
+│   destination              section has a destination that needs attention
+├── Search Console       → integrations search_console is connected or needs_attention
+├── Google Analytics     → integrations google_analytics is connected or needs_attention
+└── Bing Webmaster       → integrations bing_webmaster is connected or needs_attention
+```
+
+- All 5 done: say nothing about setup.
+- One or more missing: your first reply is only a short list of the missing items, each with its link (`connectUrl`, `fixUrl`, or the brand profile link) and one line on what this request loses without it. Ask the user to connect them now or to continue without them, and wait for the answer. Do not do the request in the same reply.
+- The choice to continue holds for this conversation; do not ask again in it. If the user wants the guided setup, follow the `workspace-setup` skill when it is available, then come back to this request.
+- Only the workspace owner can connect items; no tool connects anything. A `needs_attention` item does not block: mention it one time with its link.
 
 ## Setup
 
@@ -145,7 +160,7 @@ Section  → what it returns
 
 ## Workflow 4: Settings
 
-Read `get_visibility` overview first: `settings` (enabledPlatforms, runDays) and `limits` (`allowedPlatforms`, `maxRunDays`). The run days set the scheduled checks; `schedule.days` is the server job, not the site's days. `update_visibility_settings` replaces the settings: send `enabledPlatforms` and `runDays` with every value they must have (1 to 3 UTC run days, such as `["mon", "thu"]`). Before the save, check each platform is in `allowedPlatforms` and the run days are at most `maxRunDays`: when the change goes over, say so and ask which day to drop or which platform to leave out; never send a save that goes over. Cost: each check uses Active prompts × platforms observations, and each run day adds about 4 checks a month. For the observations left this month, call `start_visibility_check` without `confirm` (it starts nothing). Show the change and the cost, get a yes, save, and read again. `tier_limit_exceeded` → give the limit from the overview.
+Read `get_visibility` overview first: `settings` (enabledPlatforms, runDays) and `limits` (`allowedPlatforms`, `maxRunDays`). The run days set the scheduled checks; `schedule.days` is the server job, not the site's days. Scheduled checks run only when `nextRunAt` is set: when it is null (or `schedule.enabled` is false), say that no check is scheduled, count no scheduled checks in the cost, and never say that a save starts a schedule. `update_visibility_settings` replaces the settings: send `enabledPlatforms` and `runDays` with every value they must have (1 to 3 UTC run days, such as `["mon", "thu"]`). Before the save, check each platform is in `allowedPlatforms` and the run days are at most `maxRunDays`: when the change goes over, say so and ask which day to drop or which platform to leave out; never send a save that goes over. Cost: each check uses Active prompts × platforms observations, and each run day adds about 4 checks a month. For the observations left this month, call `start_visibility_check` without `confirm` (it starts nothing). Show the change and the cost, get a yes, save, and read again. `tier_limit_exceeded` → give the limit from the overview.
 
 ## Workflow 5: Run a check
 

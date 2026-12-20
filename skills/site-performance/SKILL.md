@@ -21,7 +21,22 @@ Tell the user what happened in Google Search and on the site, how healthy the si
 
 ## Onboarding first
 
-Before other work on a Keytomic site, call `get_project` with the default sections for that site (after `list_sites`) and check the onboarding gate of the `workspace-setup` skill. If a required item is missing, first do only the guided setup steps of that skill for the missing items, unless the user says to continue without it in this conversation. Then come back to this request.
+Do this before any other work on a Keytomic site. Call `list_sites`, then `get_project` with the default sections for that site. If the cmsIntegration step is not completed, also request the `destinations` section: it has the publishing link (`connectUrl` when there is none, or the `fixUrl` of a destination that needs attention). Check these 5 required items:
+
+```
+Required item            → Done when
+├── Brand profile review → setup.steps item brandProfileReview is completed
+├── Publishing           → setup.steps item cmsIntegration is completed, or the destinations
+│   destination              section has a destination that needs attention
+├── Search Console       → integrations search_console is connected or needs_attention
+├── Google Analytics     → integrations google_analytics is connected or needs_attention
+└── Bing Webmaster       → integrations bing_webmaster is connected or needs_attention
+```
+
+- All 5 done: say nothing about setup.
+- One or more missing: your first reply is only a short list of the missing items, each with its link (`connectUrl`, `fixUrl`, or the brand profile link) and one line on what this request loses without it. Ask the user to connect them now or to continue without them, and wait for the answer. Do not do the request in the same reply.
+- The choice to continue holds for this conversation; do not ask again in it. If the user wants the guided setup, follow the `workspace-setup` skill when it is available, then come back to this request.
+- Only the workspace owner can connect items; no tool connects anything. A `needs_attention` item does not block: mention it one time with its link.
 
 ## Setup
 
@@ -176,6 +191,8 @@ Perplexity                             0.0%   0 of 127
 Use the real numbers only; the numbers above show the format. Put up to 5 actions in "What to fix", search and audit in one list. Order: (1) up to 2 audit items, in the order of `websiteHealth.topDeductions`: a `finding` → that finding; `lab_performance` or `status_ceiling` → the top finding of that category; (2) search items: first the `low_hanging_fruits` rows, most impressions first, then the `declining` rows, most clicks lost first; (3) if fewer than 5 items, more audit items in the same order. Stop at 5 items. For an audit finding, give its title and affected count; `website-audit` has the evidence and the fix.
 
 Do a 301, noindex, 410, or page merge only after the user's yes.
+
+The summary sentence uses only numbers that are in the report's tables. In the last line, offer only work that a Keytomic tool or skill can do; for a connection, give its link: no tool connects anything.
 
 ## Errors
 
