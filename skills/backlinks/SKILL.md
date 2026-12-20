@@ -77,7 +77,6 @@ The backlink gap list compares the site against up to 10 competitor domains.
 
 ## Related
 
-- `content-gap` — write content that earns contextual backlinks for target topics
-- `internal-linking` — distribute the equity from high-authority inbound links across the site
-- `website-audit` — check if any inbound links land on broken or redirected pages
+- `content-planner` — write content that earns contextual backlinks for target topics
+- `content-optimizer` — link from the pages that get strong backlinks to the pages that need them
 - `site-performance` — correlate link acquisition with ranking improvements

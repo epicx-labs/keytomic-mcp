@@ -54,13 +54,12 @@ User asks
 ├── Only internal links for an article ─────→ Step 1, then Step 5, then Step 6
 ├── Publish an article, or where it went ───→ references/publish.md
 ├── A site page that is not a Keytomic article (feature, pricing, home) → references/site-pages.md
-├── Titles of many pages (low click rate) ──→ references/site-pages.md, "Titles for many pages"
-└── Links across the whole site, no one article → the internal-linking skill
+└── Titles of many pages (low click rate) ──→ references/site-pages.md, "Titles for many pages"
 ```
 
 ## Step 1: Find the article
 
-The user gives a Content Studio link, a title, a keyword, or a published URL. `get_draft` needs the topic, so find it with `list_calendar_topics` (page with `startRow: nextStartRow` until it is null) and match the `title` or `primaryKeyword`. The list has no published URL and its `slug` can be empty: for a URL, match its last path part with the title, then confirm with `slug` and `publication.url` of `get_draft`. A Content Studio link names the draft, not the topic: ask for the title when no topic matches. More than one match → ask which one. No article on the topic → offer the content-calendar skill to write it, and stop.
+The user gives a Content Studio link, a title, a keyword, or a published URL. `get_draft` needs the topic, so find it with `list_calendar_topics` (page with `startRow: nextStartRow` until it is null) and match the `title` or `primaryKeyword`. The list has no published URL and its `slug` can be empty: for a URL, match its last path part with the title, then confirm with `slug` and `publication.url` of `get_draft`. A Content Studio link names the draft, not the topic: ask for the title when no topic matches. More than one match → ask which one. No article on the topic → offer the content-planner skill to write it, and stop.
 
 Call `get_draft`. `canEdit` false → this connection cannot save edits: do the review only, and say so. Keep the exact `contentMarkdown`: every `contentEdits` find text comes from it.
 
@@ -120,8 +119,6 @@ Ask what to do with the article:
 - **Keep it as a draft** → done; give the `contentStudioUrl`.
 - **Change the date** → a topic that has an article cannot change its scheduled day (`update_calendar_topic` gives `topic_has_article`). Say so; the user can publish now or keep it as a draft.
 
-Then, for a published article, offer the indexing skill to ask Google and Bing to crawl the URL again.
-
 ## Do not
 
 - Edit before Step 4 is approved, or edit an article whose `canEdit` is false.
@@ -141,8 +138,5 @@ Then, for a published article, offer the indexing skill to ask Google and Bing t
 
 ## Related
 
-- `internal-linking` — links from the site's high-traffic posts to its money pages, across the whole site
-- `content-calendar` — write a new article, or plan the calendar
-- `content-gap` — topics the site has no article for
+- `content-planner` — topics the site has no article for, the calendar, and new articles
 - `site-performance` — find which articles are declining or underperforming
-- `indexing` — submit the published URL to Google and Bing

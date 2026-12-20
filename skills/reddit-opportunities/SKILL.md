@@ -94,6 +94,6 @@ Call `list_reddit_threads` with `view: "history"` to see threads that left the o
 
 ## Related
 
-- `content-gap` — build content that answers the questions Reddit users ask
+- `content-planner` — plan content that answers the questions Reddit users ask
 - `ai-visibility` — track whether AI platforms surface those same Reddit questions
 - `workspace-setup` — edit the brand profile to refine how reply drafts are written

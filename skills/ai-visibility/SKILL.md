@@ -86,7 +86,7 @@ At most 5: first the open Action items by `rank`, then, if a slot is left, one w
 tool             → Next step
 ├── content_refresh → refresh the article at pageUrl (content-optimizer skill)
 ├── own_page        → improve the page at pageUrl (content-optimizer skill)
-├── calendar        → write a new article for its prompts (content-calendar skill)
+├── calendar        → write a new article for its prompts (content-planner skill)
 ├── outreach        → ask the site at pageUrl to name the brand; no tool sends it
 ├── reddit          → join the Reddit threads on its prompts (reddit-opportunities skill)
 ├── brand_profile   → change the brand profile (workspace-setup skill)
@@ -95,7 +95,7 @@ tool             → Next step
     another value   → give the action and the visibilityUrl: it is done on the AI Visibility page
 ```
 
-A weak prompt with no Action item → write content that answers it (content-gap skill). Say that content may improve AI visibility; never promise it.
+A weak prompt with no Action item → write content that answers it (content-planner skill). Say that content may improve AI visibility; never promise it.
 
 ### Layout
 
@@ -193,8 +193,8 @@ Read `get_visibility` overview first: `settings` (enabledPlatforms, runDays) and
 
 ## Related
 
-- `content-gap` — write content that answers the prompts where the brand is missing
-- `content-optimizer`, `content-calendar` — do the Action items
+- `content-planner` — plan and write content that answers the prompts where the brand is missing
+- `content-optimizer`, `content-planner` — do the Action items
 - `reddit-opportunities` — join the conversations AI platforms cite
 - `workspace-setup` — edit the brand profile and competitors that AI Visibility tracks
 - `site-performance` — AI visibility next to Google Search and GA4

@@ -1,7 +1,5 @@
 # Internal link rules
 
-The same file is in the `internal-linking` and `content-optimizer` skills. Change both copies together: the OpenAI ZIP build fails when they differ.
-
 1. **Body links only.** Nav, footer, and "Related posts" blocks do not count. A link in the body, inside the text the reader reads, carries the topic and gets the click.
 2. **Topic match.** Link only to a page whose topic the paragraph already talks about.
 3. **Placement.** At least one new link in the upper 40% of the body, before long code blocks, tables, or examples.

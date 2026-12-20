@@ -72,7 +72,7 @@ get_search_insight kind  → Fix
 │                          sections, add internal links (content-optimizer)
 ├── declining            → by cause: position_loss → improve the content; demand_loss → check if the
 │                          topic is seasonal; ctr_loss → rewrite the title and meta description;
-│                          lost → check the URL with the indexing skill
+│                          lost → check the URL with inspect_urls
 ├── underperforming      → rewrite the title and meta description (content-optimizer); first
 │                          check if an AI Overview, featured snippet, or ads take the clicks
 ├── cannibalization      → merge or 301 the weaker page, or give it another query
@@ -95,7 +95,7 @@ Leave out brand queries when you pick what to fix. A brand query has the brand n
 - **Possibly not real visitors.** A country or source with at least 5% of the users and a bounce rate of 90% or more can be bot traffic; so can one of the top 5 sources whose average daily users in the second half of the period are more than double those of the first half (from its daily series in `sourceSeries`), with an average bounce rate of 80% or more in the second half. Name all the flagged rows in one line. Name it in one line with its users and bounce rate, as "possibly not real visitors: check it before you read the growth as real". Never take it out of the totals.
 - **Percentages.** `ctr`, `bounceRate`, and `share` are 0–1; show them as percentages.
 - **Missing is not zero.** A tool that is not connected or fails gives "no data", never 0.
-- **Audit: read only.** Read the latest finished audit with `get_audit`; never start or follow one here. An audit is finished when its status is `completed` or `partial`. No finished audit → show no score, say so (name a running audit), and point to `website-audit`. Show its completed date. It is one moment, not the period: give no change arrows. Older than 30 days → say so and offer a new audit with `website-audit`. A `newerAudit` that runs or failed → name it in one line.
+- **Audit: read only.** Read the latest finished audit with `get_audit`; never start or follow one here. An audit is finished when its status is `completed` or `partial`. No finished audit → show no score, say so (name a running audit), and say that the user can ask to start an audit. Show its completed date. It is one moment, not the period: give no change arrows. Older than 30 days → say so and say that the user can ask for a new audit. A `newerAudit` that runs or failed → name it in one line.
 - **AI crawlers.** AI Crawl Health is how well AI answer engines that run no JavaScript can read the site. Say only what its score, `capsApplied`, failing parts, and findings say. `aiCrawlHealth` null, or a null score with a `reason` → "not measured". A cap (for example `blocked`) lowers a score; show the score and name the cap.
 - **Indexing.** Use the `summary`: indexed and pending of the published posts on Google. Bing gives crawl dates only, never "indexed". It is saved data: give `oldestCheckedAt`.
 - **AI Visibility.** Use only the `summary` section; never ask for `answers` or `sources` here (the `ai-visibility` skill reads them). Its range is its own (the last 28 days to today): say so. `dateRange.currentTo` is the day after the last day, so the last day is one day before it. `primaryVisibility.value` and each platform's `visibility.value` are already percentages (0–100); give the numerator and denominator with each one, in the summary line and on each bar. Show every AI platform in `platformScorecards`, highest first. `change` null → write "no earlier data to compare" in place of the change. A metric whose `state` is not `available` → "not measured". `feature_disabled` or no check yet → leave the section out.
@@ -188,7 +188,7 @@ Perplexity                             0.0%   0 of 127
 1. **<page, query or audit finding>** · <the numbers> → <the action>
 ````
 
-Use the real numbers only; the numbers above show the format. Put up to 5 actions in "What to fix", search and audit in one list. Order: (1) up to 2 audit items, in the order of `websiteHealth.topDeductions`: a `finding` → that finding; `lab_performance` or `status_ceiling` → the top finding of that category; (2) search items: first the `low_hanging_fruits` rows, most impressions first, then the `declining` rows, most clicks lost first; (3) if fewer than 5 items, more audit items in the same order. Stop at 5 items. For an audit finding, give its title and affected count; `website-audit` has the evidence and the fix.
+Use the real numbers only; the numbers above show the format. Put up to 5 actions in "What to fix", search and audit in one list. Order: (1) up to 2 audit items, in the order of `websiteHealth.topDeductions`: a `finding` → that finding; `lab_performance` or `status_ceiling` → the top finding of that category; (2) search items: first the `low_hanging_fruits` rows, most impressions first, then the `declining` rows, most clicks lost first; (3) if fewer than 5 items, more audit items in the same order. Stop at 5 items. For an audit finding, give its title and affected count.
 
 Do a 301, noindex, 410, or page merge only after the user's yes.
 
@@ -205,7 +205,6 @@ The summary sentence uses only numbers that are in the report's tables. In the l
 ## Related
 
 - `workspace-setup` — connect Search Console or Google Analytics
-- `content-optimizer`, `internal-linking` — apply the fixes
-- `indexing` — check and submit URLs
-- `website-audit` — start an audit, and read the evidence and the fix of each finding
+- `content-optimizer` — apply the fixes to an article or a page
+- `content-planner` — new content for the gaps
 - `ai-visibility` — the AI answers, cited sources, and Action items behind the score
