@@ -105,6 +105,7 @@ Read `references/link-rules.md` in this skill folder for the placement and ancho
 ## Step 6: Save
 
 - Read `get_draft` again right before the save, so the find text is current.
+- The user approves the exact text. Before the save, show each body edit as its new sentence or section, in the article's language. When the text differs from the plan (for example, a German sentence for a plan that showed an English anchor), show it and ask again.
 - Use `update_draft` with `contentEdits` for each part: each edit has `find` (copied exactly from the text, and found only once in it; add words around it until it is unique) and `replace`, and the fields `title`, `seoTitle`, `seoDescription` for the titles. Use `contentMarkdown` only for a rewrite the user asked for. Never send both in one call.
 - Keep each `[[youtube:ID]]` token and each image URL that stays: the save removes an image whose URL is no longer in the text.
 - Never change `slug` of a published article unless the user asks: it breaks the links to it.
