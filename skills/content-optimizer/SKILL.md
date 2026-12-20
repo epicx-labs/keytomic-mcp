@@ -24,7 +24,21 @@ Make one Keytomic article beat the pages that rank for its keyword, link it into
 
 ## Onboarding first
 
-Before other work on a Keytomic site, call `get_project` with the default sections for that site (after `list_sites`) and check the onboarding gate of the `workspace-setup` skill. If a required item is missing, first do only the guided setup steps of that skill for the missing items, unless the user says to continue without it in this conversation. Then come back to this request.
+Do this before Step 1, and before you pick an article. Call `list_sites`, then `get_project` with the default sections for that site. Check these 5 required items:
+
+```
+Required item            → Done when
+├── Brand profile review → setup.steps item brandProfileReview is completed
+├── Publishing           → setup.steps item cmsIntegration is completed
+├── Search Console       → integrations search_console is connected or needs_attention
+├── Google Analytics     → integrations google_analytics is connected or needs_attention
+└── Bing Webmaster       → integrations bing_webmaster is connected or needs_attention
+```
+
+- All 5 done: say nothing about setup.
+- One or more missing: your first reply starts with a short list of the missing items, each with its `connectUrl` (or the brand profile link), and says what this run loses without it (for Search Console: no rankings, clicks, or declining-page data for the article). Ask the user to connect them now or to continue without them. Wait for the answer. Do not run Steps 1–7 in the same reply.
+- The choice to continue holds for this conversation; do not ask again in it. If the user wants the guided setup, follow the `workspace-setup` skill when it is available, then come back to this request.
+- Only the workspace owner can connect items. A `needs_attention` item does not block: mention it one time with its link.
 
 ## Setup
 
