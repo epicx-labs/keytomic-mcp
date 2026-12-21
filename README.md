@@ -41,27 +41,19 @@ For more information, go to [keytomic.com/mcp](https://keytomic.com/mcp).
 This README is the main documentation for the Keytomic MCP server and the
 plugins. The Claude plugin and the Cursor plugin use the same `skills/` folder.
 
-The Claude and Cursor plugins add the same server and these seventeen skills:
+The Claude and Cursor plugins add the same server and these nine skills:
 
 | Skill | Use it for |
 | --- | --- |
-| `keyword-research` | Research and prioritize keywords by search volume, difficulty, and demand trend |
-| `on-page-seo` | Run a fast technical and on-page audit of a page and ship structural fixes |
-| `search-performance` | Analyze Google Search Console data: striking-distance wins, CTR leaks, decliners, cannibalization |
-| `website-audit` | Run or read a full technical SEO audit and get a revenue-ordered fix plan |
-| `internal-linking` | Route link equity from high-traffic pages to money pages via contextual links |
-| `content-gap` | Find missing content from keyword gaps and AI search coverage gaps |
-| `blog-refresher` | Diagnose a declining article, fill the content gaps, and ship a refreshed version |
-| `seo-title-optimization` | Rewrite title tags and meta descriptions to lift click-through rate |
-| `seo-roast` | Revenue-first teardown of a site: surface fatal blockers and ship a prioritized fix roadmap |
-| `analytics` | Report the Google Analytics 4 traffic and events of a site |
-| `workspace-setup` | Read and edit the brand profile, the settings and the author profiles, and read the integrations |
-| `content-calendar` | Research keywords, plan and edit the calendar topics, start a calendar run, write and edit articles, and generate hero images |
-| `publishing` | Publish an article to a connected CMS as a draft or live, and check where it was published |
-| `indexing` | Read the indexing status of pages on Google and Bing, inspect URLs, and submit URLs and sitemaps |
-| `backlinks` | Read the backlinks and the backlink gaps of a site, and set the competitors of the gap list |
-| `reddit-opportunities` | Find Reddit threads to answer, write reply drafts, and change the scan settings |
-| `ai-visibility` | Set up AI Visibility, edit the prompts and the settings, run a check, and read the report |
+| `workspace-setup` | Finish onboarding step by step: connect Search Console, a publishing destination, Google Analytics and Bing Webmaster, complete the brand profile, the settings and the author profiles, and set up AI Visibility prompts, Local SEO, Search Competitors, backlink competitors and Reddit topics |
+| `site-performance` | Report Google Search and Google Analytics 4 results with the latest audit and indexing status, and find quick wins, decliners, CTR leaks, and cannibalization |
+| `ai-visibility` | Read the latest check as a visual report (platforms, competitors, cited sources, weak prompts, Action items, next steps), set up and change the prompts and the settings, and run a check |
+| `content-planner` | Find what to publish next from keyword and AI search gaps, research keywords, plan and edit the calendar topics, start a calendar run, write and edit articles, and generate hero images |
+| `content-optimizer` | Take one article, draft or published, against the top Google results: sourced information gain, title and meta description, structure, internal links in and out with a link map, then save and publish |
+| `search-competitors` | Compare the site with its competitors in Google search (traffic, keywords, top pages, Keyword Gap, keywords where a competitor is just ahead) and plan how to beat them; add and remove tracked competitors |
+| `local-seo` | Report where a business shows on Google Maps and how the leaders differ, then reply to reviews, write posts, and edit the description, categories and hours of the Google Business Profile, each after a yes; change the Local SEO keywords |
+| `backlinks` | Read the backlink profile as a report (new, lost, toxic and broken links, Domain Rating), pick the next links to earn from the competitor gaps, and set the competitors of the gap list |
+| `reddit-opportunities` | Work through Reddit threads to answer one at a time, write reply drafts, see how the replies perform, and change the scan settings |
 
 The plugins have no code of their own. Each plugin declares one remote MCP
 server, `https://app.keytomic.com/mcp`, and its skills are text files. Your
@@ -112,11 +104,11 @@ You can also add Keytomic as a custom connector:
 5. Click **Connect**, sign in to Keytomic, and approve.
 
 The [AI SEO with Keytomic](https://github.com/epicx-labs/keytomic-mcp)
-plugin for Claude adds the same server and seventeen skills. The skills cover
-keyword research, on-page SEO, search performance analysis, technical audits,
-internal linking, content gap analysis, Google Analytics, workspace setup,
-the content calendar with articles and hero images, publishing, indexing,
-backlinks, Reddit Opportunities, and AI Visibility. To add the plugin, open **Customize > Plugins** on claude.ai. Each
+plugin for Claude adds the same server and nine skills. The skills cover
+workspace setup, Google Search and Google Analytics results, AI Visibility,
+content planning with keyword research, the calendar, articles and hero
+images, article optimization with internal links and publishing, Search
+Competitors, Local SEO, backlinks, and Reddit Opportunities. To add the plugin, open **Customize > Plugins** on claude.ai. Each
 new version needs a directory review, so the directory version can be older
 than the repository.
 
@@ -159,7 +151,7 @@ this computer.
 Start Claude Code and sign in to Keytomic when it prompts you. You can also run
 `/mcp`, select **keytomic**, and complete the sign-in.
 
-To install the AI SEO with Keytomic plugin with its seventeen skills, run this
+To install the AI SEO with Keytomic plugin with its nine skills, run this
 command:
 
 ```bash
@@ -204,7 +196,7 @@ You can also add the server yourself:
 3. Sign in to Keytomic when Cursor asks.
 
 The [AI SEO with Keytomic for Cursor](https://github.com/epicx-labs/keytomic-mcp)
-plugin adds the same server and the seventeen skills to Cursor. It needs Cursor 2.5 or
+plugin adds the same server and the nine skills to Cursor. It needs Cursor 2.5 or
 later. Copy the repository to your local Cursor plugins folder, then run
 **Developer: Reload Window**:
 
@@ -283,6 +275,37 @@ also add the server by hand:
 Each client that supports remote MCP servers can use the same URL:
 `https://app.keytomic.com/mcp`. Use Streamable HTTP as the transport and OAuth
 as the authentication.
+
+### First steps after you install
+
+Ask the assistant to set up your Keytomic workspace, for example "Set up my
+Keytomic workspace". The `workspace-setup` skill then:
+
+1. Shows the setup state of your site: the setup steps that are done, the
+   connections, the brand profile, the Article Settings, the authors, and the
+   optional features that are set up or pending.
+2. Asks you to connect Search Console, a publishing destination, Google
+   Analytics and Bing Webmaster. For each connection, it tells you why it is
+   important and what you lose without it, and gives the Keytomic link. You
+   connect each one in Keytomic; the skill checks it again before it says
+   "connected".
+3. Asks you about the brand profile, one section at a time, and about the
+   Article Settings and the authors. It changes nothing until you say yes.
+4. Offers to start the first content calendar and to publish the first
+   article.
+5. Helps you set up each optional feature that is pending: AI Visibility
+   (prompt discovery, then you pick, edit and activate the prompts), Local SEO
+   keywords, Search Competitors, the backlink gap competitors, and the Reddit
+   topics. It shows each change and its cost, and changes nothing until you say
+   yes.
+
+In ChatGPT, the plugin offers this setup after you install it.
+
+Keytomic asks the assistant to finish onboarding first. Before other work on a
+site, the assistant checks 5 required items: the brand profile review, Search
+Console, a publishing destination, Google Analytics, and Bing Webmaster. If one
+is missing, it runs the setup first. You can tell it to continue without the
+missing items for that conversation.
 
 ## Requirements
 
