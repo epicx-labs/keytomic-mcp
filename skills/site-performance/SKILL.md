@@ -209,3 +209,4 @@ The summary sentence uses only numbers that are in the report's tables. In the l
 - `content-planner` — new content for the gaps
 - `ai-visibility` — the AI answers, cited sources, and Action items behind the score
 - `search-competitors` — how the site compares with its competitors in Google search
+- `local-seo` — the business on Google Maps and its Google Business Profile

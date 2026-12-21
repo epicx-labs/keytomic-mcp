@@ -319,5 +319,6 @@ Before you add, edit or set an author as default: show the user the exact fields
 - `site-performance` — use Search Console and Google Analytics after they are connected
 - `ai-visibility` — run a check, read the report and the Action items, and change the prompts later
 - `search-competitors` — compare the site with its competitors, and change the Tracked Competitors later
+- `local-seo` — map rankings, reviews, posts and Google Business Profile edits after the setup
 - `backlinks` — read the backlinks and the gaps, and change the gap competitors later
 - `reddit-opportunities` — read the threads, write replies, and change the Reddit settings later
