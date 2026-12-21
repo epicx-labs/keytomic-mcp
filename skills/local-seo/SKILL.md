@@ -19,7 +19,7 @@ metadata:
 
 Keytomic searches Google Maps each week for the business's Local SEO keywords from 49 points around it (a Grid Scan), and reads its Google Business Profile live from Google. This skill tells the owner where the business shows on the map, how the leaders are different, and the next actions. Then it makes the changes that Keytomic can make on Google, each after a yes.
 
-The read tools need `local:read`. The tools that change data need `local:read` and `local:write`. If a call fails with a scope error, tell the user to sign in to keytomic MCP again and approve all scopes.
+The read tools need `local:read`. The tools that change data need `local:read` and `local:write`. `list_calendar_topics` (Workflow 3) needs `content:read`. If a call fails with a scope error, tell the user to sign in to keytomic MCP again and approve all scopes.
 
 ## Onboarding first
 
@@ -49,7 +49,7 @@ The first setup (link, connect, first keywords) is in the `workspace-setup` skil
 Read, in this order. All reads spend nothing.
 
 1. `get_local_rankings` with no `keyword`: the keywords, the latest Grid Scan, the report and `changes`.
-2. `get_local_rankings` with the main keyword (the one with the most searches, or the one the user names): its leaderboard: the top 20 Maps Businesses, plus the business itself (`isOwner: true`) when it is not among them, with what Google Maps shows about each. About 25 KB: read one keyword unless the user asks for more.
+2. `get_local_rankings` with the main keyword (the one the user names, else the first keyword): its leaderboard: the top 20 Maps Businesses, plus the business itself (`isOwner: true`) when it is not among them, with what Google Maps shows about each. About 25 KB: read one keyword unless the user asks for more.
 3. When the profile is connected: `get_business_profile` with `sections: ["performance", "info", "hours", "details", "posts"]`, and `list_business_profile_reviews` (first page).
 
 Report:
@@ -79,11 +79,11 @@ Report:
    - Short: 2 to 4 sentences. In the language of the review.
    - No private data, no offer of money or a reward for a changed review.
    - For a clinic, a lawyer or a similar service: never confirm that the reviewer was a customer or a patient.
-3. Show the exact reply. It is public on Google under the business name. Get a yes.
-4. Call `reply_to_review` with `reviewId` and `comment` and no `confirm`: it returns the plan and sends nothing. Then call it again with `confirm: true`. One review at a time.
+3. Call `reply_to_review` with `reviewId` and `comment` and no `confirm`: it returns the plan and sends nothing.
+4. Show the plan with the exact reply. It is public on Google under the business name. Get a yes, then call again with the same input and `confirm: true`. A changed reply needs a new plan call. One review at a time.
 5. Read the reviews again: the reply state is `live`, `checking` (Google checks it) or `refused`.
 
-`delete_review_reply` deletes an owner reply (the review stays): show the reply first, get a yes, plan call, then `confirm: true`.
+`delete_review_reply` deletes an owner reply (the review stays): plan call, show the plan with the reply, get a yes, then `confirm: true`.
 
 **More reviews.** Give the `reviewUrl` (details section) and a short message the owner can send to recent customers. Never write reviews, never ask only happy customers, never offer a reward for a review: Google does not allow these.
 
@@ -98,12 +98,12 @@ Reviewer names and review text stay in this conversation. Never put them in a fi
    - `event`: a title, start and end day and time (HH:MM), text and a button.
    - Button: `none`, `call` (calls the profile's phone), or `book`, `order`, `buy`, `learn_more`, `sign_up` with a `link`.
    - Text only: a post with a photo is made on the Local SEO page.
-3. Show the exact post. Get a yes. Call `create_business_profile_post` without `confirm` (the plan), then with `confirm: true`. Each confirmed call makes one more post.
-4. Delete a post: show its text from the `posts` section, get a yes, call `delete_business_profile_post` with its post id, plan first, then `confirm: true`.
+3. Call `create_business_profile_post` without `confirm`: it returns the plan. Show the plan with the exact post, get a yes, then call again with the same input and `confirm: true`. Each confirmed call makes one more post. A changed post needs a new plan call.
+4. Delete a post: call `delete_business_profile_post` with its post id without `confirm`, show the plan with the post text from the `posts` section, get a yes, then `confirm: true`.
 
 ## Workflow 4: Profile edits
 
-Each edit: read the current value with `get_business_profile`, show the old and the new value, get a yes, call the tool without `confirm` (the plan), then with `confirm: true`. Google checks the edit before it shows.
+Each edit: read the current value with `get_business_profile`, call the tool without `confirm` (the plan; it sends nothing), show the old value and the plan, get a yes, then call again with the same input and `confirm: true`. A changed input needs a new plan call. Google checks the edit before it shows.
 
 ```
 Change                         → Tool
@@ -130,7 +130,7 @@ When the edit tools are not there (Keytomic cannot edit profiles): give the exac
 
 ## Do not
 
-- Send a Google edit without showing the exact change and getting a yes, or call with `confirm: true` first
+- Call with `confirm: true` before the user saw the plan of that exact input and said yes
 - Write reviews, ask only happy customers for reviews, or offer a reward for one
 - Suggest keywords in the business name, a fake address, or a category that does not describe the business
 - Say a leader ranks because of one difference
