@@ -119,7 +119,7 @@ Change                         → Tool
 - Hours: send the days that change, each with all its periods after the edit, and the special days to add or remove.
 - Never suggest adding keywords or a city to the business name: Google does not allow it.
 
-When the edit tools are not there (Keytomic cannot edit profiles): give the exact text, and the owner makes the change on Google.
+When the edit tools are not there, Keytomic cannot edit profiles, or this connection lacks `local:write`: tell the user to sign in to keytomic MCP again and approve all scopes. If the tools are still not there, give the exact text, and the owner makes the change on Google.
 
 ## Workflow 5: Keywords
 
