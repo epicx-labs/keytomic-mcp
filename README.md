@@ -619,4 +619,4 @@ Report vulnerabilities with the process in [SECURITY.md](SECURITY.md).
 - [Privacy policy](https://keytomic.com/privacy-policy)
 - Support: [hi@keytomic.com](mailto:hi@keytomic.com)
 - [Security policy](SECURITY.md)
-- [License](LICENSE)
+- [License](LICENSE.md)
