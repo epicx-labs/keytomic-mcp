@@ -360,13 +360,18 @@ as the authentication.
 | Indexing | `get_indexing_status`, `inspect_urls`, `submit_for_indexing` |
 | Content calendar | `list_calendar_topics`, `get_content_calendar_progress` |
 | Content calendar edits | `update_calendar_topic`, `add_keywords_to_calendar`, `create_calendar_topic`, `start_content_calendar` |
+| Topical Map | `get_topical_map` |
 | Articles | `get_draft`, `generate_article`, `update_draft`, `generate_hero_image` |
 | Publishing | `publish_draft`, `get_publication_status` |
 | Google Analytics | `get_analytics_performance`, `list_analytics_events` |
 | Keyword research | `search_keywords` |
+| Search Competitors | `get_search_competitors`, `list_keyword_gap`, `list_keywords_behind`, `list_competitor_top_pages` |
+| Search Competitors edits | `add_search_competitor`, `remove_search_competitor` |
 | Backlinks | `get_backlinks`, `set_backlink_competitors` |
 | Reddit Opportunities | `get_reddit_settings`, `list_reddit_threads`, `update_reddit_settings`, `set_reddit_opportunity_status`, `scan_reddit`, `generate_reddit_reply` |
 | AI Visibility | `get_visibility`, `get_visibility_report`, `add_visibility_prompts`, `update_visibility_prompt`, `update_visibility_settings`, `start_visibility_setup`, `start_visibility_check` |
+| Local SEO | `get_local_rankings`, `get_business_profile`, `list_business_profile_reviews`, `set_local_seo_keywords` |
+| Google Business Profile edits | `update_business_profile_info`, `update_business_profile_hours`, `add_business_profile_category`, `remove_business_profile_category`, `reply_to_review`, `delete_review_reply`, `create_business_profile_post`, `delete_business_profile_post` |
 
 `get_project` returns a site in sections: `profile`, `settings`, `usage`,
 `integrations`, `destinations`, `property`, and `keywordSearches`.
@@ -404,7 +409,17 @@ again.
 
 Keytomic pays for `start_visibility_setup` and `scan_reddit`. A site can start
 one Reddit scan each UTC day, and the daily scan runs on its schedule.
-`generate_reddit_reply` makes one AI call.
+`generate_reddit_reply` makes one AI call. Keytomic also pays for the analysis
+of a competitor that `add_search_competitor` adds.
+
+`set_local_seo_keywords` replaces the Local SEO keywords of a business, at most
+5. Each keyword is 49 map searches in each weekly Grid Scan, against the Local
+SEO Usage Limit of the workspace. The Google Business Profile edit tools spend
+no credits, but they change the business listing on Google. Each one returns a
+plan without `confirm` and sends the edit only with `confirm` set to `true`.
+Google checks each edit before it shows. Google takes 10 edits a minute for
+each profile. These tools are listed only when Keytomic can edit Google
+Business Profiles. A site with more than one business needs `businessId`.
 
 `add_keywords_to_calendar` uses no keyword search. The daily automation writes
 the article of each new topic on its scheduled day, and that article counts
@@ -447,6 +462,7 @@ return errors for an input that is not correct.
 | `ga4_permission_denied` | The connected Google account does not have access to the GA4 property. The error gives a `connectUrl`. |
 | `ga4_quota_exceeded` | Google rate limits the Analytics requests. Try again after `retryAfterSeconds`. |
 | `feature_disabled` | AI Visibility is not available. The AI Visibility tools return this error. |
+| `topical_map_unavailable` | The workspace does not have the Topical Map. `get_topical_map` returns this error. |
 
 The content calendar and article tools also return these errors:
 
@@ -483,6 +499,39 @@ The publishing tools also return these errors:
 | `imported_post_empty_body` | The article is an imported post with no body. Add the body first. |
 | `content_refresh_api_key_expired` | The Keytomic API key that the site reads has expired. The owner creates a new key in Keytomic at `fixUrl`. |
 
+The Search Competitors tools also return these errors:
+
+| Error code | Cause |
+| --- | --- |
+| `trialing` | Search Competitors starts after the first payment of the workspace. |
+| `not_started` | The site has no Search Competitors analysis yet, or the first one is not done. Start it on the Search Competitors page in Keytomic. |
+| `limit_reached` | The site tracks the most competitors that it can. Remove one first. |
+| `duplicate_domain` | The domain is a Tracked Competitor already. |
+| `own_domain` | The domain is the site itself. |
+| `not_tracked` | The domain is not a Tracked Competitor, or it has no data yet. |
+| `invalid_domain` | The input is not a domain, such as `rival.com`. |
+| `market_not_supported` | Keytomic has no data for the country and language of the brand profile. |
+
+The Local SEO tools also return these errors:
+
+| Error code | Cause |
+| --- | --- |
+| `business_required` | The site has more than one business. The error lists them: call again with a `businessId`. |
+| `business_not_found` | The `businessId` is not a business of the site. |
+| `listing_required` | The site has no Maps Listing. Link one on the Local SEO page in Keytomic, at `localSeoUrl`. |
+| `unknown_keyword` | The keyword is not a Local SEO keyword of the business. |
+| `keywords_required`, `keywords_invalid` | Send 1 to 5 different keywords, each at most 80 characters. |
+| `search_failed` | The map search failed. Try again after `retryAfterSeconds`. |
+| `trial_not_included` | Local SEO is not in the trial. |
+| `business_profile_not_connected`, `business_profile_needs_reconnect`, `business_profile_wrong_business` | The business has no working Google Business Profile connection. Connect it at `localSeoUrl`. |
+| `business_profile_not_verified` | Google lists no reviews, because the business is not verified or the Google account is not its owner. |
+| `business_profile_unavailable` | Google did not answer. After an edit, the edit may or may not be on Google: read it before you call again. |
+| `business_profile_rate_limited` | More than 10 edits in one minute on this profile. |
+| `business_profile_edit_refused` | Google did not accept the edit. |
+| `hours_unsupported` | Keytomic cannot edit these opening hours. Edit them on Google. |
+| `category_no_match` | No Google category has this exact name. |
+| `review_gone`, `post_gone` | The review or the post is no longer on Google. |
+
 ## Security model
 
 - You sign in with your Keytomic account through OAuth. If you are a member of
@@ -496,7 +545,8 @@ The publishing tools also return these errors:
 - The connection is a Connected App. Keytomic asks for these MCP Scopes:
   `workspace:read`, `workspace:write`, `audit:read`, `audit:run`, `gsc:read`,
   `content:read`, `content:write`, `content:publish`, `analytics:read`,
-  `indexing:write`, `visibility:read`, and `visibility:write`. On the consent
+  `indexing:write`, `visibility:read`, `visibility:write`, `local:read`, and
+  `local:write`. On the consent
   page, you can clear a scope that you do not want to give.
 - The `content:write` scope lets the AI assistant do actions that can use
   credits: keyword searches, new topics, content calendar runs, articles, and
@@ -509,9 +559,14 @@ The publishing tools also return these errors:
   Google and Bing. The indexing read tools read Google data with `gsc:read`
   and Bing data with `analytics:read`.
 - The `visibility:read` and `visibility:write` scopes cover AI Visibility,
-  backlinks, and Reddit Opportunities. AI Visibility checks use observations.
-- The edit tools of the workspace, content, and visibility areas also need the
-  read scope of their area, and `publish_draft` also needs `content:read`.
+  backlinks, Search Competitors, and Reddit Opportunities. AI Visibility checks
+  use observations. `get_topical_map` needs `content:read`.
+- The `local:read` and `local:write` scopes cover Local SEO and the Google
+  Business Profiles. With `local:write`, the AI assistant can change the Local
+  SEO keywords, and edit a business listing on Google, reply to reviews, and
+  make posts. Without `local:read`, `list_sites` does not show the businesses.
+- The edit tools of the workspace, content, visibility, and local areas also
+  need the read scope of their area, and `publish_draft` also needs `content:read`.
   Each section of `get_project` needs the scope of its data.
 - If the Connected App does not have a scope, the server refuses the tools that
   need it with an HTTP 403 `insufficient_scope` response. This occurs when
