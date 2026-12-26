@@ -1,0 +1,21 @@
+{
+  "name": "keytomic",
+  "description": "The Keytomic plugin for Grok Build.",
+  "owner": {
+    "name": "Keytomic",
+    "email": "hi@keytomic.com"
+  },
+  "plugins": [
+    {
+      "name": "keytomic",
+      "source": "./",
+      "description": "SEO audits, Search Console and Google Analytics insights, keyword research, articles, CMS publishing, backlinks, Local SEO and AI visibility for the sites in your Keytomic workspaces.",
+      "category": "marketing",
+      "homepage": "https://keytomic.com/mcp",
+      "keywords": [
+        "keytomic",
+        "keytomic seo"
+      ]
+    }
+  ]
+}
