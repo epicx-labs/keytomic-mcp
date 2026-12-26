@@ -1,0 +1,29 @@
+{
+  "name": "keytomic",
+  "displayName": "Keytomic",
+  "version": "0.9.0",
+  "description": "SEO audits, Search Console and Google Analytics insights, keyword research, articles, CMS publishing, backlinks, Local SEO and AI visibility for the sites in your Keytomic workspaces.",
+  "author": {
+    "name": "Keytomic",
+    "email": "hi@keytomic.com",
+    "url": "https://keytomic.com"
+  },
+  "homepage": "https://keytomic.com/mcp",
+  "repository": "https://github.com/epicx-labs/keytomic-mcp",
+  "license": "MIT",
+  "keywords": [
+    "keytomic",
+    "seo",
+    "ai-seo",
+    "seo-audit",
+    "google-search-console",
+    "google-analytics",
+    "keyword-research",
+    "content-calendar",
+    "backlinks",
+    "local-seo",
+    "ai-visibility"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json"
+}

@@ -22,10 +22,9 @@ Keytomic is also a connector in the
 [Claude directory](https://claude.ai/directory/keytomic).
 
 This repository has no server code. It has the installation steps for each
-client, the Claude plugin (`.claude-plugin/`), the Cursor plugin
-(`.cursor-plugin/`), their skills (`skills/`), and the registry files:
-`server.json` (MCP Registry), `glama.json` (Glama), and `gemini-extension.json`
-(Gemini CLI).
+client, one shared `skills/` folder, one small manifest for each client that
+needs its own, and the registry files `server.json` (MCP Registry) and
+`glama.json` (Glama). See [Files for each client](#files-for-each-client).
 For more information, go to [keytomic.com/mcp](https://keytomic.com/mcp).
 
 ## Plugins and listings
@@ -37,11 +36,16 @@ For more information, go to [keytomic.com/mcp](https://keytomic.com/mcp).
   open **Customize > Plugins** on claude.ai. The source of the plugin is this
   repository.
 - **Cursor**: install the plugin from this repository. See [Cursor](#cursor).
+- **Antigravity, GitHub Copilot, Grok Build, Kiro, Devin, Qoder, Kimi Code,
+  Qwen Code, CodeBuddy and OpenClaw**: install the plugin from this repository.
+  See [More clients with the plugin](#more-clients-with-the-plugin).
+- **OpenCode, Zed and Hermes**: add the server by hand. See
+  [More clients with the server only](#more-clients-with-the-server-only).
 
 This README is the main documentation for the Keytomic MCP server and the
-plugins. The Claude plugin and the Cursor plugin use the same `skills/` folder.
+plugins. All the plugins use the same `skills/` folder.
 
-The Claude and Cursor plugins add the same server and these nine skills:
+Each plugin adds the same server and these nine skills:
 
 | Skill | Use it for |
 | --- | --- |
@@ -269,6 +273,61 @@ also add the server by hand:
    ```
 
 3. Refresh and sign in to Keytomic when Windsurf asks.
+
+### More clients with the plugin
+
+These clients install the server and the nine skills from this repository. After
+the install, start a new session and sign in to Keytomic when the client asks.
+
+| Client | Install |
+| --- | --- |
+| Google Antigravity | `agy plugin install https://github.com/epicx-labs/keytomic-mcp` |
+| GitHub Copilot CLI | `copilot plugin marketplace add epicx-labs/keytomic-mcp`, then `copilot plugin install keytomic@keytomic` |
+| Grok Build | `grok plugin install epicx-labs/keytomic-mcp --trust` |
+| Kiro | In the **Powers** panel, click **Add Custom Power**, select **Import power from a repository URL**, and paste `https://github.com/epicx-labs/keytomic-mcp` |
+| Devin | `devin plugins install epicx-labs/keytomic-mcp` |
+| Qoder | Clone this repository, then `qoder plugins install ./keytomic-mcp` |
+| Kimi Code | In a session, `/plugins install https://github.com/epicx-labs/keytomic-mcp` |
+| Qwen Code | `qwen extensions install epicx-labs/keytomic-mcp:keytomic` |
+| CodeBuddy | `codebuddy plugin marketplace add epicx-labs/keytomic-mcp`, then `codebuddy plugin install keytomic@keytomic` |
+| OpenClaw | `openclaw plugins install keytomic --marketplace epicx-labs/keytomic-mcp --force --accept-capabilities`. `--force` confirms a source outside ClawHub. |
+
+### More clients with the server only
+
+**OpenCode**: add this to `opencode.json`, then run `opencode mcp auth keytomic`:
+
+```json
+{
+  "mcp": {
+    "keytomic": {
+      "type": "remote",
+      "url": "https://app.keytomic.com/mcp"
+    }
+  }
+}
+```
+
+**Zed**: add this to your settings file. Zed asks you to sign in:
+
+```json
+{
+  "context_servers": {
+    "keytomic": {
+      "url": "https://app.keytomic.com/mcp"
+    }
+  }
+}
+```
+
+**Hermes**: add this to `~/.hermes/config.yaml`. To add the skills too, run
+`hermes skills tap add epicx-labs/keytomic-mcp`:
+
+```yaml
+mcp_servers:
+  keytomic:
+    url: https://app.keytomic.com/mcp
+    auth: oauth
+```
 
 ### Other remote MCP clients
 
@@ -554,6 +613,26 @@ The Local SEO tools also return these errors:
 | `hours_unsupported` | Keytomic cannot edit these opening hours. Edit them on Google. |
 | `category_no_match` | No Google category has this exact name. |
 | `review_gone`, `post_gone` | The review or the post is no longer on Google. |
+
+## Files for each client
+
+Each manifest only names the plugin and points to the same server and the same
+`skills/` folder.
+
+| File | Read by |
+| --- | --- |
+| `.claude-plugin/`, `.mcp.json` | Claude, Claude Code, Codex CLI, Devin, CodeBuddy, and GitHub Copilot CLI for the marketplace |
+| `.cursor-plugin/`, `.mcp.json` | Cursor, OpenClaw |
+| `plugin.json`, `mcp.json` | Clients of the [Agent Plugins](https://agent-plugins.org) format, such as Kiro and GitHub Copilot CLI |
+| `.antigravity-plugin/`, `mcp_config.json` | Google Antigravity |
+| `.grok-plugin/` | Grok Build |
+| `.qoder-plugin/` | Qoder |
+| `.kimi-plugin/` | Kimi Code |
+| `gemini-extension.json` | Gemini CLI, Qwen Code |
+| `openai/` | The ChatGPT plugin directory. See [openai/README.md](openai/README.md). |
+
+When you release a new version, set the same `version` in `plugin.json` and in
+the Claude, Antigravity, Grok Build, Qoder and Kimi Code manifests.
 
 ## Security model
 
